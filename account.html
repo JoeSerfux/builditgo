@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your account – buildIt</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2335d0c0'/%3E%3Crect x='11.5' y='7' width='7' height='26.500' rx='3.500' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#061211; --surface:#0f2726; --ink:#eefcf8; --muted:#aacdc6; --line:#265150; --blue:#35d0c0; --onblue:#04201f; --sun:#ffcb9a; --bad:#ff9a9a;
+  --fh:"Chakra Petch","IBM Plex Sans",system-ui,sans-serif; --fb:"IBM Plex Sans",system-ui,sans-serif; color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+* { box-sizing:border-box; }
+html { height:100%; scroll-padding-top:env(safe-area-inset-top,0px); }
+body { margin:0; min-height:100%; color:var(--ink); font:400 16px/1.55 var(--fb);
+  background:radial-gradient(60% 520px at 0% 0%, rgba(17,100,102,.45), transparent 75%) no-repeat, var(--bg); }
+h1,h2,h3 { font-family:var(--fh); margin:0; line-height:1.1; letter-spacing:-.02em; }
+a { color:var(--blue); }
+.wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+.top { border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--bg) 88%,transparent); }
+.top .wrap { display:flex; justify-content:space-between; align-items:center; height:64px; gap:12px; }
+.logo { font:700 24px var(--fh); text-decoration:none; color:var(--ink); } .logo b { color:var(--blue); }
+.top nav { display:flex; gap:10px; align-items:center; font-size:14px; flex-wrap:wrap; justify-content:flex-end; }
+.top nav a.l { color:var(--muted); text-decoration:none; }
+.btn { display:inline-block; background:var(--blue); color:var(--onblue); padding:11px 20px; border-radius:10px; font:500 15px var(--fb); border:0; cursor:pointer; text-decoration:none; }
+.btn:hover { filter:brightness(1.08); } .btn:disabled { opacity:.55; cursor:wait; }
+.btn.ghost { background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+.btn.sm { padding:7px 14px; font-size:13.5px; }
+:focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
+
+/* sign in / sign up */
+.auth { max-width:430px; margin:7vh auto 40px; background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:30px 28px; }
+.auth h1 { font-size:30px; } .auth p.sub { color:var(--muted); margin:8px 0 20px; }
+.tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--bg); padding:5px; border-radius:12px; margin-bottom:22px; }
+.tabs button { border:0; background:none; color:var(--muted); padding:9px; border-radius:8px; font:500 15px var(--fb); cursor:pointer; }
+.tabs button[aria-selected=true] { background:var(--blue); color:var(--onblue); }
+label { display:block; font-size:13.5px; color:var(--muted); margin:14px 0 5px; }
+input, select, textarea { width:100%; background:var(--bg); color:var(--ink); border:1.5px solid var(--line); border-radius:10px; padding:11px 13px; font:inherit; }
+textarea { min-height:100px; resize:vertical; }
+input:focus, select:focus, textarea:focus { border-color:var(--blue); outline:none; }
+.auth .btn { width:100%; margin-top:20px; }
+.msg { margin-top:14px; font-size:14.5px; min-height:1.4em; } .msg.err { color:var(--bad); } .msg.ok { color:var(--blue); }
+.linkbtn { background:none; border:0; color:var(--blue); cursor:pointer; font:inherit; padding:0; text-decoration:underline; }
+
+/* dashboard */
+.hello { padding:34px 0 8px; } .hello h1 { font-size:clamp(28px,4vw,40px); } .hello p { color:var(--muted); margin:8px 0 0; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 6px; }
+.stat { background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:14px 16px; }
+.stat b { display:block; font:700 26px var(--fh); color:var(--blue); } .stat span { color:var(--muted); font-size:13.5px; }
+.sec { margin-top:34px; } .sec > header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+.sec h2 { font-size:24px; }
+.list { display:grid; gap:12px; }
+.item { background:var(--surface); border:1.5px solid var(--line); border-radius:16px; padding:18px 20px; }
+.item .row { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+.item h3 { font-size:19px; } .item small { color:var(--muted); }
+.pill { font-size:12.5px; padding:3px 11px; border-radius:99px; border:1.5px solid var(--line); white-space:nowrap; }
+.pill.building,.pill.in_progress,.pill.accepted { border-color:var(--blue); color:var(--blue); }
+.pill.review,.pill.pending { border-color:var(--sun); color:var(--sun); }
+.pill.delivered,.pill.completed { background:var(--blue); border-color:var(--blue); color:var(--onblue); }
+.pill.cancelled { color:var(--muted); text-decoration:line-through; }
+.bar { height:8px; background:var(--bg); border-radius:9px; margin:14px 0 6px; overflow:hidden; } .bar i { display:block; height:100%; background:linear-gradient(90deg,#22b3a8,var(--blue)); border-radius:9px; }
+.meta { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:var(--muted); margin-top:6px; } .meta b { color:var(--ink); font-weight:500; }
+.note { margin-top:10px; padding:10px 13px; background:var(--bg); border-left:3px solid var(--sun); border-radius:6px; font-size:14.5px; white-space:pre-wrap; }
+.empty { border:1.5px dashed var(--line); border-radius:16px; padding:26px; text-align:center; color:var(--muted); }
+dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-radius:20px; padding:26px; width:min(480px,94vw); }
+dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; margin-bottom:6px; }
+.acts { display:flex; gap:10px; margin-top:20px; justify-content:flex-end; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:12px; font-weight:500; z-index:50; display:none; max-width:92vw; }
+[hidden] { display:none !important; }
+@media (max-width:560px) { .stats { grid-template-columns:1fr 1fr 1fr; } .stat b { font-size:20px; } .stat { padding:11px; } }
+
+.tabbar { display:flex; gap:6px; margin:18px 0 22px; border-bottom:1px solid var(--line); overflow-x:auto; }
+.tabbar button { background:none; border:0; border-bottom:3px solid transparent; color:var(--muted); padding:10px 16px; font:500 15px var(--fb); cursor:pointer; white-space:nowrap; margin-bottom:-1px; }
+.tabbar button[aria-selected=true] { color:var(--ink); border-bottom-color:var(--blue); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; } @media (max-width:700px) { .two { grid-template-columns:1fr; } }
+.h2 { font-size:21px; margin:30px 0 12px; } .phead { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+.muted { color:var(--muted); } .pay { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 0; } .pay b { display:block; font:700 22px var(--fh); } .pay span { color:var(--muted); font-size:13px; }
+.qa { display:flex; flex-direction:column; gap:9px; margin-top:12px; align-items:flex-start; }
+.steps { display:flex; list-style:none; padding:0; margin:16px 0 4px; gap:0; }
+.steps li { flex:1; text-align:center; font-size:12.5px; color:var(--muted); position:relative; padding-top:22px; }
+.steps li::before { content:""; position:absolute; top:3px; left:50%; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--bg); border:2px solid var(--line); z-index:1; }
+.steps li::after { content:""; position:absolute; top:9px; left:-50%; width:100%; height:2px; background:var(--line); }
+.steps li:first-child::after { display:none; }
+.steps li.done::before { background:var(--blue); border-color:var(--blue); } .steps li.done::after, .steps li.cur::after { background:var(--blue); }
+.steps li.cur { color:var(--ink); font-weight:500; } .steps li.cur::before { border-color:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 25%,transparent); }
+.paybar { height:6px; background:var(--bg); border-radius:6px; overflow:hidden; margin:12px 0 4px; } .paybar i { display:block; height:100%; background:var(--sun); }
+.swatches { display:flex; gap:12px; flex-wrap:wrap; } .sw { width:38px; height:38px; border-radius:50%; border:3px solid transparent; cursor:pointer; padding:0; }
+.sw[aria-checked=true] { border-color:var(--ink); box-shadow:0 0 0 2px var(--bg) inset; }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="index.html">build<b>It</b></a>
+  <nav id="topnav"><a class="l" href="index.html">Back to website</a></nav>
+</div></div>
+
+<!-- SIGN IN / SIGN UP -->
+<main id="authView" hidden>
+  <div class="auth">
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="sub" id="authSub">Sign in to see your projects and orders.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabIn" aria-selected="true">Sign in</button>
+      <button type="button" role="tab" id="tabUp" aria-selected="false">Create account</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div id="upOnly" hidden>
+        <label for="fName">Full name</label><input id="fName" autocomplete="name" maxlength="100">
+        <label for="fPhone">Phone or WhatsApp (optional)</label><input id="fPhone" type="tel" autocomplete="tel" maxlength="25">
+      </div>
+      <label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required>
+      <label for="fPass">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
+      <button class="btn" id="authBtn" type="submit">Sign in</button>
+      <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+      <div class="msg" id="forgotRow"><a href="forgot-password.html" id="forgot">Forgot your password?</a></div>
+    </form>
+  </div>
+</main>
+
+<!-- SET NEW PASSWORD (after the reset email link) -->
+<main id="resetView" hidden>
+  <div class="auth">
+    <h1>New password</h1><p class="sub">Choose a new password for your account.</p>
+    <form id="resetForm" novalidate>
+      <label for="rPass">New password (8+ characters)</label><input id="rPass" type="password" autocomplete="new-password" minlength="8">
+      <button class="btn" type="submit">Save password</button>
+      <div class="msg" id="resetMsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</main>
+
+<!-- DASHBOARD -->
+<main id="appView" class="wrap" hidden>
+  <div class="hello"><h1 id="hi">Hello</h1><p id="sub">Here is everything we are building for you.</p></div>
+  <div class="tabbar" role="tablist" aria-label="Account sections">
+    <button type="button" role="tab" data-t="overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" data-t="projects" aria-selected="false">Projects</button>
+    <button type="button" role="tab" data-t="orders" aria-selected="false">Orders</button>
+    <button type="button" role="tab" data-t="settings" aria-selected="false">Settings</button>
+  </div>
+
+  <section id="t-overview" class="pane">
+    <div class="stats">
+      <div class="stat"><b id="sProj">0</b><span>Projects</span></div>
+      <div class="stat"><b id="sActive">0</b><span>In progress</span></div>
+      <div class="stat"><b id="sOrd">0</b><span>Orders</span></div>
+    </div>
+    <div class="two">
+      <div class="item"><h3>Payments</h3>
+        <div class="pay"><div><b id="payTotal">$0</b><span>Total</span></div><div><b id="payPaid">$0</b><span>Paid</span></div><div><b id="payLeft">$0</b><span>Left to pay</span></div></div>
+        <div class="bar"><i id="payBar" style="width:0"></i></div><small id="payNote">No priced projects yet.</small></div>
+      <div class="item"><h3>Quick actions</h3><div class="qa">
+        <button class="btn sm" type="button" id="qaOrder">New order</button>
+        <a class="btn ghost sm" href="https://wa.me/201010569441" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        <a class="btn ghost sm" href="mailto:support@buildit.indevs.in">Email support</a>
+        <a class="btn ghost sm" href="index.html#work">See sample work</a></div></div>
+    </div>
+    <h2 class="h2">Current project</h2><div class="list" id="featured"></div>
+    <h2 class="h2">Latest order</h2><div class="list" id="latestOrder"></div>
+  </section>
+
+  <section id="t-projects" class="pane" hidden><div class="list" id="projects"></div></section>
+
+  <section id="t-orders" class="pane" hidden>
+    <div class="phead"><span class="muted">Every request you sent us.</span><button class="btn sm" id="newOrder" type="button">New order</button></div>
+    <div class="list" id="orders"></div>
+  </section>
+
+  <section id="t-settings" class="pane" hidden>
+    <div class="two">
+      <form class="item" id="profileForm" novalidate><h3>Your details</h3>
+        <label for="setEmail">Email</label><input id="setEmail" disabled>
+        <label for="setName">Full name</label><input id="setName" maxlength="100" autocomplete="name">
+        <label for="setPhone">Phone or WhatsApp</label><input id="setPhone" maxlength="25" type="tel" autocomplete="tel">
+        <button class="btn sm" type="submit" style="margin-top:16px">Save details</button><div class="msg" id="profMsg" role="status"></div></form>
+      <form class="item" id="passForm" novalidate><h3>Change password</h3>
+        <label for="newPass">New password (8+ characters)</label><input id="newPass" type="password" minlength="8" autocomplete="new-password">
+        <button class="btn sm" type="submit" style="margin-top:16px">Save password</button><div class="msg" id="passMsg" role="status"></div></form>
+    </div>
+    <div class="item" style="margin-top:12px"><h3>Make it yours</h3><p class="muted" style="margin:6px 0 12px">Pick the accent color for your account pages. It is saved on this device.</p>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent color"></div></div>
+    <div class="item" style="margin-top:12px"><h3>Sign out</h3><p class="muted" style="margin:6px 0 12px">You can sign back in any time.</p>
+      <button class="btn ghost sm" type="button" id="outBtn">Sign out</button></div>
+  </section>
+  <p style="margin:40px 0 60px;color:var(--muted);font-size:14px">Need something changed? Email <a href="mailto:support@buildit.indevs.in">support@buildit.indevs.in</a> or call <a href="tel:+201010569441">+201010569441</a>.</p>
+</main>
+
+<dialog id="orderDlg">
+  <form id="orderForm" method="dialog" novalidate>
+    <h2>New order</h2><p style="color:var(--muted);margin:0">Tell us what you need. We review it and reply with a quote.</p>
+    <label for="oService">What do you need?</label>
+    <select id="oService"><option>Website</option><option>Own your code</option><option>Online store</option><option>Booking system</option><option>Discord bot</option><option>Desktop program</option><option>Something else</option></select>
+    <label for="oBudget">Rough budget (optional)</label><input id="oBudget" maxlength="60" placeholder="For example $500">
+    <label for="oDetails">Details</label><textarea id="oDetails" maxlength="2000" placeholder="What does your business do, and what should this do for it?"></textarea>
+    <div class="msg err" id="oMsg" role="alert"></div>
+    <div class="acts"><button type="button" class="btn ghost" id="oCancel">Close</button><button type="submit" class="btn" id="oSend">Send order</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const CFG = window.BUILDIT_CONFIG;
+  const ADMIN = 'youssefashraff60@gmail.com';
+  if (!window.supabase) { document.body.insertAdjacentHTML('beforeend', '<p style="text-align:center;margin:12vh 20px">Could not load. Check your internet connection and refresh the page.</p>'); return; }
+  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  let profile = {}, mode = 'in', user = null, channel = null, recovering = /type=recovery/.test(location.hash);
+
+  const money = n => n == null ? 'To be quoted' : '$' + Number(n).toLocaleString('en-US');
+  const day = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const label = s => ({ planning: 'Planning', building: 'Building', review: 'In review', delivered: 'Delivered',
+    pending: 'Waiting for us', accepted: 'Accepted', in_progress: 'In progress', completed: 'Completed', cancelled: 'Cancelled' }[s] || s);
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => t.style.display = 'none', 3000); }
+  function show(v) { ['authView', 'resetView', 'appView'].forEach(x => $(x).hidden = x !== v); }
+  function msg(id, text, cls) { const m = $(id); m.textContent = text || ''; m.className = 'msg' + (cls ? ' ' + cls : ''); }
+  const nice = e => {
+    const t = (e && e.message || '').toLowerCase();
+    if (t.includes('invalid login')) return 'Wrong email or password.';
+    if (t.includes('already registered')) return 'This email already has an account. Try signing in.';
+    if (t.includes('email not confirmed')) return 'Please confirm your email first. Check your inbox.';
+    if (t.includes('rate limit')) return 'Too many tries. Wait a minute and try again.';
+    if (t.includes('password')) return 'Password needs at least 8 characters.';
+    return 'Something went wrong. Please try again.';
+  };
+
+  /* ---------- sign in / up ---------- */
+  function setMode(m) {
+    mode = m; const up = m === 'up';
+    $('tabIn').setAttribute('aria-selected', !up); $('tabUp').setAttribute('aria-selected', up);
+    $('upOnly').hidden = !up; $('forgotRow').hidden = up;
+    $('authTitle').textContent = up ? 'Create your account' : 'Welcome back';
+    $('authSub').textContent = up ? 'Track your projects and place orders in one place.' : 'Sign in to see your projects and orders.';
+    $('authBtn').textContent = up ? 'Create account' : 'Sign in';
+    $('fPass').autocomplete = up ? 'new-password' : 'current-password';
+    msg('authMsg', '');
+  }
+  $('tabIn').onclick = () => setMode('in'); $('tabUp').onclick = () => setMode('up');
+
+  $('authForm').onsubmit = async e => {
+    e.preventDefault(); msg('authMsg', '');
+    const email = $('fEmail').value.trim(), password = $('fPass').value, name = $('fName').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return msg('authMsg', 'Please enter a valid email.', 'err');
+    if (password.length < 8) return msg('authMsg', 'Password needs at least 8 characters.', 'err');
+    if (mode === 'up' && !name) return msg('authMsg', 'Please add your name.', 'err');
+    $('authBtn').disabled = true;
+    try {
+      if (mode === 'in') {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      } else {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name, phone: $('fPhone').value.trim() }, emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (!data.session) { setMode('in'); msg('authMsg', 'Account created. Check your email and click the link to confirm, then sign in.', 'ok'); }
+      }
+    } catch (err) { msg('authMsg', nice(err), 'err'); }
+    $('authBtn').disabled = false;
+  };
+  $('forgot').onclick = () => { const e = $('fEmail').value.trim(); if (e) $('forgot').href = 'forgot-password.html?email=' + encodeURIComponent(e); };
+  $('resetForm').onsubmit = async e => {
+    e.preventDefault();
+    if ($('rPass').value.length < 8) return msg('resetMsg', 'Password needs at least 8 characters.', 'err');
+    const { error } = await sb.auth.updateUser({ password: $('rPass').value });
+    if (error) return msg('resetMsg', nice(error), 'err');
+    recovering = false; toast('Password saved'); history.replaceState(null, '', location.pathname); sb.auth.getSession().then(r => enter(r.data.session));
+  };
+
+  /* ---------- dashboard ---------- */
+  const STEPS = [['planning', 'Planning'], ['building', 'Building'], ['review', 'In review'], ['delivered', 'Delivered']];
+  function projectCard(p) {
+    const c = el('div', 'item'), r = el('div', 'row'), l = el('div');
+    l.append(el('h3', '', p.title)); l.append(el('small', '', (p.service ? p.service + ' · ' : '') + 'started ' + day(p.created_at)));
+    r.append(l, el('span', 'pill ' + p.status, label(p.status))); c.append(r);
+    const idx = STEPS.findIndex(x => x[0] === p.status), ol = el('ol', 'steps');
+    STEPS.forEach((x, i) => ol.append(el('li', i < idx || p.status === 'delivered' ? 'done' : i === idx ? 'cur' : '', x[1]))); c.append(ol);
+    const b = el('div', 'bar'); b.setAttribute('role', 'progressbar'); b.setAttribute('aria-label', 'Progress'); b.setAttribute('aria-valuenow', p.progress); b.setAttribute('aria-valuemin', 0); b.setAttribute('aria-valuemax', 100);
+    const i = el('i'); i.style.width = p.progress + '%'; b.append(i); c.append(b);
+    const m = el('div', 'meta');
+    let due = p.due_date ? day(p.due_date) : 'Not set';
+    if (p.due_date && p.status !== 'delivered') { const d = Math.ceil((new Date(p.due_date) - new Date()) / 864e5); due += d > 0 ? ' (' + d + ' days left)' : d === 0 ? ' (today)' : ' (late)'; }
+    [['Progress', p.progress + '%'], ['Due', due]].forEach(([k, v]) => { const sp = el('span', '', k + ' '); sp.append(el('b', '', v)); m.append(sp); });
+    c.append(m);
+    if (p.price != null) {
+      const pb = el('div', 'paybar'), pi = el('i'); pi.style.width = (p.price > 0 ? Math.min(100, p.paid / p.price * 100) : 0) + '%'; pb.append(pi); c.append(pb);
+      c.append(el('small', '', 'Paid ' + money(p.paid) + ' of ' + money(p.price) + ' · ' + money(Math.max(0, p.price - p.paid)) + ' left'));
+    } else c.append(el('small', '', 'Price: to be quoted'));
+    if (p.client_note) c.append(el('div', 'note', p.client_note));
+    return c;
+  }
+  function drawProjects(rows) {
+    const box = $('projects'); box.replaceChildren();
+    if (!rows.length) { box.append(el('div', 'empty', 'No projects yet. Place an order and your project will appear here once we start.')); return; }
+    rows.forEach(p => box.append(projectCard(p)));
+  }
+  function drawOverview(pr, or) {
+    const priced = pr.filter(p => p.price != null), total = priced.reduce((a, p) => a + Number(p.price), 0), paid = pr.reduce((a, p) => a + Number(p.paid || 0), 0);
+    $('payTotal').textContent = money(total); $('payPaid').textContent = money(paid); $('payLeft').textContent = money(Math.max(0, total - paid));
+    $('payBar').style.width = (total > 0 ? Math.min(100, paid / total * 100) : 0) + '%';
+    $('payNote').textContent = priced.length ? 'Across ' + priced.length + ' priced project' + (priced.length > 1 ? 's' : '') + '.' : 'No priced projects yet.';
+    const cur = pr.find(p => p.status !== 'delivered') || pr[0], f = $('featured'); f.replaceChildren();
+    f.append(cur ? projectCard(cur) : el('div', 'empty', 'Nothing in progress yet. Start with a new order.'));
+    const lo = $('latestOrder'); lo.replaceChildren();
+    if (or[0]) { const t = $('orders'); drawOrders([or[0]], lo); } else lo.append(el('div', 'empty', 'No orders yet.'));
+  }
+  function drawOrders(rows, target) {
+    const box = target || $('orders'); box.replaceChildren();
+    if (!rows.length) { box.append(el('div', 'empty', 'You have not placed an order yet. Click New order to start.')); return; }
+    rows.forEach(o => {
+      const c = el('div', 'item'), r = el('div', 'row'), l = el('div');
+      l.append(el('h3', '', o.service)); l.append(el('small', '', 'Ordered ' + day(o.created_at)));
+      r.append(l, el('span', 'pill ' + o.status, label(o.status))); c.append(r);
+      const m = el('div', 'meta');
+      const q = el('span', '', 'Quote '); q.append(el('b', '', money(o.price))); m.append(q);
+      if (o.budget) { const bb = el('span', '', 'Your budget '); bb.append(el('b', '', o.budget)); m.append(bb); }
+      c.append(m);
+      if (o.details) c.append(el('div', 'note', o.details));
+      if (o.status === 'pending') {
+        const a = el('div', 'acts'); a.style.justifyContent = 'flex-start';
+        const x = el('button', 'btn ghost sm', 'Cancel order'); x.type = 'button';
+        x.onclick = async () => { if (!confirm('Cancel this order?')) return; const { error } = await sb.rpc('cancel_order', { p_id: o.id }); if (error) toast('Could not cancel. Try again.'); else { toast('Order cancelled'); load(); } };
+        a.append(x); c.append(a);
+      }
+      box.append(c);
+    });
+  }
+  async function load() {
+    const [pr, or, pf] = await Promise.all([
+      sb.from('buildit_projects').select('*').eq('client_id', user.id).order('created_at', { ascending: false }),
+      sb.from('buildit_orders').select('*').eq('client_id', user.id).order('created_at', { ascending: false }),
+      sb.from('profiles').select('full_name,phone').eq('id', user.id).maybeSingle()
+    ]);
+    if (pr.error || or.error) { toast('Could not load your data. Refresh the page.'); return; }
+    profile = pf.data || {};
+    const name = profile.full_name || (user.user_metadata && user.user_metadata.full_name) || '';
+    $('hi').textContent = name ? 'Hello, ' + name.split(' ')[0] : 'Hello';
+    $('sProj').textContent = pr.data.length;
+    $('sActive').textContent = pr.data.filter(p => p.status !== 'delivered').length;
+    $('sOrd').textContent = or.data.length;
+    if (document.activeElement !== $('setName')) { $('setName').value = name; $('setPhone').value = profile.phone || ''; }
+    $('setEmail').value = user.email || '';
+    drawProjects(pr.data); drawOrders(or.data); drawOverview(pr.data, or.data);
+  }
+  function listen() {
+    if (channel) sb.removeChannel(channel);
+    channel = sb.channel('mine-' + user.id)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_projects' }, load)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_orders' }, load)
+      .subscribe();
+  }
+
+  /* ---------- new order ---------- */
+  $('newOrder').onclick = () => { $('oMsg').textContent = ''; $('orderDlg').showModal(); };
+  $('oCancel').onclick = () => $('orderDlg').close();
+  $('orderForm').onsubmit = async e => {
+    e.preventDefault();
+    const details = $('oDetails').value.trim();
+    if (details.length < 5) { $('oMsg').textContent = 'Please describe what you need in a few words.'; return; }
+    $('oSend').disabled = true;
+    const { error } = await sb.rpc('place_order', { p_service: $('oService').value, p_details: details, p_budget: $('oBudget').value.trim() });
+    $('oSend').disabled = false;
+    if (error) { $('oMsg').textContent = /too many/i.test(error.message) ? 'Too many orders in a short time. Try again later.' : 'Could not send your order. Please try again.'; return; }
+    $('orderDlg').close(); $('oDetails').value = ''; $('oBudget').value = ''; toast('Order sent. We will reply with a quote.'); load();
+  };
+
+  /* ---------- session ---------- */
+  function enter(session) {
+    if (!session) { user = null; if (channel) sb.removeChannel(channel); channel = null; $('topnav').replaceChildren(Object.assign(el('a', 'l', 'Back to website'), { href: 'index.html' })); show('authView'); return; }
+    user = session.user;
+    if (user.email === ADMIN) { location.replace('admin-portal.html'); return; }
+    const nav = $('topnav'); nav.replaceChildren();
+    const w = el('a', 'l', 'Website'); w.href = 'index.html'; nav.append(w);
+    const out = el('button', 'btn ghost sm', 'Sign out'); out.type = 'button'; out.onclick = () => sb.auth.signOut(); nav.append(out);
+    show('appView'); load(); listen();
+  }
+  sb.auth.onAuthStateChange((ev, session) => {
+    if (ev === 'PASSWORD_RECOVERY') { recovering = true; show('resetView'); return; }
+    if (recovering && ev !== 'SIGNED_OUT') return;
+    if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') setTimeout(() => enter(session), 0);
+  });
+
+  /* ---------- tabs, settings, accent color ---------- */
+  document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabbar button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.pane').forEach(x => x.hidden = x.id !== 't-' + b.dataset.t);
+  });
+  $('qaOrder').onclick = () => $('newOrder').click();
+  $('profileForm').onsubmit = async e => {
+    e.preventDefault(); msg('profMsg', '');
+    const { error } = await sb.from('profiles').update({ full_name: $('setName').value.trim(), phone: $('setPhone').value.trim() }).eq('id', user.id);
+    msg('profMsg', error ? 'Could not save. Check the phone number.' : 'Saved.', error ? 'err' : 'ok'); if (!error) load();
+  };
+  $('passForm').onsubmit = async e => {
+    e.preventDefault();
+    if ($('newPass').value.length < 8) return msg('passMsg', 'Password needs at least 8 characters.', 'err');
+    const { error } = await sb.auth.updateUser({ password: $('newPass').value });
+    msg('passMsg', error ? nice(error) : 'Password changed.', error ? 'err' : 'ok'); if (!error) $('newPass').value = '';
+  };
+  $('outBtn').onclick = () => sb.auth.signOut();
+  const COLORS = [['Teal', '#35d0c0'], ['Sky', '#5b9dff'], ['Violet', '#a78bfa'], ['Sunset', '#ffb36b'], ['Pink', '#ff7eb6'], ['Lime', '#b4e04a']];
+  function accent(c, save) {
+    document.documentElement.style.setProperty('--blue', c);
+    document.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-checked', x.dataset.c === c));
+    if (save) try { localStorage.setItem('bi-accent', c); } catch (e) {}
+  }
+  COLORS.forEach(([n, c]) => { const b = el('button', 'sw'); b.type = 'button'; b.dataset.c = c; b.style.background = c; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', n); b.onclick = () => accent(c, true); $('swatches').append(b); });
+  try { accent(localStorage.getItem('bi-accent') || COLORS[0][1]); } catch (e) { accent(COLORS[0][1]); }
+  setMode(location.hash === '#signup' ? 'up' : 'in');
+  addEventListener('hashchange', () => { if (!user) setMode(location.hash === '#signup' ? 'up' : 'in'); });
+})();
+</script>
+</body>
+</html>
