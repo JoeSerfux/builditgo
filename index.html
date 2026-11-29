@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>buildit – websites and systems for your company</title>
+<meta name="description" content="buildIt builds websites, online stores, booking systems, Discord bots, and desktop programs for companies. Leave the coding to us.">
+<meta name="theme-color" content="#061211">
+<meta property="og:title" content="buildIt – build your company, leave the coding to us">
+<meta property="og:description" content="Websites, online stores, booking systems, bots, and software for growing companies. Get a custom quote.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2335d0c0'/%3E%3Crect x='11.5' y='7' width='7' height='26.500' rx='3.500' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   buildIt website styles
+
+   1. COLORS AND FONTS   <- change the look of the whole site here
+   2. Page basics
+   3. Top menu
+   4. Buttons
+   5. Hero (top of the page)
+   6. Industries strip
+   7. Sections, headings, cards
+   8. Technologies
+   9. Price calculator
+  10. Process steps
+  11. Work
+  12. Pricing
+  13. Questions
+  14. Contact form
+  15. Footer
+  16. Phones and small screens
+   ===================================================================== */
+
+
+/* ---------- 1. COLORS AND FONTS ---------- */
+:root {
+  --bg: #061211;        /* page background: deep teal-black */
+  --surface: #0f2726;    /* cards */
+  --ink: #eefcf8;        /* main text: mint white */
+  --muted: #aacdc6;      /* soft text */
+  --line: #265150;       /* thin borders */
+  --blue: #35d0c0;       /* main brand color: glowing teal */
+  --onblue: #04201f;     /* text on top of teal */
+  --sun: #ffcb9a;        /* peach accent */
+  --dark: #0d5a5c;       /* the big calculator panel */
+  --ondark: #fff;
+  --darksurf: rgba(255, 255, 255, .08);
+
+  --brand-1: #22b3a8;       /* icon and number circles: teal... */
+  --brand-2: #116466;       /* ...to deep teal */
+  --brand-deep-1: #116466;  /* big panels and the logo: deep teal... */
+  --brand-deep-2: #072f30;  /* ...to near black */
+
+  --font-heading: "Chakra Petch", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  
+}
+
+
+/* ---------- 2. Page basics ---------- */
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); overflow-x: hidden;
+  font: 400 17px/1.6 var(--font-body);
+  background:
+    radial-gradient(45% 80vh at 0% 100%, rgba(53, 208, 192, .14), transparent 72%) fixed no-repeat,
+    radial-gradient(70% 640px at 0% 360px, rgba(17, 100, 102, .40), transparent 74%) no-repeat,
+    var(--bg);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); }
+body::after { content: ""; position: absolute; inset: 0 0 auto; height: 900px; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 380px at 100% 0%, rgba(255, 203, 154, .16), transparent 75%); }
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.05; margin: 0; letter-spacing: -.025em; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--sun); outline-offset: 2px;
+}
+
+
+/* ---------- 3. Top menu ---------- */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+.logo { font: 800 26px var(--font-heading); text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+.logo svg { width: 38px; height: 38px; }
+.logo b { color: var(--blue); }
+.nav nav { display: flex; gap: 24px; align-items: center; font-size: 15px; }
+.nav nav a { text-decoration: none; color: var(--muted); }
+.nav nav a:hover { color: var(--ink); }
+.nav nav a.btn { color: var(--onblue); }
+
+
+/* ---------- 4. Buttons ---------- */
+.btn { display: inline-block; background: var(--blue); color: var(--onblue); padding: 14px 24px; border-radius: 12px; font: 500 16px var(--font-body); text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px var(--blue); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+.btn.sun { background: #fff; color: #04201f; }
+
+
+/* ---------- 5. Hero (top of the page) ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 50px; align-items: center; padding: 70px 0 60px; position: relative; }
+.hero::before { content: ""; position: absolute; inset: 0 -22px; z-index: -1; pointer-events: none;
+  background: radial-gradient(rgba(53, 208, 192, .32) 1px, transparent 1.6px) 0 0 / 7px 7px;
+  -webkit-mask: linear-gradient(90deg, #000, transparent 42%); mask: linear-gradient(90deg, #000, transparent 42%); }
+.hero h1 { font-size: clamp(40px, 5.4vw, 72px); font-weight: 800; }
+.hero h1 span { display: inline-block; background: var(--sun); color: #04201f; padding: 0 .14em; border-radius: .16em; transform: rotate(-1.5deg); }
+.hero p { color: var(--muted); font-size: 20px; max-width: 28em; margin: 24px 0 30px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.proof { margin-top: 28px; font-size: 15px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+.proof i { font-style: normal; color: var(--blue); font-weight: 500; }
+
+/* the animated browser window */
+.stage { position: relative; }
+.win { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .5); overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.bar em { margin-left: 10px; font: normal 13px var(--font-body); color: var(--muted); background: var(--bg); padding: 3px 14px; border-radius: 99px; flex: 1; max-width: 230px; }
+.screen { padding: 16px; display: grid; gap: 12px; }
+.b { animation: build 9s cubic-bezier(.2, .8, .2, 1) infinite both; animation-delay: var(--d); }
+@keyframes build { 0% { opacity: 0; transform: translateY(16px) scale(.97); } 7%, 86% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(-6px); } }
+.m-nav { display: flex; justify-content: space-between; align-items: center; }
+.m-nav span { height: 10px; width: 70px; background: var(--ink); border-radius: 5px; }
+.m-nav div { display: flex; gap: 8px; }
+.m-nav div i { height: 8px; width: 34px; background: var(--line); border-radius: 4px; }
+.m-hero { background: var(--dark); border-radius: 12px; padding: 22px 18px; }
+.m-hero s { display: block; height: 14px; background: var(--ondark); border-radius: 7px; width: 70%; margin-bottom: 9px; text-decoration: none; }
+.m-hero s + s { width: 48%; background: var(--sun); }
+.m-hero u { display: inline-block; margin-top: 8px; height: 24px; width: 90px; background: #fff; border-radius: 8px; }
+.m-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.m-stats div { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; }
+.m-stats small { display: block; height: 6px; width: 50%; background: var(--line); border-radius: 3px; margin-bottom: 8px; }
+.m-stats strong { font: 800 20px var(--font-heading); }
+.m-chart { display: flex; align-items: flex-end; gap: 8px; height: 80px; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; }
+.m-chart i { flex: 1; background: var(--blue); border-radius: 4px 4px 0 0; height: var(--h); }
+.m-chart i:nth-child(3n) { background: var(--sun); }
+.chip { position: absolute; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 500; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5); display: flex; gap: 8px; align-items: center; animation: float 5s ease-in-out infinite; }
+.chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.chip.c2::before { background: var(--sun); }
+.c1 { left: -28px; top: 24%; }
+.c2 { right: -14px; bottom: 18%; animation-delay: -2.5s; }
+@keyframes float { 50% { transform: translateY(-9px); } }
+
+
+/* ---------- 6. Industries strip ---------- */
+.mq { border-block: 1px solid var(--line); overflow: hidden; padding: 18px 0; background: var(--surface); }
+.mq div { display: flex; gap: 46px; width: max-content; animation: slide 32s linear infinite; font: 600 22px var(--font-heading); color: var(--muted); }
+.mq span::after { content: "✦"; color: var(--sun); margin-left: 46px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+
+/* ---------- 7. Sections, headings, cards ---------- */
+section { padding: 92px 0; }
+section.flush { padding-top: 0; }
+h2 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 800; margin-bottom: 14px; }
+section h2 { text-align: center; }
+.lead { color: var(--muted); max-width: 34em; margin: 0 auto 52px; text-align: center; font-size: 19px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 30px; transition: transform .2s, border-color .2s, box-shadow .2s; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 18px 40px -26px rgba(53, 208, 192, .45); }
+.card:hover { transform: translateY(-6px); border-color: var(--blue); box-shadow: 0 26px 50px -24px rgba(53, 208, 192, .6); }
+.card h3 { font-size: 23px; margin-bottom: 10px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+#services .card h3 { font-size: 24px; }
+.ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; color: #fff; background: linear-gradient(135deg, var(--brand-1), var(--brand-2)); box-shadow: 0 12px 22px -10px var(--brand-2); }
+.ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chips span { font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 99px; background: color-mix(in srgb, var(--blue) 10%, var(--bg)); border: 1.5px solid color-mix(in srgb, var(--blue) 25%, var(--bg)); }
+
+
+/* ---------- 8. Technologies ---------- */
+.tech { background: radial-gradient(rgba(53, 208, 192, .16) 1px, transparent 1.6px) 0 0 / 8px 8px, color-mix(in srgb, var(--blue) 6%, var(--bg)); border-block: 1px solid var(--line); }
+.tech .grid { display: block; background: var(--surface); border: 1.5px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(53, 208, 192, .5); }
+.tech .card { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 20px 30px; box-shadow: none; transform: none; }
+.tech .card:last-child { border-bottom: 0; }
+.tech .card:hover { background: color-mix(in srgb, var(--blue) 4%, var(--surface)); }
+.tech .card h3 { font-size: 20px; margin: 0; }
+.tech .chips { margin: 0; }
+
+
+/* ---------- 9. Price calculator ---------- */
+.dark { position: relative; overflow: hidden; margin: 0 12px; border-radius: 36px; color: var(--ondark); background: linear-gradient(140deg, var(--dark), color-mix(in srgb, var(--dark) 68%, #1b8f8f)); }
+.dark::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .32), transparent 68%); pointer-events: none; }
+.dark .wrap { position: relative; }
+.dark .lead { color: #d1e8e2; }
+.conf { display: grid; grid-template-columns: 1.1fr 1fr; gap: 34px; align-items: start; }
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--darksurf); color: var(--ondark); border: 1.5px solid rgba(255, 255, 255, .3); border-radius: 14px; padding: 15px 18px; cursor: pointer; font: 500 17px var(--font-body); width: 100%; }
+.opt small { display: block; color: #d1e8e2; font-weight: 400; font-size: 14px; }
+.opt .t { flex: 1; }
+.opt .p { font-weight: 500; color: #d1e8e2; }
+.opt .k { width: 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(255, 255, 255, .55); display: grid; place-items: center; font-size: 15px; color: transparent; }
+.opt[aria-pressed="true"] { border-color: #fff; background: rgba(255, 255, 255, .26); }
+.opt[aria-pressed="true"] .k { background: #fff; border-color: #fff; color: #04201f; }
+.sum { background: var(--surface); color: var(--ink); border-radius: 26px; padding: 26px; position: sticky; top: 90px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .6); }
+.sum h3 { font-size: 22px; margin-bottom: 14px; }
+.sum small { color: var(--muted); }
+.sum .btn { width: 100%; text-align: center; margin-top: 16px; }
+.tower { display: flex; flex-direction: column-reverse; gap: 6px; min-height: 150px; border-bottom: 4px solid var(--ink); padding-bottom: 6px; margin-bottom: 18px; }
+.blk { padding: 10px 14px; border-radius: 8px; font-weight: 500; font-size: 15px; background: var(--sun); color: #04201f; animation: drop .35s ease-out; }
+.blk:nth-child(2n) { background: var(--blue); color: var(--onblue); }
+@keyframes drop { from { transform: translateY(-20px); opacity: 0; } }
+.none { color: var(--muted); margin: auto; text-align: center; }
+.tot { display: flex; flex-wrap: wrap; gap: 4px; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.tot strong { font: 800 28px var(--font-heading); }
+
+
+/* ---------- 10. Process steps ---------- */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; position: relative; counter-reset: s; }
+.step { counter-increment: s; background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 28px; box-shadow: 0 18px 40px -30px rgba(53, 208, 192, .5); }
+.step::before { content: counter(s); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; margin-bottom: 16px; color: #fff; font: 800 20px var(--font-heading); background: linear-gradient(135deg, var(--brand-1), var(--brand-2)); box-shadow: 0 10px 20px -8px var(--brand-2); }
+.step h3 { font-size: 24px; margin-bottom: 8px; }
+.step p { margin: 0; color: var(--muted); }
+.step .d { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 500; background: var(--surface); border: 1.5px solid var(--line); padding: 3px 12px; border-radius: 99px; }
+
+
+/* ---------- 11. Work ---------- */
+.shot { position: relative; height: 170px; margin-bottom: 18px; padding: 44px 16px 0; border-radius: 14px; display: flex; gap: 8px; align-items: flex-end; overflow: hidden; }
+.shot::before { content: ""; position: absolute; left: 14px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .9); box-shadow: 14px 0 0 rgba(255, 255, 255, .9), 28px 0 0 rgba(255, 255, 255, .9); }
+.s1 { background: #0e9f94; }
+.s2 { background: #151d42; }
+.s2 i { background: #ff7a1a; }
+.s3 { background: #c4502c; }
+.shot i { flex: 1; background: rgba(255, 255, 255, .9); border-radius: 6px 6px 0 0; height: var(--h); }
+.s3 i { background: #fff; }
+a.work-link { display: block; text-decoration: none; color: inherit; }
+.view { display: block; margin-top: 16px; font-size: 15px; font-weight: 500; color: var(--blue); transition: transform .2s; }
+a.work-link:hover .view { transform: translateX(6px); }
+.tag { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 500; color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--bg)); padding: 5px 13px; border-radius: 99px; }
+
+
+/* ---------- 12. Pricing ---------- */
+.plan { display: flex; flex-direction: column; }
+.plan ul { flex: 1; padding: 0; margin: 18px 0 0; list-style: none; color: var(--muted); font-size: 16px; }
+.plan li { padding: 6px 0 6px 28px; position: relative; }
+.plan li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 800; }
+.plan .big { font: 800 30px var(--font-heading); margin: 10px 0 4px; }
+.dep { display: block; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.plan .btn { margin-top: 26px; text-align: center; background: transparent; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+.plan .btn:hover { border-color: var(--blue); color: var(--blue); }
+/* the highlighted "Most chosen" card */
+.plan.hl { position: relative; color: #fff; border: 0; transform: translateY(-10px); background: linear-gradient(160deg, var(--brand-deep-1), var(--brand-deep-2)); box-shadow: 0 40px 70px -30px var(--brand-deep-2); }
+.plan.hl::after { content: attr(data-badge); position: absolute; top: -14px; right: 22px; background: var(--blue); color: var(--onblue); font-size: 13px; font-weight: 500; padding: 3px 12px; border-radius: 99px; border: 3px solid var(--bg); }
+.plan.hl p, .plan.hl ul, .plan.hl .dep { color: #d1e8e2; }
+.plan.hl li::before { color: #fff; }
+.plan.hl .btn { background: #fff; color: #04201f; border: 0; }
+
+
+/* ---------- 13. Questions ---------- */
+.faq { max-width: 820px; margin: 30px auto 0; }
+details { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 22px 26px; margin-bottom: 12px; }
+details[open] { border-color: var(--blue); box-shadow: 0 20px 40px -30px rgba(53, 208, 192, .6); }
+summary { cursor: pointer; font: 600 21px var(--font-heading); list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--blue); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 12px 0 0; color: var(--muted); }
+
+
+/* ---------- 14. Contact form ---------- */
+.final { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin: 0 0 70px; padding: 72px 48px; border-radius: 36px; color: var(--onblue); background: linear-gradient(140deg, var(--brand-deep-1), var(--brand-deep-2)); }
+.final::before { content: ""; position: absolute; width: 460px; height: 460px; left: -120px; bottom: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .3), transparent 68%); }
+.final > * { position: relative; }
+.final { grid-template-columns: 1fr 1.05fr; }
+.final h2 { font-size: clamp(34px, 4.4vw, 54px); text-align: left; }
+.final h2 span { display: inline-block; background: #fff; color: #04201f; padding: 0 .14em; border-radius: .16em; transform: rotate(-1.5deg); }
+.final p { opacity: .92; margin: 18px 0 0; font-size: 19px; }
+.next { list-style: none; counter-reset: n; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.next li { counter-increment: n; display: flex; align-items: center; gap: 12px; font-size: 16px; }
+.next li::before { content: counter(n); flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 14px var(--font-heading); background: rgba(255, 255, 255, .18); border: 1.5px solid rgba(255, 255, 255, .45); }
+.cinfo { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.cinfo a { color: #fff; text-decoration: none; font-size: 16px; display: inline-flex; gap: 10px; align-items: baseline; padding: 10px 18px; border-radius: 99px; background: rgba(255, 255, 255, .14); border: 1.5px solid rgba(255, 255, 255, .32); transition: background .2s; }
+.cinfo a:hover { background: rgba(255, 255, 255, .26); }
+.cinfo b { font-weight: 500; opacity: .75; font-size: 14px; }
+
+/* the form card */
+.fm { position: relative; display: grid; gap: 16px; padding: 32px 30px 28px; border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .65); }
+.fm h3 { font-size: 26px; }
+.fm .sub { margin: -8px 0 0; color: var(--muted); font-size: 15px; }
+.stamp { position: absolute; top: -14px; right: 24px; transform: rotate(3deg); background: var(--sun); color: #04201f; font-size: 13px; font-weight: 500; padding: 5px 14px; border-radius: 99px; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .6); }
+.fm .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fld { position: relative; }
+.fld input, .fld textarea { width: 100%; padding: 23px 16px 8px; font: 400 16px var(--font-body); color: var(--ink); border-radius: 14px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--blue) 5%, var(--bg)); transition: border-color .2s, box-shadow .2s, background .2s; }
+.fld textarea { min-height: 118px; resize: vertical; }
+.fld input:hover, .fld textarea:hover { border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+.fld input:focus, .fld textarea:focus { outline: 0; border-color: var(--blue); background: var(--surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); }
+.fld input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 40px color-mix(in srgb, var(--blue) 8%, var(--surface)) inset; }
+.fld label { position: absolute; left: 17px; top: 16px; color: var(--muted); font-size: 16px; pointer-events: none; transition: top .18s, font-size .18s, color .18s; }
+.fld input:focus + label, .fld textarea:focus + label { color: var(--blue); }
+.fld input:focus + label, .fld input:not(:placeholder-shown) + label, .fld textarea:focus + label, .fld textarea:not(:placeholder-shown) + label { top: 7px; font-size: 12px; }
+.fl { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font: 500 14px var(--font-body); color: var(--ink); cursor: pointer; padding: 8px 15px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--surface); transition: transform .15s, background .2s, border-color .2s, color .2s; }
+.pill:hover { transform: translateY(-2px); border-color: var(--blue); }
+.pill[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--onblue); }
+.send { width: 100%; padding: 16px 24px; font-size: 17px; text-align: center; }
+.send:disabled { opacity: .7; cursor: wait; }
+.fine { text-align: center; color: var(--muted); font-size: 13px; margin-top: -4px; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* hidden spam trap, keep it */
+.fs { font-size: 15px; font-weight: 500; }
+.fs:empty { display: none; }
+.fs:not(:empty) { padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--blue) 11%, var(--surface)); color: var(--ink); }
+.fs.err { background: color-mix(in srgb, #e5484d 13%, var(--surface)); color: color-mix(in srgb, #e5484d 72%, var(--ink)); }
+
+
+/* ---------- 15. Footer ---------- */
+footer { padding: 26px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+
+/* ---------- 16. Phones and small screens ---------- */
+@media (max-width: 880px) {
+  .hero, .conf, .final { grid-template-columns: 1fr; }
+  .hero { padding-top: 36px; }
+  .nav nav a:not(.btn) { display: none; }
+  .sum { position: static; }
+  .c1 { left: -6px; }
+  .c2 { right: -6px; }
+  section { padding: 64px 0; }
+  section.flush { padding-top: 0; }
+  .tech .card { grid-template-columns: 1fr; gap: 10px; }
+  .plan.hl { transform: none; }
+  .final { padding: 44px 20px; }
+  .fm { padding: 28px 20px 24px; }
+}
+/* Visitors who prefer less movement get no animations */
+@media (max-width: 520px) { .fm .row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+
+/* ---------- menu button (3 dashes) + dropdown: works on every screen size ---------- */
+.nav .wrap { position: relative; }
+.navr { display: flex; align-items: center; gap: 10px; }
+.navlogin { padding: 9px 16px; font-size: 12px; }
+.burger { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-content: center; gap: 5px; padding: 0; }
+.burger i { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .25s, opacity .2s; }
+.nav.menu-open .burger i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav.menu-open .burger i:nth-child(2) { opacity: 0; }
+.nav.menu-open .burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav nav#menu { display: none; position: absolute; top: calc(100% + 8px); right: 22px; width: min(300px, calc(100vw - 44px)); flex-direction: column; align-items: stretch; gap: 0; padding: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+.nav.menu-open nav#menu { display: flex; }
+.nav nav#menu a:not(.btn) { display: block !important; padding: 12px 14px; border-radius: 10px; color: var(--ink); }
+.nav nav#menu a:not(.btn)::after { display: none; }
+.nav nav#menu a:not(.btn):hover, .nav nav#menu a.act { background: color-mix(in srgb, var(--blue) 14%, var(--surface)); }
+.nav nav#menu .msep { height: 1px; background: var(--line); margin: 8px 4px; }
+.nav nav#menu a.acct { color: var(--blue); }
+.nav nav#menu a.btn { margin-top: 8px; text-align: center; }
+</style>
+<style>
+/* ===== buildIt EXTRA EFFECTS (delete this whole block to remove them) ===== */
+::selection { background: var(--blue); color: var(--onblue); }
+@media (prefers-reduced-motion: no-preference) {
+  /* scroll progress bar */
+  #fx-bar { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--brand-1), var(--blue), var(--sun)); pointer-events: none; }
+
+  /* moving aurora background + cursor glow */
+  .aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; will-change: transform; translate: 0 calc(var(--scroll, 0) * var(--k) * 1px); }
+  .aurora i:nth-child(1) { width: 52vw; height: 52vw; left: -14vw; top: -16vw; --k: -.06; background: radial-gradient(circle, color-mix(in srgb, var(--brand-1) 75%, transparent), transparent 68%); animation: drift1 19s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { width: 44vw; height: 44vw; right: -12vw; top: 18vh; --k: -.12; background: radial-gradient(circle, color-mix(in srgb, var(--sun) 80%, transparent), transparent 68%); animation: drift2 23s ease-in-out infinite alternate; }
+  .aurora i:nth-child(3) { width: 40vw; height: 40vw; left: 22vw; bottom: -20vw; --k: -.04; background: radial-gradient(circle, color-mix(in srgb, var(--brand-2) 55%, transparent), transparent 68%); animation: drift3 27s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(14vw, 12vw) scale(1.18); } }
+  @keyframes drift2 { to { transform: translate(-16vw, 10vw) scale(.88); } }
+  @keyframes drift3 { to { transform: translate(-10vw, -12vw) scale(1.2); } }
+  .cursor-glow { position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; z-index: -1; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--blue) 17%, transparent), transparent 64%); transition: transform .28s ease-out; opacity: 0; }
+  .cursor-glow.on { opacity: 1; }
+
+  /* nav */
+  .nav .wrap { transition: height .3s ease; }
+  .nav { transition: box-shadow .3s ease, background .3s ease; }
+  .nav.scrolled { box-shadow: 0 14px 34px -22px rgba(0, 0, 0, .55); }
+  .nav.scrolled .wrap { height: 54px; }
+  .nav nav a:not(.btn) { position: relative; padding: 4px 0; transition: color .2s; }
+  .nav nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand-1), var(--blue)); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .nav nav a:not(.btn):hover::after, .nav nav a.act::after { transform: scaleX(1); }
+  .nav nav a.act { color: var(--ink); }
+
+  /* hero entrance */
+  .w { display: inline-block; font-style: normal; animation: wordIn .85s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * .075s + .1s) both; }
+  .hero h1 span { animation: wordIn .85s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 3) * .075s + .1s) both, shimmer 3.8s ease-in-out 1.8s infinite;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .7) 50%, transparent 65%) 160% 0 / 250% 100% no-repeat, var(--sun); }
+  @keyframes wordIn { from { opacity: 0; translate: 0 .55em; filter: blur(10px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+  @keyframes shimmer { 0% { background-position: 160% 0, 0 0; } 55%, 100% { background-position: -60% 0, 0 0; } }
+  .hero > div:first-child > :not(h1) { animation: reveal .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero > div:first-child > p { animation-delay: .65s; }
+  .hero > div:first-child > .cta { animation-delay: .8s; }
+  .hero > div:first-child > .proof { animation-delay: .95s; }
+  .hero .stage { animation: reveal 1.2s cubic-bezier(.2, .7, .2, 1) .45s both; transform: perspective(1100px) rotateY(var(--sy, 0deg)) rotateX(var(--sx, 0deg)); transition: transform .25s ease-out; }
+  .hero .chip { translate: var(--tx, 0px) var(--ty2, 0px); }
+  .hero .win { box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .65); }
+
+  /* scroll reveal (added by script) */
+  .rv { opacity: 0; }
+  .rv.in { animation: reveal .9s cubic-bezier(.2, .7, .2, 1) var(--rd, 0s) both; }
+  @keyframes reveal { from { opacity: 0; translate: 0 42px; scale: .97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  section h2::after { content: ""; display: block; width: 72px; height: 5px; border-radius: 9px; margin: 16px auto 0; background: linear-gradient(90deg, var(--brand-1), var(--sun)); transform: scaleX(0); transition: transform .9s cubic-bezier(.2, .7, .2, 1) .3s; }
+  section h2.in::after { transform: scaleX(1); }
+  .final h2::after { margin-left: 0; background: #fff; }
+  .dark h2::after { background: #fff; }
+
+  /* 3D tilt + spotlight cards */
+  .tilt.card, .tilt.step { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform .16s ease-out, border-color .2s, box-shadow .25s; will-change: transform; }
+  .tilt.card:hover, .tilt.step:hover { --ty: -8px; }
+  .tilt.plan.hl { --ty: -10px; }
+  .tilt.plan.hl:hover { --ty: -16px; }
+  .spot:not(.hl) { background: radial-gradient(280px circle at var(--mx, 50%) var(--my, -60%), color-mix(in srgb, var(--blue) 17%, transparent), transparent 70%), var(--surface); }
+  .card .ico { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; }
+  .card:hover .ico { transform: rotate(-9deg) scale(1.14); }
+  .step::before { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .step:hover::before { transform: scale(1.15) rotate(8deg); }
+  .plan.hl.in { animation: reveal .9s cubic-bezier(.2, .7, .2, 1) var(--rd, 0s) both, pulseGlow 3.4s ease-in-out 1.4s infinite; }
+  @keyframes pulseGlow { 50% { box-shadow: 0 40px 90px -24px var(--brand-deep-2), 0 0 0 6px color-mix(in srgb, var(--brand-1) 22%, transparent); } }
+  .chips span { transition: transform .2s, background .2s; }
+  .chips span:hover { transform: translateY(-3px) scale(1.06); background: color-mix(in srgb, var(--blue) 20%, var(--bg)); }
+
+  /* buttons: shine + magnet */
+  .btn { position: relative; overflow: hidden; isolation: isolate; transition: transform .15s, box-shadow .2s, background-color .2s, color .2s, border-color .2s, translate .22s ease-out; }
+  .btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-130%); }
+  .btn:hover::after { transform: translateX(130%); transition: transform .75s ease; }
+  .btn:active { transform: translateY(0) scale(.97); }
+
+  /* dark panels and sections */
+  .dark::before { animation: drift4 15s ease-in-out infinite alternate; }
+  .final::before { animation: drift4 17s ease-in-out infinite alternate-reverse; }
+  @keyframes drift4 { to { transform: translate(90px, 50px) scale(1.25); } }
+  .opt { transition: translate .2s, background .2s, border-color .2s; }
+  .opt:hover { translate: 5px 0; }
+  #price { display: inline-block; }
+  #price.bump { animation: bump .5s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes bump { 40% { transform: scale(1.18); } }
+  .mq { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .mq:hover div { animation-play-state: paused; }
+  .faq details { transition: transform .25s, box-shadow .25s; }
+  .faq details:hover { transform: translateX(6px); }
+}
+@media (max-width: 760px) { .aurora i { filter: blur(48px); } .cursor-glow { display: none; } }
+
+</style>
+<style>
+/* ===== buildIt CHATBOT (delete this block, the #cb markup and the chatbot script to remove it) ===== */
+.cb { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 40; }
+.cb-fab { position: relative; width: 62px; height: 62px; border-radius: 50%; border: 0; cursor: pointer; color: #fff; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand-deep-1), var(--brand-deep-2)); box-shadow: 0 18px 36px -12px var(--brand-deep-2); transition: transform .2s; }
+.cb-fab:hover { transform: scale(1.08) rotate(-4deg); }
+.cb-fab svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cb-fab .x { display: none; }
+.cb.open .cb-fab .x { display: block; }
+.cb.open .cb-fab .c { display: none; }
+.cb:not(.open):not(.seen) .cb-fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--brand-1); animation: cbring 2.4s ease-out infinite; }
+@keyframes cbring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.65); opacity: 0; } }
+.cb-tip { position: absolute; right: 0; bottom: 78px; width: max-content; max-width: 230px; display: none; align-items: flex-start; gap: 8px; padding: 11px 14px; font-size: 14px; line-height: 1.4; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px 18px 4px 18px; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .55); cursor: pointer; }
+.cb-tip.show { display: flex; animation: cbpop .35s cubic-bezier(.3, 1.4, .5, 1); }
+.cb.open .cb-tip { display: none; }
+.cb-tip button { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 0 0 2px; }
+.cb-panel { padding: 0; position: absolute; right: 0; bottom: 78px; width: min(390px, calc(100vw - 36px)); height: min(590px, calc(100dvh - 130px)); display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1.5px solid var(--line); border-radius: 26px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); transform-origin: bottom right; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px) scale(.96); transition: opacity .2s, transform .25s cubic-bezier(.2, .8, .2, 1), visibility .2s; }
+.cb.open .cb-panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.cb-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; color: #fff; background: linear-gradient(140deg, var(--brand-deep-1), var(--brand-deep-2)); }
+.cb-av { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, .2); }
+.cb-av i { display: block; width: 8px; height: 22px; border-radius: 4px; background: #fff; }
+.cb-head b { display: block; font: 800 17px var(--font-heading); }
+.cb-head small { display: flex; align-items: center; gap: 6px; font-size: 13px; opacity: .92; }
+.cb-head small::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6ee7a8; box-shadow: 0 0 0 3px rgba(110, 231, 168, .3); }
+.cb-close { margin-left: auto; border: 0; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .16); font-size: 20px; line-height: 1; }
+.cb-close:hover { background: rgba(255, 255, 255, .28); }
+.cb-head, .cb-form, .cb-note { flex: none; }
+.cb-log { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px; scroll-behavior: smooth; background: color-mix(in srgb, var(--blue) 4%, var(--bg)); }
+.cb-m { max-width: 86%; padding: 10px 14px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 18px; animation: cbpop .28s cubic-bezier(.3, 1.4, .5, 1); }
+.cb-m.bot { align-self: flex-start; background: var(--surface); border: 1.5px solid var(--line); border-bottom-left-radius: 6px; }
+.cb-m.me { align-self: flex-end; background: var(--blue); color: var(--onblue); border-bottom-right-radius: 6px; }
+@keyframes cbpop { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+.cb-chips, .cb-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cb-chip, .cb-act { font: 500 14px var(--font-body); color: var(--blue); cursor: pointer; text-decoration: none; padding: 7px 14px; border-radius: 99px; background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--blue) 45%, var(--line)); transition: transform .15s, background .2s; }
+.cb-chip:hover, .cb-act:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--blue) 10%, var(--surface)); }
+.cb-act.primary { background: var(--blue); color: var(--onblue); border-color: var(--blue); }
+.cb-typing { align-self: flex-start; display: flex; gap: 5px; padding: 13px 16px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; border-bottom-left-radius: 6px; }
+.cb-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: cbdot 1.1s ease-in-out infinite; }
+.cb-typing i:nth-child(2) { animation-delay: .15s; }
+.cb-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes cbdot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+.cb-form { display: flex; gap: 8px; padding: 12px 12px 6px; background: var(--surface); border-top: 1px solid var(--line); }
+.cb-form input { flex: 1; min-width: 0; padding: 12px 16px; font: 400 16px var(--font-body); color: var(--ink); border-radius: 99px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--blue) 5%, var(--bg)); }
+.cb-form input:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); }
+.cb-send { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: var(--onblue); background: var(--blue); transition: transform .15s, opacity .2s; }
+.cb-send:hover:not(:disabled) { transform: scale(1.08); }
+.cb-send:disabled { opacity: .5; cursor: default; }
+.cb-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cb-note { margin: 0; padding: 0 12px 10px; text-align: center; font-size: 12px; color: var(--muted); background: var(--surface); }
+@media (max-width: 520px) { .cb { right: 14px; } .cb-panel { width: calc(100vw - 28px); } }
+</style>
+<style>
+/* ===== rich accents: gold touches on the emerald ===== */
+.plan.hl::after { background: var(--sun); color: #04201f; }
+.stamp { background: var(--sun); }
+.card:hover, details[open] { border-color: var(--sun); }
+.cb-head small::before { background: var(--sun); box-shadow: 0 0 0 3px rgba(255, 203, 154, .35); }
+.btn:hover { box-shadow: 0 8px 22px -8px rgba(53, 208, 192, .8); }
+.nav .logo b { color: #b8892a; }
+</style>
+<style>
+/* ===== teal HUD look: glow, thin frames, wide-spaced labels ===== */
+.aurora i { opacity: .30 !important; }
+.aurora::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(53, 208, 192, .05) 1px, transparent 1px) 0 0 / 52px 52px, linear-gradient(90deg, rgba(53, 208, 192, .05) 1px, transparent 1px) 0 0 / 52px 52px; -webkit-mask: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); mask: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); }
+.aurora::after { content: ""; position: absolute; inset: 0; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#services h2::before { content: "[ 01 ]  What we build"; }
+#tech h2::before { content: "[ 02 ]  The stack"; }
+#plan h2::before { content: "[ 03 ]  Planner"; }
+#process h2::before { content: "[ 04 ]  Process"; }
+#work h2::before { content: "[ 05 ]  Selected work"; }
+#pricing h2::before { content: "[ 06 ]  Pricing"; }
+#faq h2::before { content: "[ 07 ]  FAQ"; }
+#contact h2::before { content: "[ 08 ]  Contact"; }
+section h2::before { display: block; margin-bottom: 14px; font: 500 12.5px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+.final h2::before { color: var(--sun); }
+h1, h2, h3 { letter-spacing: -.005em; }
+.hero h1 { font-size: clamp(38px, 5vw, 66px); text-shadow: 0 0 50px rgba(53, 208, 192, .28); }
+h2 { font-size: clamp(32px, 4.2vw, 52px); }
+.nav nav a, .tag, .chips span, .proof, .step .d, .stamp, .fl, .dep, .cb-note, footer, .cinfo b, .pill, .opt small, .tot span, #weeks { font-family: var(--font-mono); }
+.nav nav a { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+.tag, .chips span, .pill { font-size: 12px; }
+.nav .logo b, .logo b { color: var(--blue); }
+.eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font: 500 13px var(--font-mono); letter-spacing: .38em; text-transform: uppercase; color: var(--blue); }
+.eyebrow i { width: 38px; height: 2px; background: var(--blue); box-shadow: 0 0 14px var(--blue); }
+.btn { border-radius: 8px; text-transform: uppercase; letter-spacing: .1em; font-size: 13.5px; padding: 14px 26px; box-shadow: 0 0 0 1px rgba(53, 208, 192, .35), 0 10px 30px -12px rgba(53, 208, 192, .6); }
+.nav nav a.btn { padding: 10px 18px; font-size: 12px; }
+.btn.ghost { border-color: rgba(53, 208, 192, .5); color: var(--blue); background: rgba(53, 208, 192, .06); box-shadow: none; }
+.plan .btn { border: 1.5px solid rgba(53, 208, 192, .4); color: var(--ink); }
+.plan.hl .btn, .btn.sun { background: var(--sun); color: #04201f; }
+.final h2 span { background: var(--sun); color: #04201f; }
+.ico { color: #effffc; }
+.stage::before { content: ""; position: absolute; inset: -14% -8%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(53, 208, 192, .30), rgba(17, 100, 102, .14) 45%, transparent 70%); animation: breathe 7s ease-in-out infinite; }
+.stage::after { content: ""; position: absolute; inset: -7% -3%; z-index: -1; border-radius: 50%; border: 1.5px dashed rgba(53, 208, 192, .35); pointer-events: none; animation: spin 70s linear infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: .75; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.win { border-color: rgba(53, 208, 192, .4); box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .9), 0 0 70px -20px rgba(53, 208, 192, .45); }
+.m-hero { background: linear-gradient(140deg, #116466, #072f30); }
+.card { position: relative; }
+.card, .step { box-shadow: inset 0 1px 0 rgba(53, 208, 192, .18), 0 18px 40px -26px rgba(0, 0, 0, .9); }
+.card:hover { border-color: var(--blue); box-shadow: 0 0 40px -14px rgba(53, 208, 192, .55); }
+#services .card::before, #work .card::before, #pricing .card::before { content: ""; position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); border-radius: 0 6px 0 0; opacity: .8; pointer-events: none; }
+#services .card::after, #work .card::after, #pricing .card:not(.hl)::after { content: ""; position: absolute; bottom: 12px; left: 12px; width: 16px; height: 16px; border-bottom: 2px solid var(--blue); border-left: 2px solid var(--blue); border-radius: 0 0 0 6px; opacity: .8; pointer-events: none; }
+.plan.hl::after { background: var(--sun); color: #04201f; }
+.plan.hl { border: 1.5px solid var(--sun); }
+.dark, .final { border: 1.5px solid rgba(53, 208, 192, .3); }
+.opt[aria-pressed="true"] { background: rgba(53, 208, 192, .18); border-color: var(--blue); }
+.opt[aria-pressed="true"] .k { background: var(--blue); border-color: var(--blue); color: #04201f; }
+.pill[aria-pressed="true"] { color: #04201f; }
+.mq div { font: 500 13.5px var(--font-mono); letter-spacing: .22em; text-transform: uppercase; }
+.mq span::after { color: var(--sun); }
+.fld input, .fld textarea, .cb-form input { background: #091716; }
+.fld input:focus, .fld textarea:focus { background: #0d1f1f; }
+.hero::before { background: radial-gradient(rgba(53, 208, 192, .30) 1px, transparent 1.6px) 0 0 / 7px 7px; }
+.cb-fab { box-shadow: 0 0 30px -4px rgba(53, 208, 192, .6); }
+::selection { background: var(--blue); color: #04201f; }
+</style>
+<style>
+/* ===== brighter + clearer: readable text everywhere ===== */
+.hero p { color: #c4e2dc; }
+.lead { color: #bcdad4; }
+.card p, .step p, details p, .plan ul { color: #b2d3cc; }
+.step .d, .tag { color: #dff7f2; }
+.proof { color: #b8d8d1; }
+.proof i, .chips span { color: #eafffb; }
+
+/* contact panel: bright teal, white text (it was dark text on dark) */
+.final { color: #fff; background: linear-gradient(135deg, #1aa39b 0%, #0f7377 55%, #0a4f53 100%); box-shadow: 0 40px 90px -40px rgba(53, 208, 192, .55); }
+.final::before { background: radial-gradient(circle, rgba(255, 203, 154, .38), transparent 68%); }
+.final h2 { color: #fff; }
+.final p { opacity: 1; color: #effffc; font-size: 20px; }
+.next { gap: 14px; }
+.next li { color: #fff; font-size: 17.5px; font-weight: 500; line-height: 1.4; }
+.next li::before { width: 34px; height: 34px; font-size: 15px; background: var(--sun); color: #04201f; border: 0; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5); }
+.cinfo a { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .5); color: #fff; }
+.cinfo a:hover { background: rgba(255, 255, 255, .3); }
+.cinfo b { opacity: .9; color: #ffe7cf; }
+
+/* the other big panels: brighter too */
+.dark { background: linear-gradient(140deg, #0f8486, #0a5659); }
+.dark .lead, .dark p { color: #e6fbf7; }
+.opt small, .opt .p { color: #d9f6f1; }
+.plan.hl { background: linear-gradient(160deg, #13908f, #0a5659); }
+.plan.hl p, .plan.hl ul, .plan.hl .dep { color: #e6fbf7; }
+
+/* form card */
+.fm .sub, .fine, .fl { color: #b2d3cc; }
+.fld label { color: #9cc3bc; }
+
+/* chatbot */
+.cb-m.bot { color: var(--ink); }
+.cb-note { color: #9cc3bc; }
+</style>
+</head>
+<script src="assets/scroll-slider.js"></script>
+<body>
+<!--
+  THE ORDER OF THE PAGE.
+  Each <section> below is one part of the page. Move a section to reorder
+  the page, delete it to remove it.
+-->
+<div class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand-deep-1)"/><stop offset="1" style="stop-color:var(--brand-deep-2)"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#lg)"/><path fill-rule="evenodd" fill="#ffe9a8" d="M15 24a8 8 0 0 1 8-8h-0a7.500 7.500 0 0 1 7.500 7.500v2A7.500 7.500 0 0 1 23 33.500h-8zM20.500 22.500h3a1.500 1.500 0 0 1 1.500 1.500v2a1.500 1.500 0 0 1-1.500 1.500h-3z"/><rect x="11.500" y="7" width="7" height="26.500" rx="3.500" fill="#fff"/></svg><span>build<b>It</b></span></a>
+  <div class="navr">
+    <a class="btn ghost navlogin" href="account.html">Log in</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+  <nav id="menu" aria-label="Main menu">
+    <a href="#services">Services</a><a href="#tech">Technologies</a><a href="#plan">Plan your build</a><a href="#process">Process</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+    <span class="msep" aria-hidden="true"></span>
+    <a class="acct" href="account.html">Log in</a>
+    <a class="acct" href="account.html#signup">Create account</a>
+    <a class="btn" href="#contact">Start a project</a>
+  </nav>
+</div></div>
+<main>
+<div class="wrap" id="top"><div class="hero">
+  <div>
+    <div class="eyebrow"><i></i><span>Welcome</span></div>
+    <h1>Build your company. <span>Leave the coding</span> to us.</h1>
+    <p>You focus on growing your business. We design, develop, and look after your website, store, bookings, bots, and software.</p>
+    <div class="cta"><a class="btn" href="#plan">Plan your build</a><a class="btn ghost" href="#work">See our work</a></div>
+    <div class="proof"><span><i>Custom</i> quotes</span><span><i>Weekly</i> demos</span><span>Optional: <i>own your code</i></span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><em>yourcompany.com</em></div>
+      <div class="screen">
+        <div class="m-nav b" style="--d:0s"><span></span><div><i></i><i></i><i></i></div></div>
+        <div class="m-hero b" style="--d:.5s"><s></s><s></s><u></u></div>
+        <div class="m-stats b" style="--d:1.1s"><div><small></small><strong>128</strong></div><div><small></small><strong>94%</strong></div><div><small></small><strong>$12k</strong></div></div>
+        <div class="m-chart b" style="--d:1.7s"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:94%"></i></div>
+      </div></div>
+    <div class="chip c1 b" style="--d:2.4s">New booking confirmed</div>
+    <div class="chip c2 b" style="--d:3s">New order received</div>
+  </div>
+</div></div>
+<div class="mq" aria-hidden="true"><div><span>Clinics</span><span>Restaurants</span><span>Logistics</span><span>Real estate</span><span>Retail</span><span>Schools</span><span>Law firms</span><span>Gyms</span><span>Hotels</span><span>Agencies</span><span>Communities</span><span>Clinics</span><span>Restaurants</span><span>Logistics</span><span>Real estate</span><span>Retail</span><span>Schools</span><span>Law firms</span><span>Gyms</span><span>Hotels</span><span>Agencies</span><span>Communities</span></div></div>
+<section id="services"><div class="wrap">
+  <h2>Everything your business needs online</h2><p class="lead">Start with one piece. Add more as you grow. Everything we build works together.</p>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div><h3>Websites</h3><p>Fast, clear company sites that explain what you do and make it easy to get in touch.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div><h3>Online stores</h3><p>Products, payments, and orders you can manage yourself, without a developer.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></div><h3>Business systems</h3><p>Booking, inventory, and internal tools shaped around how you work.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Desktop programs</h3><p>Windows software for your team, like billing, inventory, and tools that run without internet.</p></div>
+  
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/><path d="M9 13v2M15 13v2"/></svg></div><h3>Discord bots</h3><p>Moderation, tickets, welcome flows, and custom commands that keep your community running 24/7.</p></div>
+  </div>
+</div></section>
+<section id="tech" class="tech"><div class="wrap">
+  <h2>Technologies we work with</h2><p class="lead">The tools behind what we build. We pick the right ones for your company, so you never have to.</p>
+  <div class="grid">
+    <div class="card"><h3>Front end</h3><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span></div></div>
+    <div class="card"><h3>Back end</h3><div class="chips"><span>Node.js</span><span>Python</span><span>PHP</span></div></div>
+    <div class="card"><h3>Databases</h3><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span></div></div>
+    <div class="card"><h3>Websites and stores</h3><div class="chips"><span>WordPress</span><span>Shopify</span><span>Webflow</span></div></div>
+    <div class="card"><h3>Mobile apps</h3><div class="chips"><span>React Native</span><span>Flutter</span></div></div>
+    <div class="card"><h3>Desktop programs</h3><div class="chips"><span>C++</span><span>C#</span><span>.NET</span></div></div>
+    <div class="card"><h3>Payments</h3><div class="chips"><span>Stripe</span><span>Paymob</span><span>Fawry</span></div></div>
+    <div class="card"><h3>Discord bots</h3><div class="chips"><span>discord.js</span><span>discord.py</span><span>Slash commands</span><span>Webhooks</span></div></div>
+  </div>
+</div></section>
+<section id="plan" class="dark"><div class="wrap">
+  <h2>Plan your build in a minute</h2><p class="lead">Choose what you need. See a rough price and timeline right away, then send it to us as a starting point.</p>
+  <div class="conf">
+    <div class="opts" id="opts"></div>
+    <div class="sum">
+      <h3>Your stack</h3>
+      <div class="tower" id="tower" aria-live="polite"></div>
+      <div class="tot"><span>Estimated range</span><strong id="price">$0</strong></div>
+      <small id="weeks">Choose at least one part to begin.</small>
+      <a class="btn" id="send-plan" href="#contact">Send this plan</a>
+    </div>
+  </div>
+</div></section>
+<section id="process"><div class="wrap">
+  <h2>How a project runs</h2><p class="lead">No surprises. You get a clear quote and timeline before we write any code.</p>
+  <div class="steps">
+    <div class="step"><h3>Talk</h3><p>A 30-minute call about your business and what slows it down.</p><span class="d">Day 1</span></div>
+    <div class="step"><h3>Plan</h3><p>A written scope with a clear quote and a timeline, based on what you need.</p><span class="d">Within 3 days</span></div>
+    <div class="step"><h3>Build</h3><p>A demo every week, so you see real progress and can steer early.</p><span class="d">2 to 8 weeks</span></div>
+    <div class="step"><h3>Care</h3><p>We host, update, and fix, so you can focus on your customers.</p><span class="d">Ongoing</span></div>
+  </div>
+</div></section>
+<section id="work" class="flush"><div class="wrap">
+  <h2>Work that pays for itself</h2><p class="lead">Sample projects showing the kind of thing we build. Click one to open its live demo.</p>
+  <div class="grid">
+    <a class="card work-link" href="ourwork/dental-clinic.html"><div class="shot s1"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i></div><h3>Dental clinic booking</h3><p>Online appointments and reminders that cut missed visits.</p><span class="tag">Website and booking system</span><span class="view">Open the demo →</span></a>
+    <a class="card work-link" href="ourwork/logistics-dashboard.html"><div class="shot s2"><i style="--h:80%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:45%"></i><i style="--h:70%"></i></div><h3>Logistics dashboard</h3><p>One screen for every shipment, driver, and delay.</p><span class="tag">Business system</span><span class="view">Open the demo →</span></a>
+    <a class="card work-link" href="ourwork/home-goods-store.html"><div class="shot s3"><i style="--h:35%"></i><i style="--h:60%"></i><i style="--h:75%"></i><i style="--h:55%"></i><i style="--h:92%"></i></div><h3>Home goods store</h3><p>A fast shop with stock that updates itself.</p><span class="tag">Online store</span><span class="view">Open the demo →</span></a>
+  </div>
+</div></section>
+<section id="pricing" class="flush"><div class="wrap">
+  <h2>Pricing that fits your project</h2><p class="lead">Every project is different, so prices depend on your budget and what you need. These ranges are placeholders.</p>
+  <div class="grid">
+    <div class="card plan"><h3>Starter site</h3><div class="big">$100 – $250</div><p>For a business that needs to be found online.</p><ul><li>Up to 5 pages</li><li>Works on every phone</li><li>Contact form</li></ul><a class="btn" href="#contact">Choose Starter</a></div>
+    <div class="card plan hl" data-badge="Most chosen"><h3>Custom system</h3><div class="big">$1,000 – $5,000</div><p>For a business that needs a tool built around it.</p><ul><li>Planned around your process</li><li>User accounts and data</li><li>Training for your team</li></ul><a class="btn" href="#contact">Choose Custom</a></div>
+    <div class="card plan"><h3>Own your code</h3><div class="big">+$100 – $300</div><p>An extra for anyone who wants to keep everything.</p><ul><li>Full source code and files</li><li>Move to any host you like</li><li>Hand it to any developer</li></ul><a class="btn" href="#contact">Add Own your code</a></div>
+    <div class="card plan"><h3>Care plan</h3><div class="big">$20 – $100/mo</div><p>For anything we build, or already built.</p><ul><li>Hosting and backups</li><li>Updates and fixes</li><li>Small changes each month</li></ul><a class="btn" href="#contact">Choose Care</a></div>
+  </div>
+</div></section>
+<section id="faq" class="flush"><div class="wrap">
+  <h2>Questions we hear</h2>
+  <div class="faq">
+    <details><summary>Who owns the code?</summary><p>By default we host and look after the code for you, so there is nothing for you to manage. If you want the full source code, add <b>Own your code</b> (an extra $100 to $300). Once the project is paid, the code is yours to keep, move, or hand to any developer.</p></details>
+    <details><summary>What if I want changes halfway?</summary><p>Weekly demos make this easy. Small changes fit in the plan, and bigger ones are priced before we start them.</p></details>
+    <details><summary>How much do I pay upfront?</summary><p>Usually 30 to 50 percent, with the rest paid as milestones are delivered.</p></details>
+    <details><summary>Do you work with small companies?</summary><p>Yes, that is who we build for most. We start small and grow with you.</p></details>
+  </div>
+</div></section>
+<section id="contact" class="flush"><div class="wrap">
+  <div class="final">
+    <div>
+      <h2>Got an idea? <span>Let’s build it.</span></h2>
+      <p>Tell us a little about what you need. No pressure and no jargon, just a friendly chat about your business.</p>
+      <ol class="next"><li>We read your message and think it through</li><li>You get a reply right away with ideas and a rough price</li><li>A quick call, only if it feels right</li></ol>
+      <div class="cinfo"><a href="mailto:support@buildit.indevs.in"><b>Email</b> support@buildit.indevs.in</a><a href="tel:+201010569441"><b>Phone</b> +201010569441</a></div>
+    </div>
+    <div class="fm">
+      <span class="stamp">Instant reply · 24h at most</span>
+      <h3>Tell us about your idea</h3>
+      <p class="sub">Takes about a minute. We reply instantly, and always within 24 hours.</p>
+      <div class="row">
+        <div class="fld"><input id="f-name" data-field="name" data-required type="text" placeholder=" " autocomplete="name"><label for="f-name">Your name</label></div>
+        <div class="fld"><input id="f-email" data-field="email" data-required type="email" placeholder=" " autocomplete="email"><label for="f-email">Email</label></div>
+      </div>
+      <div class="fld"><input id="f-phone" data-field="phone" type="tel" placeholder=" " autocomplete="tel"><label for="f-phone">Phone or WhatsApp (optional)</label></div>
+      <div>
+        <span class="fl" id="l-interest">What are you after? Pick any</span>
+        <div class="pills" data-for="interest" data-multi="1" role="group" aria-labelledby="l-interest"><button type="button" class="pill" aria-pressed="false">Website</button><button type="button" class="pill" aria-pressed="false">Own your code</button><button type="button" class="pill" aria-pressed="false">Online store</button><button type="button" class="pill" aria-pressed="false">Discord bot</button><button type="button" class="pill" aria-pressed="false">Booking system</button><button type="button" class="pill" aria-pressed="false">Desktop program</button><button type="button" class="pill" aria-pressed="false">Something else</button></div>
+      </div>
+      <div>
+        <span class="fl" id="l-budget">Rough budget (optional)</span>
+        <div class="pills" data-for="budget" role="group" aria-labelledby="l-budget"><button type="button" class="pill" aria-pressed="false">Under $100</button><button type="button" class="pill" aria-pressed="false">$100 – $300</button><button type="button" class="pill" aria-pressed="false">$300 – $800</button><button type="button" class="pill" aria-pressed="false">$800 – $2,000</button><button type="button" class="pill" aria-pressed="false">$2,000 or more</button><button type="button" class="pill" aria-pressed="false">Not sure yet</button></div>
+      </div>
+      <div class="fld"><textarea id="f-message" data-field="message" data-required placeholder=" "></textarea><label for="f-message">What do you want to build?</label></div>
+      <input type="hidden" data-field="interest"><input type="hidden" data-field="budget">
+      <input data-field="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn send" id="send-form" type="button">Send my idea →</button>
+      <small class="fine">We only use your details to reply to you.</small>
+      <div id="form-status" class="fs" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<div class="wrap"><footer><span>© 2026 buildIt</span><span>Websites and systems for companies</span></footer></div>
+<div class="cb" id="cb">
+  <div class="cb-tip" id="cb-tip" role="note"><span>New here? Ask me what we build or what it costs.</span><button type="button" id="cb-tipx" aria-label="Dismiss">×</button></div>
+  <section class="cb-panel" id="cb-panel" role="dialog" aria-label="Chat with the buildIt assistant">
+    <div class="cb-head"><span class="cb-av" aria-hidden="true"><i></i></span><div><b>buildIt assistant</b><small>Online · replies instantly</small></div><button class="cb-close" id="cb-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="cb-log" id="cb-log" role="log" aria-live="polite"></div>
+    <form class="cb-form" id="cb-form" autocomplete="off"><input id="cb-input" type="text" maxlength="500" placeholder="Ask anything…" aria-label="Your question"><button class="cb-send" id="cb-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+    <p class="cb-note">AI assistant. Please don’t share private details. For a real quote, send us a message.</p>
+  </section>
+  <button class="cb-fab" id="cb-fab" type="button" aria-expanded="false" aria-controls="cb-panel" aria-label="Open chat"><svg class="c" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<script type="application/json" id="site-data">{"planner": {"title": "Plan your build in a minute", "lead": "Choose what you need. See a rough price and timeline right away, then send it to us as a starting point.", "currency": "$", "stackTitle": "Your stack", "emptyStack": "Your stack will appear here.", "estimateLabel": "Estimated range", "chooseFirst": "Choose at least one part to begin.", "weeksText": "About {weeks} weeks to build. Depends on your budget and requests.", "sendButton": "Send this plan", "messageTemplate": "I would like a quote for: {parts}.", "messageIfNone": "I would like a quote for: a custom project.", "parts": [{"name": "Website", "desc": "Pages that explain and convert", "min": 100, "max": 250, "weeks": 2}, {"name": "Own your code", "desc": "Extra: get the full source code and files", "min": 100, "max": 300, "weeks": 0}, {"name": "Online store", "desc": "Products, payments, orders", "min": 400, "max": 900, "weeks": 4}, {"name": "Booking system", "desc": "Appointments and reminders", "min": 500, "max": 800, "weeks": 3}, {"name": "Discord bot", "desc": "Commands, moderation, tickets", "min": 150, "max": 600, "weeks": 1}, {"name": "Desktop program", "desc": "Windows software in C# or C++", "min": 300, "max": 1100, "weeks": 6}]}, "form": {"fields": ["name", "email", "phone", "budget", "message"], "required": ["name", "email", "message"], "button": "Send my idea →", "sendingText": "Sending…", "successText": "Thank you! Your idea is in. We’ll reply right away, 24 hours at most.", "missingText": "Please add your name, email, and a short message.", "errorSuffix": " You can also email or call us using the details above."}}</script>
+<script src="assets/supabase-config.js"></script>
+<script>
+try{localStorage.getItem('x')}catch(e){window.localStorage={getItem:()=>null,setItem:()=>{}}}
+/* =====================================================================
+   Browser code for the website.
+   The words and prices come from site.config.js (the server puts them
+   in the page for us), so you rarely need to edit this file.
+   It does two things:
+     1. the "Plan your build" price calculator
+     2. sending the contact form to /api/requests
+   ===================================================================== */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const data = JSON.parse($('site-data').textContent);
+  const planner = data.planner, form = data.form;
+
+  /* ---------- 1. Price calculator ---------- */
+  const parts = planner.parts;
+  const chosen = new Set();
+  const money = n => planner.currency + Number(n).toLocaleString('en-US');
+  const field = name => document.querySelector('[data-field="' + name + '"]');
+
+  function chosenParts() { return parts.filter((p, i) => chosen.has(i)); }
+
+  function drawCalculator() {
+    const list = chosenParts();
+    const tower = $('tower');
+    tower.innerHTML = list.length ? '' : '<div class="none"></div>';
+    if (!list.length) tower.firstChild.textContent = planner.emptyStack;
+    list.forEach(p => { const d = document.createElement('div'); d.className = 'blk'; d.textContent = p.name; tower.appendChild(d); });
+
+    const sum = key => list.reduce((total, p) => total + p[key], 0);
+    $('price').textContent = list.length ? money(sum('min')) + ' – ' + money(sum('max')) : money(0);
+    $('weeks').textContent = list.length ? planner.weeksText.replace('{weeks}', sum('weeks')) : planner.chooseFirst;
+  }
+
+  parts.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', 'false');
+
+    const check = document.createElement('span'); check.className = 'k'; check.textContent = '✓';
+    const text = document.createElement('span'); text.className = 't'; text.textContent = p.name;
+    const desc = document.createElement('small'); desc.textContent = p.desc; text.appendChild(desc);
+    const price = document.createElement('span'); price.className = 'p'; price.textContent = money(p.min) + ' – ' + money(p.max);
+    b.append(check, text, price);
+
+    b.onclick = () => {
+      chosen.has(i) ? chosen.delete(i) : chosen.add(i);
+      b.setAttribute('aria-pressed', chosen.has(i));
+      drawCalculator();
+    };
+    $('opts').appendChild(b);
+  });
+  drawCalculator();
+
+  // "Send this plan" fills the contact form's message box.
+  $('send-plan').onclick = () => {
+    const names = chosenParts().map(p => p.name).join(', ');
+    const box = field('message');
+    if (box) box.value = names ? planner.messageTemplate.replace('{parts}', names) : planner.messageIfNone;
+  };
+
+  /* ---------- 2. Contact form ---------- */
+  const status = $('form-status'), button = $('send-form');
+  const say = (text, isError) => { status.className = isError ? 'fs err' : 'fs'; status.textContent = text; };
+
+  button.onclick = async () => {
+    const payload = {};
+    document.querySelectorAll('[data-field]').forEach(el => { payload[el.dataset.field] = el.value.trim(); });
+    const planNames = chosenParts().map(p => p.name);
+    (payload.interest || '').split(', ').filter(Boolean).forEach(n => { if (!planNames.includes(n)) planNames.push(n); });
+    payload.plan = planNames.join(', ');
+
+    say('', false);
+    if (form.required.some(name => !payload[name])) return say(form.missingText, true);
+
+    button.disabled = true; button.textContent = form.sendingText;
+    try {
+      const last = Number(localStorage.getItem('bi_last') || 0);
+      if (Date.now() - last < 30000) throw new Error('Please wait a few seconds before sending again.');
+      if (payload.website) { say(form.successText, false); button.disabled = false; button.textContent = form.button; return; }
+      const C = window.BUILDIT_CONFIG;
+      if (!C || C.SUPABASE_URL.indexOf('YOUR-PROJECT') > -1) throw new Error('The form is not connected yet.');
+      const email = payload.email || '', phone = payload.phone || '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Please enter a valid email.');
+      if (phone && !/^[+0-9 ()\-]{6,25}$/.test(phone)) throw new Error('Please enter a valid phone number.');
+      if ((payload.message || '').length < 5) throw new Error('Please write a short message.');
+      const row = { name: payload.name.slice(0,100), email: email.slice(0,200), phone: phone.slice(0,25), budget: (payload.budget||'').slice(0,60), plan: (payload.plan||'').slice(0,500), message: payload.message.slice(0,4000) };
+      const base = C.SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '').replace(/\/+$/, '');
+      const res = await fetch(base + '/functions/v1/submit-request', { method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: C.SUPABASE_ANON_KEY },
+        body: JSON.stringify(Object.assign({ website: payload.website }, row)) });
+      if (!res.ok) {
+        let message = '';
+        try { const data = await res.json(); message = data.error || ''; } catch (e) {}
+        throw new Error(message || 'Could not save your request. Please try again.');
+      }
+      localStorage.setItem('bi_last', String(Date.now()));
+      say(form.successText, false);
+      document.querySelectorAll('input[data-field], textarea[data-field]').forEach(el => { el.value = ''; });
+      document.dispatchEvent(new Event('bi:reset'));
+    } catch (e) {
+      say(e.message + form.errorSuffix, true);
+    }
+    button.disabled = false; button.textContent = form.button;
+  };
+})();
+
+</script>
+<script>
+/* Pill buttons in the contact form: they fill the hidden fields the form sends,
+   and stay in sync with the "Plan your build" options (both directions) */
+(function () {
+  'use strict';
+  const groups = Array.from(document.querySelectorAll('.pills[data-for]'));
+  const opts = Array.from(document.querySelectorAll('#opts .opt'));
+  const nameOf = o => o.querySelector('.t').firstChild.textContent.trim();
+  const optByName = {}; opts.forEach(o => { optByName[nameOf(o)] = o; });
+
+  const sync = g => {
+    const hidden = document.querySelector('input[type="hidden"][data-field="' + g.dataset.for + '"]');
+    hidden.value = Array.from(g.querySelectorAll('.pill')).filter(p => p.getAttribute('aria-pressed') === 'true').map(p => p.textContent).join(', ');
+  };
+
+  groups.forEach(g => {
+    const pills = Array.from(g.querySelectorAll('.pill'));
+    pills.forEach(p => p.addEventListener('click', () => {
+      const on = p.getAttribute('aria-pressed') !== 'true';
+      if (!g.dataset.multi) pills.forEach(o => o.setAttribute('aria-pressed', 'false'));
+      p.setAttribute('aria-pressed', on);
+      sync(g);
+      // pill -> planner: click the matching planner option if it is out of step
+      const o = optByName[p.textContent];
+      if (o && (o.getAttribute('aria-pressed') === 'true') !== on) o.click();
+    }));
+    document.addEventListener('bi:reset', () => { pills.forEach(o => o.setAttribute('aria-pressed', 'false')); sync(g); });
+  });
+
+  // planner -> pills: runs after the planner has updated itself
+  const interest = document.querySelector('.pills[data-for="interest"]');
+  const box = document.getElementById('opts');
+  if (interest && box) box.addEventListener('click', () => {
+    interest.querySelectorAll('.pill').forEach(p => {
+      const o = optByName[p.textContent];
+      if (o) p.setAttribute('aria-pressed', o.getAttribute('aria-pressed'));
+    });
+    sync(interest);
+  });
+})();
+</script>
+<script>
+/* ===== buildIt CHATBOT script =====
+   Uses your Supabase function "chat" (AI) when it is deployed.
+   If it is not there or fails, it answers from the built-in list below. */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const root = $('cb'); if (!root) return;
+  const fab = $('cb-fab'), log = $('cb-log'), form = $('cb-form'), input = $('cb-input'), send = $('cb-send'), tip = $('cb-tip');
+  let site = { planner: { parts: [], currency: '$' } };
+  try { site = JSON.parse($('site-data').textContent); } catch (e) {}
+  const parts = site.planner.parts, cur = site.planner.currency;
+  const money = n => cur + Number(n).toLocaleString('en-US');
+
+  /* ---- buttons the bot can show under a message ---- */
+  const ACTS = { plan: ['Plan your build', '#plan'], contact: ['Start a project', '#contact'], work: ['See our work', '#work'], pricing: ['See pricing', '#pricing'] };
+
+  /* ---- built-in answers (used when the AI is not connected) ----
+     Words starting with = must match a whole word. Edit freely. */
+  const priceList = () => parts.map(p => p.name + ': ' + money(p.min) + ' – ' + money(p.max)).join('\n');
+  const KB = [
+    { k: ['=hi', '=hello', '=hey', 'good morning', 'good evening', 'سلام', 'مرحبا', 'اهلا', 'أهلا'], a: () => 'Hi! 👋 Ask me what we build, how a project works, or what it costs.' },
+    { k: ['what are you', 'who are you', 'who is buildit', 'what is buildit', 'what do you do', 'what do you build', 'what you build', 'what can you build', 'services', 'about', 'offer', 'بتعملوا', 'انتو ايه'], a: () => 'buildIt builds the digital side of your business: websites, online stores, booking systems, Discord bots, and Windows desktop programs.\n\nYou focus on growing your business. We design, build, and look after the tech. [[plan]]' },
+    { k: ['how does it work', 'how it works', 'how do you work', 'process', 'steps', 'how long', 'timeline', 'how fast', 'weeks', 'start a project', 'get started'], a: () => 'Here is how a project runs:\n1. Talk: a 30-minute call about your business (day 1)\n2. Plan: a written scope with a clear quote and timeline (within 3 days)\n3. Build: a demo every week, so you can steer early (2 to 8 weeks)\n4. Care: we host, update, and fix things afterwards\n\nYou get the quote before we write any code. [[contact]]' },
+    { k: ['discount', 'cheaper', 'lower price', 'negotiat', 'too expensive', 'over my budget', 'higher than my budget', 'above my budget', 'cant afford', "can't afford", 'less money', 'خصم', 'غالي'], a: () => 'Prices follow what you need, so we can usually fit a smaller budget instead of just cutting the price: start with the essentials now and add more later, or remove features you do not need yet. Tell us your budget in the contact form and the team will suggest a plan that fits. [[contact]]' },
+    { k: ['price', 'cost', 'how much', 'budget', 'expensive', 'cheap', 'quote', 'afford', '$', 'سعر', 'كام', 'تكلفة', 'اسعار'], a: () => 'Here are rough ranges (your real quote comes after a quick chat):\n' + priceList() + '\n\nCare plan (hosting and updates): $20 – $100/mo. [[plan]]' },
+    { k: ['new', 'beginner', 'no idea', 'not sure', 'dont know', "don't know", 'where do i start', 'where to start', 'first time', 'small business', 'startup', 'help me'], a: () => 'No problem, most owners start without a plan. Tell us what slows your business down (bookings, orders, answering the same questions again and again) and we will suggest what to build first.\n\nYou can also use the planner to pick parts and see a rough price. [[plan]][[contact]]' },
+    { k: ['discord', 'bot', 'telegram', 'ديسكورد', 'بوت'], a: () => 'Yes, we build Discord bots: moderation, tickets, welcome flows, custom commands, and more for your community or business. Usually about 1 week of work. [[plan]]' },
+    { k: ['store', 'shop', 'ecommerce', 'e-commerce', 'sell online', 'selling', 'متجر', 'بيع'], a: () => 'We build online stores with products, payments, and orders that you can manage yourself, no developer needed. We work with Shopify, WordPress, or a fully custom store, plus local payments like Paymob and Fawry. [[pricing]]' },
+    { k: ['website', 'web site', 'landing', 'site', 'موقع'], a: () => 'We build fast, clear company websites that explain what you do and make it easy for customers to contact you. They work well on every phone. [[work]][[pricing]]' },
+    { k: ['booking', 'appointment', 'reservation', 'schedule', 'clinic', 'حجز', 'مواعيد'], a: () => 'We build booking systems with online appointments and automatic reminders, which cut missed visits. A dental clinic is one of our sample projects. [[work]]' },
+    { k: ['desktop', 'windows', 'software', 'program', 'offline', 'without internet'], a: () => 'We build Windows desktop programs for billing, inventory, and team tools, including ones that work without internet.' },
+    { k: ['mobile', 'android', 'ios', 'iphone', 'flutter', 'react native', 'تطبيق'], a: () => 'Yes, we build mobile apps with React Native and Flutter, so one project can run on both Android and iPhone. [[contact]]' },
+    { k: ['own the code', 'owns the code', 'own my code', 'own your code', '=own', 'ownership', 'my code', 'source code'], a: () => 'By default we host and look after the code for you. If you want the full source code, add Own your code (an extra $100 to $300) and it is yours to keep once the project is paid. [[plan]]' },
+    { k: ['who owns', 'who is behind', 'who made', 'who created', 'who founded', 'founder', 'owner of buildit', 'the company', 'your team', 'who runs', 'ceo'], a: () => 'buildIt is a small, independent studio. I do not have details about the people behind it in this chat, but you can ask the team directly and they will reply fast. [[contact]]' },
+    { k: ['pay', 'deposit', 'upfront', 'installment', 'milestone', 'fawry', 'paymob', 'stripe'], a: () => 'Usually 30 to 50 percent upfront, and the rest as milestones are delivered. You see a demo every week, so you always know what you are paying for.' },
+    { k: ['support', 'maintenance', 'maintain', 'hosting', 'host', 'after launch', 'care plan', 'update', 'fix'], a: () => 'After launch we can host, back up, update, and fix everything with a Care plan ($20 – $100/mo), including small changes each month. It also works for sites we did not build. [[pricing]]' },
+    { k: ['change', 'revision', 'midway', 'edit later'], a: () => 'Weekly demos make changes easy. Small changes fit in the plan, and bigger ones are priced before we start them.' },
+    { k: ['tech', 'stack', 'language', 'react', 'node', 'python', 'wordpress', 'shopify', 'webflow'], a: () => 'We use modern tools like React, Next.js, Node.js, Python, PostgreSQL, WordPress, Shopify, and Webflow, and we pick the right ones for your company so you never have to. [[work]]' },
+    { k: ['contact', 'email', 'phone', 'whatsapp', 'call', 'talk to', 'speak', 'human', 'reach', 'تواصل'], a: () => 'Send us a message with your idea and we will reply fast. You can use the form, or email support@buildit.indevs.in. [[contact]]' },
+    { k: ['thanks', 'thank you', 'thx', 'bye', 'شكرا'], a: () => 'Happy to help! If you want to go further, the planner or the contact form is the easiest next step. [[plan]][[contact]]' }
+  ];
+  const FALLBACK = 'I am not sure about that one, but our team will know. Send us a message and we will reply fast. You can also ask me what we build, how a project works, or what it costs. [[contact]]';
+  const CHIPS = ['What do you build?', 'How does it work?', 'How much does it cost?', 'I am new, where do I start?'];
+
+  function localReply(q) {
+    const norm = ' ' + q.toLowerCase().replace(/[^\p{L}\p{N}$ ]+/gu, ' ') + ' ';
+    const hit = k => k[0] === '=' ? norm.indexOf(' ' + k.slice(1) + ' ') > -1 : norm.indexOf(k) > -1;
+    let best = null, top = 0;
+    KB.forEach(e => { const n = e.k.filter(hit).length; if (n > top) { top = n; best = e; } });
+    return best ? best.a() : FALLBACK;
+  }
+
+  /* ---- AI through your Supabase function (optional) ---- */
+  const history = [];
+  async function remoteReply() {
+    const C = window.BUILDIT_CONFIG;
+    if (!C || !C.SUPABASE_URL || C.SUPABASE_URL.indexOf('YOUR-PROJECT') > -1) return null;
+    const base = C.SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '').replace(/\/+$/, '');
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const res = await fetch(base + '/functions/v1/chat', {
+        method: 'POST', signal: ctl.signal,
+        headers: Object.assign({ 'Content-Type': 'application/json', apikey: C.SUPABASE_ANON_KEY }, C.SUPABASE_ANON_KEY.indexOf('eyJ') === 0 ? { Authorization: 'Bearer ' + C.SUPABASE_ANON_KEY } : {}),
+        body: JSON.stringify({ messages: history.slice(-10) })
+      });
+      if (!res.ok) { console.info('buildIt chat: AI function answered ' + res.status + ', using built-in answers.'); return null; }
+      const d = await res.json();
+      return d && typeof d.reply === 'string' && d.reply.trim() ? d.reply : null;
+    } catch (e) { console.info('buildIt chat: AI function not reachable, using built-in answers.'); return null; } finally { clearTimeout(timer); }
+  }
+
+  /* ---- drawing messages ---- */
+  const toEnd = () => { log.scrollTop = log.scrollHeight; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function addUser(text) {
+    const d = document.createElement('div'); d.className = 'cb-m me'; d.dir = 'auto'; d.textContent = text; log.appendChild(d); toEnd();
+  }
+  function addBot(raw) {
+    const tags = []; 
+    const text = raw.replace(/\[\[(plan|contact|work|pricing)\]\]/g, (m, t) => { if (tags.indexOf(t) < 0) tags.push(t); return ''; }).trim();
+    const d = document.createElement('div'); d.className = 'cb-m bot'; d.dir = 'auto'; d.textContent = text; log.appendChild(d);
+    if (tags.length) {
+      const row = document.createElement('div'); row.className = 'cb-acts';
+      tags.slice(0, 2).forEach((t, i) => {
+        const a = document.createElement('a'); a.className = 'cb-act' + (i === 0 ? ' primary' : ''); a.href = ACTS[t][1]; a.textContent = ACTS[t][0];
+        a.onclick = () => { if (innerWidth < 600) setOpen(false); };
+        row.appendChild(a);
+      });
+      log.appendChild(row);
+    }
+    toEnd();
+  }
+  function typing() {
+    const t = document.createElement('div'); t.className = 'cb-typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); toEnd(); return t;
+  }
+
+  /* ---- conversation ---- */
+  let busy = false, asked = 0, chipRow = null;
+  async function ask(q) {
+    if (busy || !q) return;
+    if (asked >= 30) { addBot('We have chatted a lot! The best next step is to send us a message so a real person can help. [[contact]]'); return; }
+    busy = true; asked++; send.disabled = true;
+    if (chipRow) { chipRow.remove(); chipRow = null; }
+    addUser(q); history.push({ role: 'user', content: q });
+    const t = typing(), started = Date.now();
+    let reply = await remoteReply();
+    if (!reply) reply = localReply(q);
+    const wait = 700 - (Date.now() - started); if (wait > 0) await sleep(wait);
+    t.remove(); addBot(reply);
+    history.push({ role: 'assistant', content: reply.replace(/\[\[(plan|contact|work|pricing)\]\]/g, '').trim() });
+    busy = false; send.disabled = false; if (root.classList.contains('open')) input.focus();
+  }
+
+  function greet() {
+    addBot('Hi! 👋 I am the buildIt assistant. I can tell you what we build, how a project works, and roughly what it costs.\n\nWhat would you like to know?');
+    chipRow = document.createElement('div'); chipRow.className = 'cb-chips';
+    CHIPS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cb-chip'; b.textContent = c; b.onclick = () => ask(c); chipRow.appendChild(b); });
+    log.appendChild(chipRow);
+  }
+
+  /* ---- open and close ---- */
+  let greeted = false;
+  function setOpen(on) {
+    root.classList.toggle('open', on); root.classList.add('seen');
+    fab.setAttribute('aria-expanded', on); fab.setAttribute('aria-label', on ? 'Close chat' : 'Open chat');
+    tip.classList.remove('show');
+    if (on) { if (!greeted) { greeted = true; greet(); } setTimeout(() => input.focus({ preventScroll: true }), 250); toEnd(); }
+  }
+  fab.onclick = () => setOpen(!root.classList.contains('open'));
+  $('cb-close').onclick = () => setOpen(false);
+  tip.onclick = () => setOpen(true);
+  $('cb-tipx').onclick = e => { e.stopPropagation(); tip.classList.remove('show'); root.classList.add('seen'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) { setOpen(false); fab.focus(); } });
+  form.onsubmit = e => { e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ''; ask(q); };
+  setTimeout(() => { if (!root.classList.contains('open') && !root.classList.contains('seen')) tip.classList.add('show'); }, 6000);
+})();
+</script>
+<script>
+/* ===== buildIt EXTRA EFFECTS script ===== */
+(function () {
+  'use strict';
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+    /* split the hero title into words that fly in */
+    const h1 = $('.hero h1');
+    if (h1) {
+      let i = 0;
+      Array.from(h1.childNodes).forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) frag.append(t);
+            else { const w = document.createElement('em'); w.className = 'w'; w.textContent = t; w.style.setProperty('--i', i++); frag.append(w); }
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) { n.style.setProperty('--i', i++); }
+      });
+    }
+
+    /* background layers */
+    const bar = document.createElement('div'); bar.id = 'fx-bar';
+    const aur = document.createElement('div'); aur.className = 'aurora'; aur.innerHTML = '<i></i><i></i><i></i>';
+    const glow = document.createElement('div'); glow.className = 'cursor-glow';
+    document.body.prepend(bar, aur, glow);
+
+    /* scroll reveal with stagger */
+    const targets = $$('section h2, section .lead, .grid > .card, .steps > .step, .faq details, .conf .opts, .conf .sum, .final > div');
+    targets.forEach(el => {
+      const sibs = Array.from(el.parentNode.children);
+      el.style.setProperty('--rd', Math.min(sibs.indexOf(el), 6) * 0.09 + 's');
+      el.classList.add('rv');
+    });
+    const show = el => el.classList.add('in');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      targets.forEach(el => io.observe(el));
+    } else targets.forEach(show);
+    setTimeout(() => targets.forEach(show), 6000); // safety net
+
+    /* tilt + spotlight cards, magnetic buttons, hero parallax (mouse only) */
+    if (fine) {
+      $$('#services .card, #work .card, #pricing .card, .step').forEach(c => {
+        c.classList.add('tilt'); if (!c.classList.contains('hl')) c.classList.add('spot');
+        c.addEventListener('pointermove', e => {
+          const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+          c.style.setProperty('--ry', ((x / r.width - 0.5) * 9) + 'deg');
+          c.style.setProperty('--rx', ((0.5 - y / r.height) * 9) + 'deg');
+        });
+        c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--my', '-60%'); });
+      });
+      $$('.btn').forEach(b => {
+        b.addEventListener('pointermove', e => {
+          const r = b.getBoundingClientRect();
+          b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.32) + 'px';
+        });
+        b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+      });
+      const hero = $('.hero');
+      let mx = innerWidth / 2, my = innerHeight / 2, tick = false;
+      addEventListener('pointermove', e => {
+        mx = e.clientX; my = e.clientY; glow.classList.add('on');
+        if (tick) return; tick = true;
+        requestAnimationFrame(() => {
+          tick = false;
+          glow.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+          if (hero) {
+            const r = hero.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) {
+              const nx = mx / innerWidth - 0.5, ny = my / innerHeight - 0.5;
+              hero.style.setProperty('--sy', (nx * 8) + 'deg'); hero.style.setProperty('--sx', (-ny * 6) + 'deg');
+              hero.style.setProperty('--tx', (nx * -22) + 'px'); hero.style.setProperty('--ty2', (ny * -14) + 'px');
+            }
+          }
+        });
+      }, { passive: true });
+    }
+
+    /* scroll: progress bar, nav shadow, active link, aurora parallax */
+    const nav = $('.nav'), links = $$('.nav nav a[href^="#"]:not(.btn)');
+    const secs = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+    let st = false;
+    const onScroll = () => {
+      st = false;
+      const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+      document.documentElement.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+      document.documentElement.style.setProperty('--scroll', y);
+      if (nav) nav.classList.toggle('scrolled', y > 10);
+      let cur = null; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; });
+      links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur));
+    };
+    addEventListener('scroll', () => { if (!st) { st = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    /* calculator price pops when it changes */
+    const price = document.getElementById('price');
+    if (price) new MutationObserver(() => { price.classList.remove('bump'); void price.offsetWidth; price.classList.add('bump'); }).observe(price, { childList: true, characterData: true, subtree: true });
+  } catch (e) { /* effects are optional: never break the site */ }
+})();
+
+</script>
+<script>
+/* menu button: open, close, Escape, click outside, click a link */
+(function () {
+  var nav = document.querySelector('.nav'), b = document.getElementById('burger'), m = document.getElementById('menu');
+  if (!nav || !b || !m) return;
+  function set(on) { nav.classList.toggle('menu-open', on); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); }
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('menu-open')); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+})();
+</script>
+<script>
+/* logged in? show an account button instead of Log in / Create account */
+(function () {
+  try {
+    var C = window.BUILDIT_CONFIG; if (!C || !C.SUPABASE_URL) return;
+    var ref = new URL(C.SUPABASE_URL).hostname.split('.')[0];
+    var raw = localStorage.getItem('sb-' + ref + '-auth-token'); if (!raw) return;
+    var sess = JSON.parse(raw); if (!sess || !sess.user || !sess.refresh_token) return;
+    var admin = sess.user.email === 'youssefashraff60@gmail.com';
+    var href = admin ? 'admin-portal.html' : 'account.html', label = admin ? 'Admin' : 'My account';
+    var top = document.querySelector('.navlogin');
+    if (top) {
+      top.href = href; top.setAttribute('aria-label', label + ' (' + sess.user.email + ')'); top.title = label;
+      top.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:7px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>' + label;
+    }
+    var menu = document.getElementById('menu'), cta = menu.querySelector('a.btn');
+    var out = document.createElement('a'); out.className = 'acct'; out.href = '#'; out.textContent = 'Sign out';
+    out.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { fetch(C.SUPABASE_URL + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: C.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + sess.access_token } }).catch(function () {}); } catch (x) {}
+      localStorage.removeItem('sb-' + ref + '-auth-token'); setTimeout(function () { location.reload(); }, 150);
+    });
+    menu.insertBefore(out, cta);
+    var acct = document.querySelectorAll('#menu a.acct');
+    if (acct.length) { acct[0].href = href; acct[0].textContent = label + ' & settings'; for (var i = 1; i < acct.length; i++) acct[i].remove(); }
+  } catch (e) { /* never break the site */ }
+})();
+</script>
+</body>
+</html>
