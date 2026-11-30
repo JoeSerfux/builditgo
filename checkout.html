@@ -170,10 +170,10 @@ input[type=file] { width:100%; color:var(--muted); background:var(--bg); border:
   'use strict';
   const LIVE_ORDERS = true;
   const DEPOSIT = 50;
-  // >>> EDIT THESE: where customers send the deposit <<<
+  // Where customers send the deposit (shown on the pay screen)
   const PAY = {
-    'Mobile wallet': { to: 'PUT-YOUR-WALLET-NUMBER-HERE', name: 'PUT-THE-NAME-ON-THE-WALLET-HERE' },
-    'InstaPay': { to: 'PUT-YOUR-INSTAPAY-ADDRESS-HERE', name: 'PUT-THE-NAME-ON-THE-ACCOUNT-HERE' }
+    'Mobile wallet': { to: '01010569441', name: 'Ashraf Samir' },
+    'InstaPay': { to: '01010569441', name: 'Youssef Ashraf Samir' }
   };
   // Dollar to Egyptian pound rate you want to use. Leave 0 to show dollars only.
   const EGP_RATE = 0;
@@ -241,6 +241,7 @@ input[type=file] { width:100%; color:var(--muted); background:var(--bg); border:
       const m = document.querySelector('input[name=pm2]:checked').value, d = PAY[m], box = $('payTo'); box.replaceChildren();
       if (/^PUT-/.test(d.to)) { box.textContent = 'Payment details are not set yet. Please email support@buildit.indevs.in and we will send them.'; return; }
       box.append(line('Send to', d.to), line('Account name', d.name));
+      const h = document.createElement('small'); h.style.color = 'var(--muted)'; h.textContent = 'Before you send, check that the name your app shows matches the name above.'; box.append(h);
     };
     radios.forEach(r => r.onchange = drawTo); drawTo();
 
