@@ -70,7 +70,7 @@ dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--l
     <label for="pClient">Client</label><select id="pClient"></select>
     <label for="pTitle">Project title</label><input id="pTitle" maxlength="120">
     <div class="g2">
-      <div><label for="pService">Service</label><select id="pService"><option>Website</option><option>Own your code</option><option>Online store</option><option>Booking system</option><option>Discord bot</option><option>Desktop program</option><option>Something else</option></select></div>
+      <div><label for="pService">Service</label><select id="pService"><option>Website</option><option>Own your code</option><option>Online store</option><option>Booking system</option><option>Discord bot</option><option>Desktop program</option><option>Custom system</option><option>Something else</option></select></div>
       <div><label for="pStatus">Status</label><select id="pStatus"><option value="planning">Planning</option><option value="building">Building</option><option value="review">In review</option><option value="delivered">Delivered</option></select></div>
       <div><label for="pProg">Progress (0-100)</label><input id="pProg" type="number" min="0" max="100" value="0"></div>
       <div><label for="pDue">Due date</label><input id="pDue" type="date"></div>
@@ -78,6 +78,14 @@ dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--l
       <div><label for="pPaid">Paid so far ($)</label><input id="pPaid" type="number" min="0" step="1" value="0"></div>
     </div>
     <label for="pNote">Note the client can see</label><textarea id="pNote" maxlength="2000"></textarea>
+    <label for="pSummary">Short summary of the finished project (the client sees it once the project is Delivered)</label>
+    <textarea id="pSummary" maxlength="2000" placeholder="What was built, how to use it, links, and what to do next. Do not write passwords here."></textarea>
+    <div id="fileBox" hidden>
+      <label>Files and code for the client</label>
+      <div id="fileList"></div>
+      <div class="ctl"><input id="fLabel" maxlength="80" placeholder="Label, for example Final website files" style="flex:1;min-width:170px"><input id="fFile" type="file" style="max-width:230px"><button type="button" class="btn ghost sm" id="fUp">Upload</button></div>
+      <small class="muted" id="fNote"></small>
+    </div>
     <div class="muted" id="pErr" style="color:var(--bad);min-height:1.3em;margin-top:8px"></div>
     <div class="acts"><button type="button" class="btn ghost bad" id="pDel" hidden>Delete</button><span style="flex:1"></span>
       <button type="button" class="btn ghost" id="pClose">Close</button><button type="submit" class="btn" id="pSave">Save</button></div>
@@ -93,7 +101,7 @@ dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--l
   const $ = id => document.getElementById(id);
   const C = window.BUILDIT_CONFIG, ADMIN = 'youssefashraff60@gmail.com';
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
-  let clients = [], orders = [], projects = [], editing = null, started = false;
+  let clients = [], orders = [], projects = [], payments = [], editing = null, started = false;
 
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const day = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -125,13 +133,14 @@ dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--l
 
   /* ---------- data ---------- */
   async function load() {
-    const [c, o, p] = await Promise.all([
+    const [c, o, p, py] = await Promise.all([
       sb.from('profiles').select('*').order('created_at', { ascending: false }),
       sb.from('buildit_orders').select('*').order('created_at', { ascending: false }),
-      sb.from('buildit_projects').select('*').order('created_at', { ascending: false })
+      sb.from('buildit_projects').select('*').order('created_at', { ascending: false }),
+      sb.from('buildit_payments').select('*').order('created_at', { ascending: false })
     ]);
     if (c.error || o.error || p.error) { toast('Could not load. Did you run sql/client-portal.sql?'); return; }
-    clients = c.data; orders = o.data; projects = p.data;
+    clients = c.data; orders = o.data; projects = p.data; payments = py.error ? [] : (py.data || []);
     drawOrders(); drawProjects(); drawClients();
   }
 
@@ -141,16 +150,64 @@ dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--l
     return s;
   }
 
+  function payBlock(o) {
+    const wrap = el('div', '');
+    if (o.plan_total != null) wrap.append(el('small', 'muted', 'Customer plan total ' + money(o.plan_total) + ' · 50% deposit ' + money(Math.round(Number(o.plan_total) / 2)) + '. This number comes from the customer\u2019s browser, so check it against what you agreed.'));
+    payments.filter(x => x.order_id === o.id).forEach(p => {
+      const b = el('div', 'details');
+      const title = p.status === 'pending' ? 'Payment to check' : p.status === 'confirmed' ? 'Payment confirmed' : 'Payment rejected';
+      b.append(el('b', '', title + ' · ' + p.method));
+      b.append(el('div', '', 'Sent from: ' + p.sender + ' · ' + day(p.created_at) + (p.due != null ? ' · deposit asked ' + money(p.due) : '')));
+      if (p.status === 'confirmed' && p.confirmed_amount != null) b.append(el('div', '', 'Received ' + money(p.confirmed_amount)));
+      if (p.status === 'rejected' && p.reject_reason) b.append(el('div', '', 'Reason: ' + p.reject_reason));
+      const ctl = el('div', 'ctl');
+      const sh = el('button', 'btn ghost sm', 'Show screenshot'); sh.type = 'button';
+      sh.onclick = async () => {
+        sh.disabled = true;
+        const { data, error } = await sb.storage.from('payment-proofs').createSignedUrl(p.proof_path, 600);
+        sh.disabled = false;
+        if (error || !data) return toast('Could not open the screenshot');
+        let img = b.querySelector('img');
+        if (!img) { img = document.createElement('img'); img.alt = 'Payment screenshot'; img.style.cssText = 'display:block;max-width:100%;max-height:480px;margin-top:10px;border-radius:10px;border:1.5px solid var(--line)'; b.append(img); }
+        img.src = data.signedUrl;
+      };
+      ctl.append(sh);
+      if (p.status === 'pending') {
+        const amt = el('input'); amt.type = 'number'; amt.min = 0; amt.step = 'any'; amt.value = p.due != null ? p.due : ''; amt.placeholder = 'Received $'; amt.setAttribute('aria-label', 'Amount received in dollars');
+        const ok = el('button', 'btn sm', 'Confirm and start'); ok.type = 'button';
+        ok.onclick = async () => {
+          if (amt.value === '') return toast('Enter the amount received in dollars');
+          ok.disabled = true;
+          const { error } = await sb.rpc('confirm_payment', { p_payment: p.id, p_amount: Number(amt.value) });
+          if (error) { ok.disabled = false; return toast('Could not confirm'); }
+          toast('Confirmed. The project was created.'); load();
+        };
+        const no = el('button', 'btn ghost sm bad', 'Reject'); no.type = 'button';
+        no.onclick = async () => {
+          const why = prompt('Why? The customer will see this (you can leave it empty).');
+          if (why === null) return;
+          const { error } = await sb.rpc('reject_payment', { p_payment: p.id, p_reason: why });
+          toast(error ? 'Could not reject' : 'Rejected'); load();
+        };
+        ctl.append(amt, ok, no);
+      }
+      b.append(ctl); wrap.append(b);
+    });
+    return wrap;
+  }
+
   function drawOrders() {
     const box = $('lOrders'); box.replaceChildren();
     const open = orders.filter(o => o.status === 'pending').length;
-    $('cO').textContent = open ? '(' + open + ' new)' : '';
+    const toCheck = payments.filter(x => x.status === 'pending').length;
+    $('cO').textContent = toCheck ? '(' + toCheck + ' payment' + (toCheck > 1 ? 's' : '') + ' to check)' : open ? '(' + open + ' new)' : '';
     if (!orders.length) return box.append(el('div', 'empty', 'No orders yet. When a client places one, it shows up here.'));
     orders.forEach(o => {
       const c = el('div', 'item'), r = el('div', 'row'), l = el('div');
       l.append(el('h3', '', o.service), el('small', '', who(o.client_id) + ' · ' + day(o.created_at) + (o.budget ? ' · budget ' + o.budget : '')));
       r.append(l); c.append(r);
       if (o.details) c.append(el('div', 'details', o.details));
+      c.append(payBlock(o));
       const ctl = el('div', 'ctl');
       const st = sel([['pending', 'Pending'], ['accepted', 'Accepted'], ['in_progress', 'In progress'], ['completed', 'Completed'], ['cancelled', 'Cancelled']], o.status);
       const pr = el('input'); pr.type = 'number'; pr.min = 0; pr.placeholder = 'Quote $'; pr.value = o.price == null ? '' : o.price; pr.setAttribute('aria-label', 'Quote in dollars');
@@ -209,17 +266,60 @@ dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--l
     $('pStatus').value = p ? p.status : 'planning'; $('pProg').value = p ? p.progress : 0;
     $('pDue').value = p && p.due_date ? p.due_date : ''; $('pPrice').value = p && p.price != null ? p.price : '';
     $('pPaid').value = p ? p.paid : 0; $('pNote').value = p ? p.client_note : '';
-    $('pDel').hidden = !p; $('dlg').showModal();
+    $('pSummary').value = p ? (p.delivery_summary || '') : '';
+    $('pDel').hidden = !p; $('fileBox').hidden = !p; if (p) drawFiles(p); $('dlg').showModal();
   }
   $('newProj').onclick = () => clients.length ? openDlg(null) : toast('No clients have signed up yet');
   $('pClose').onclick = () => $('dlg').close();
+  /* ---------- files for the client ---------- */
+  const sizeText = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  async function drawFiles(p) {
+    const box = $('fileList'); box.replaceChildren();
+    const paidFull = p.price != null && Number(p.paid) >= Number(p.price);
+    $('fNote').textContent = p.status !== 'delivered' ? 'The client can download only after you set the status to Delivered and save.'
+      : p.price == null ? 'Set a price. The client can download only when paid is at least the price.'
+      : !paidFull ? 'Not unlocked yet: the client has paid ' + money(p.paid) + ' of ' + money(p.price) + '.'
+      : 'Unlocked: the client can download these files on their account page.';
+    const { data, error } = await sb.from('buildit_deliveries').select('*').eq('project_id', p.id).order('created_at');
+    if (error) { box.append(el('small', 'muted', 'Could not load files. Did you run sql/delivery.sql?')); return; }
+    if (!data.length) box.append(el('small', 'muted', 'No files yet.'));
+    data.forEach(f => {
+      const r = el('div', 'ctl');
+      r.append(el('span', '', (f.label ? f.label + ' · ' : '') + f.file_name + ' (' + sizeText(f.size) + ')'));
+      const d = el('button', 'btn ghost sm bad', 'Remove'); d.type = 'button';
+      d.onclick = async () => {
+        if (!confirm('Remove this file? The client will no longer see it.')) return;
+        const rm = await sb.storage.from('deliveries').remove([f.file_path]);
+        const { error: e2 } = await sb.from('buildit_deliveries').delete().eq('id', f.id);
+        if (rm.error || e2) toast('Could not remove it'); else toast('Removed');
+        drawFiles(p);
+      };
+      r.append(d); box.append(r);
+    });
+  }
+  $('fUp').onclick = async () => {
+    if (!editing) return;
+    const f = $('fFile').files[0];
+    if (!f) return toast('Choose a file first');
+    if (f.size > 50 * 1024 * 1024) return toast('Too big. The limit is 50 MB. Share bigger files with a download link in the summary.');
+    $('fUp').disabled = true; $('fUp').textContent = 'Uploading…';
+    const safe = f.name.replace(/[^\w.\-]+/g, '_').slice(-80);
+    const path = editing.id + '/' + Date.now() + '-' + safe;
+    const up = await sb.storage.from('deliveries').upload(path, f, { contentType: f.type || 'application/octet-stream' });
+    if (up.error) { $('fUp').disabled = false; $('fUp').textContent = 'Upload'; return toast('Upload failed'); }
+    const { error } = await sb.from('buildit_deliveries').insert({ project_id: editing.id, client_id: editing.client_id, label: $('fLabel').value.trim().slice(0, 80), file_name: f.name.slice(0, 150), file_path: path, size: f.size });
+    $('fUp').disabled = false; $('fUp').textContent = 'Upload';
+    if (error) { await sb.storage.from('deliveries').remove([path]); return toast('Could not save the file'); }
+    $('fFile').value = ''; $('fLabel').value = ''; toast('Uploaded'); drawFiles(editing);
+  };
+
   $('pf').onsubmit = async e => {
     e.preventDefault();
     const title = $('pTitle').value.trim(), prog = Math.round(Number($('pProg').value));
     if (!title) { $('pErr').textContent = 'Add a project title.'; return; }
     if (!(prog >= 0 && prog <= 100)) { $('pErr').textContent = 'Progress must be 0 to 100.'; return; }
     const row = { title, service: $('pService').value, status: $('pStatus').value, progress: prog, due_date: $('pDue').value || null,
-      price: num($('pPrice').value), paid: num($('pPaid').value) || 0, client_note: $('pNote').value.trim() };
+      price: num($('pPrice').value), paid: num($('pPaid').value) || 0, client_note: $('pNote').value.trim(), delivery_summary: $('pSummary').value.trim() };
     $('pSave').disabled = true;
     const q = editing ? sb.from('buildit_projects').update(row).eq('id', editing.id) : sb.from('buildit_projects').insert({ ...row, client_id: $('pClient').value });
     const { error } = await q; $('pSave').disabled = false;
@@ -251,6 +351,7 @@ dialog { background:var(--surface); color:var(--ink); border:1.5px solid var(--l
     sb.channel('admin-portal')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_orders' }, load)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_projects' }, load)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_payments' }, load)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'profiles' }, load)
       .subscribe();
   }

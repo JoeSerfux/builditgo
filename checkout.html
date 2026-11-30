@@ -61,6 +61,13 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
 .center { text-align:center; padding:40px 24px; } .center .big { font-size:44px; color:var(--blue); }
 .center p { color:var(--muted); max-width:34em; margin:10px auto 22px; }
 .actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.to { margin-top:6px; padding:12px 16px; border:1.5px dashed var(--blue); border-radius:14px; }
+.to .r { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 0; }
+.to small { color:var(--muted); display:block; font-size:13px; } .to b { font:600 19px var(--fh); word-break:break-all; }
+.cp { background:transparent; color:var(--blue); border:1.5px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; font:500 13px var(--fb); flex:none; }
+input[type=file] { width:100%; color:var(--muted); background:var(--bg); border:1.5px dashed var(--line); border-radius:10px; padding:12px; font:inherit; }
+#pPrev { display:block; max-width:100%; max-height:260px; margin-top:12px; border-radius:10px; border:1.5px solid var(--line); }
+.rej { border-color:var(--bad); color:var(--bad); }
 </style>
 </head>
 <body>
@@ -96,10 +103,8 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
       </div>
       <div>
         <div class="box"><h2>Pay with</h2>
-          <label class="pm"><input type="radio" name="pm" value="Card" checked><span><b>Credit or debit card</b><small>Visa and Mastercard. Secure checkout by Stripe or Paymob.</small></span></label>
-          <label class="pm"><input type="radio" name="pm" value="Mobile wallet"><span><b>Mobile wallet</b><small>Vodafone Cash, Orange Cash, Etisalat Cash and We Pay.</small></span></label>
-          <label class="pm"><input type="radio" name="pm" value="Fawry"><span><b>Fawry</b><small>Get a reference number and pay at any Fawry outlet or in the Fawry app.</small></span></label>
-          <label class="pm"><input type="radio" name="pm" value="InstaPay or bank transfer"><span><b>InstaPay or bank transfer</b><small>Send the deposit to our account and share the receipt. We confirm it by hand.</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="Mobile wallet" checked><span><b>Mobile wallet</b><small>Vodafone Cash, Orange Cash, Etisalat Cash or We Pay.</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="InstaPay"><span><b>InstaPay</b><small>Send the deposit to our InstaPay address.</small></span></label>
           <p class="note" id="pmNote"></p>
         </div>
         <div class="box">
@@ -107,7 +112,35 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
           <label class="agree"><input type="checkbox" id="agree"><span>I understand that <b id="agreeDep"></b> is paid now and the rest is paid when buildIt delivers. I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> (including refunds) and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
           <div class="err" id="err" role="alert"></div>
           <button class="btn pay" id="payBtn" type="button"></button>
-          <p class="note" id="tplNote">Template mode: no payment is taken and nothing is saved yet. Real payments will be connected later.</p>
+          <p class="note" id="tplNote">Template mode: nothing is saved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pay" hidden>
+    <h1>Send your deposit</h1>
+    <p class="sub">Your order is saved. Send the deposit, then upload a screenshot so we can start.</p>
+    <div class="co">
+      <div>
+        <div class="box"><h2>1. Send <span id="payAmt"></span></h2>
+          <p class="note rej" id="payRej" hidden></p>
+          <label class="pm"><input type="radio" name="pm2" value="Mobile wallet" checked><span><b>Mobile wallet</b><small>Vodafone Cash, Orange Cash, Etisalat Cash or We Pay</small></span></label>
+          <label class="pm"><input type="radio" name="pm2" value="InstaPay"><span><b>InstaPay</b><small>Send to our InstaPay address</small></span></label>
+          <div class="to" id="payTo"></div>
+          <p class="note" id="payEgp"></p>
+        </div>
+      </div>
+      <div>
+        <div class="box"><h2>2. Upload your proof</h2>
+          <label class="f" for="pSender">The number or name you sent from</label>
+          <input id="pSender" type="text" maxlength="100" autocomplete="off" placeholder="Wallet number or the name on your account">
+          <label class="f" for="pFile">Screenshot of the transfer</label>
+          <input id="pFile" type="file" accept="image/jpeg,image/png,image/webp">
+          <img id="pPrev" alt="Preview of your screenshot" hidden>
+          <div class="err" id="pErr" role="alert"></div>
+          <button class="btn pay" id="pSend" type="button">Send payment proof</button>
+          <p class="note">We check each payment by hand and start work as soon as it is confirmed. You can follow it on your account page.</p>
         </div>
       </div>
     </div>
@@ -115,7 +148,7 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
 
   <div id="done" class="box center" hidden>
     <div class="big" aria-hidden="true">&#10003;</div>
-    <h2>Order received</h2>
+    <h2 id="doneTitle">Order received</h2>
     <p id="doneMsg"></p>
     <div class="actions"><a class="btn" href="account.html">See my orders</a><a class="btn ghost" href="index.html">Back to website</a></div>
   </div>
@@ -125,23 +158,29 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
 <script src="assets/supabase-config.js"></script>
 <script>
 /* =====================================================================
-   CHECKOUT (template mode)
-   Order data comes from "Plan your build" on the home page. While
-   LIVE_ORDERS is false nothing is saved or charged. To go live:
-     1. set LIVE_ORDERS = true (the order is then saved with place_order)
-     2. on the server (a Supabase Edge Function) recalculate the price from
-        your own price list, never trust the numbers in this page, create the
-        payment with Stripe / Paymob / Fawry, and send the customer to the
-        provider's page. Never collect card numbers on this site.
+   CHECKOUT (manual payment: mobile wallet or InstaPay + screenshot)
+   1. The customer places the order (saved with place_order, status "pending").
+   2. They send the 50% deposit to the number / InstaPay address in PAY below.
+   3. They upload a screenshot and the number or name they sent from.
+   4. You see it in admin-portal.html, check it, and press Confirm. The order
+      becomes "Accepted" and a project is created, so you can start working.
+   Needs sql/payments.sql to be run once in Supabase.
    ===================================================================== */
 (function () {
   'use strict';
-  const LIVE_ORDERS = false;
+  const LIVE_ORDERS = true;
   const DEPOSIT = 50;
-  const SERVICES = ['Website', 'Own your code', 'Online store', 'Booking system', 'Discord bot', 'Desktop program'];
+  // >>> EDIT THESE: where customers send the deposit <<<
+  const PAY = {
+    'Mobile wallet': { to: 'PUT-YOUR-WALLET-NUMBER-HERE', name: 'PUT-THE-NAME-ON-THE-WALLET-HERE' },
+    'InstaPay': { to: 'PUT-YOUR-INSTAPAY-ADDRESS-HERE', name: 'PUT-THE-NAME-ON-THE-ACCOUNT-HERE' }
+  };
+  // Dollar to Egyptian pound rate you want to use. Leave 0 to show dollars only.
+  const EGP_RATE = 0;
+  const SERVICES = ['Website', 'Own your code', 'Online store', 'Booking system', 'Discord bot', 'Desktop program', 'Custom system'];
   const $ = id => document.getElementById(id);
   const money = n => '$' + Number(n).toLocaleString('en-US');
-  const show = id => ['loading', 'empty', 'view', 'done'].forEach(x => $(x).hidden = x !== id);
+  const show = id => ['loading', 'empty', 'view', 'pay', 'done'].forEach(x => $(x).hidden = x !== id);
   const row = (tb, a, b, cls) => { const r = document.createElement('tr'); if (cls) r.className = cls; const x = document.createElement('td'), y = document.createElement('td'); x.textContent = a; y.textContent = b; r.append(x, y); tb.append(r); };
 
   if (!window.supabase || !window.BUILDIT_CONFIG) { $('loading').innerHTML = '<p class="sub">Could not load. Check your internet connection and refresh the page.</p>'; return; }
@@ -151,6 +190,90 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
   try { order = JSON.parse(localStorage.getItem('bi_checkout') || 'null'); } catch (e) {}
   if (order && (!order.t || Date.now() - order.t > 864e5)) order = null;   // plans older than a day are dropped
 
+  // ---- step 2: send the deposit and upload the screenshot ----
+  async function prep(file) {            // shrink big phone screenshots so they upload fast
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      if (blob) return blob;
+    } catch (e) {}
+    return file;
+  }
+  async function payStep(user, id, pref) {
+    show('loading');
+    const [o, p] = await Promise.all([
+      sb.from('buildit_orders').select('id,service,status,plan_total').eq('id', id).maybeSingle(),
+      sb.from('buildit_payments').select('id,status,reject_reason').eq('order_id', id).order('created_at', { ascending: false })
+    ]);
+    const ord = o.data, pays = p.data || [];
+    const info = (title, msg) => { $('doneTitle').textContent = title; $('doneMsg').textContent = msg; show('done'); scrollTo(0, 0); };
+    if (!ord) return show('empty');
+    if (ord.status === 'cancelled') return info('Order cancelled', 'This order was cancelled.');
+    if (ord.status !== 'pending') return info('Payment confirmed', 'Your payment is confirmed and your order has started. Follow it on your account page.');
+    if (pays[0] && pays[0].status === 'pending') return info('Payment under review', 'We received your screenshot. We check it by hand and start work once it is confirmed. You will see the status on your account page.');
+
+    const deposit = ord.plan_total != null ? Math.round(Number(ord.plan_total) * DEPOSIT / 100) : null;
+    $('payAmt').textContent = deposit != null ? money(deposit) + ' (' + DEPOSIT + '%)' : 'the ' + DEPOSIT + '% deposit';
+    $('payEgp').textContent = deposit != null && EGP_RATE > 0
+      ? 'That is about ' + Math.round(deposit * EGP_RATE).toLocaleString('en-US') + ' EGP. Send exactly this amount.'
+      : 'Prices are in US dollars. Send the same value in Egyptian pounds at today’s rate. Not sure of the amount? Write to support@buildit.indevs.in first.';
+    const rej = $('payRej');
+    if (pays[0] && pays[0].status === 'rejected') { rej.hidden = false; rej.textContent = 'Your last payment was not accepted' + (pays[0].reject_reason ? ': ' + pays[0].reject_reason : '.') + ' Please send a new screenshot.'; } else rej.hidden = true;
+
+    const radios = document.querySelectorAll('input[name=pm2]');
+    radios.forEach(r => { r.checked = r.value === pref; });
+    if (![...radios].some(r => r.checked)) radios[0].checked = true;
+    const line = (lab, val) => {
+      const r = document.createElement('div'); r.className = 'r';
+      const l = document.createElement('div'), sm = document.createElement('small'), b = document.createElement('b');
+      sm.textContent = lab; b.textContent = val; l.append(sm, b); r.append(l);
+      if (lab === 'Send to') {
+        const c = document.createElement('button'); c.type = 'button'; c.className = 'cp'; c.textContent = 'Copy';
+        c.onclick = () => { try { navigator.clipboard.writeText(val); c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1500); } catch (e) {} };
+        r.append(c);
+      }
+      return r;
+    };
+    const drawTo = () => {
+      const m = document.querySelector('input[name=pm2]:checked').value, d = PAY[m], box = $('payTo'); box.replaceChildren();
+      if (/^PUT-/.test(d.to)) { box.textContent = 'Payment details are not set yet. Please email support@buildit.indevs.in and we will send them.'; return; }
+      box.append(line('Send to', d.to), line('Account name', d.name));
+    };
+    radios.forEach(r => r.onchange = drawTo); drawTo();
+
+    $('pFile').onchange = () => {
+      const f = $('pFile').files[0], img = $('pPrev');
+      if (f) { img.src = URL.createObjectURL(f); img.hidden = false; } else img.hidden = true;
+    };
+    $('pSend').onclick = async () => {
+      const err = t => { $('pErr').textContent = t; }; err('');
+      const sender = $('pSender').value.trim(), file = $('pFile').files[0];
+      if (sender.length < 2) return err('Enter the number or name you sent from.');
+      if (!file) return err('Choose the screenshot of your transfer.');
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return err('Please use a JPG, PNG or WebP screenshot.');
+      $('pSend').disabled = true; const lab = $('pSend').textContent; $('pSend').textContent = 'Uploading…';
+      try {
+        const blob = await prep(file);
+        if (blob.size > 5 * 1024 * 1024) throw new Error('big');
+        const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
+        const path = user.id + '/' + id + '-' + Date.now() + '.' + ext;
+        const up = await sb.storage.from('payment-proofs').upload(path, blob, { contentType: blob.type || 'image/jpeg' });
+        if (up.error) throw up.error;
+        const { error } = await sb.rpc('submit_payment', { p_order: id, p_method: document.querySelector('input[name=pm2]:checked').value, p_sender: sender, p_path: path });
+        if (error) throw error;
+      } catch (e) {
+        $('pSend').disabled = false; $('pSend').textContent = lab;
+        const t = String((e && e.message) || '');
+        return err(t === 'big' ? 'That image is too big. Use a smaller screenshot.' : /already sent/i.test(t) ? 'We already have a payment for this order.' : /too many/i.test(t) ? 'Too many tries. Please wait a while.' : 'Could not send it. Please try again.');
+      }
+      info('Payment sent', 'Thank you. We check each payment by hand and start work once it is confirmed. You will see the status on your account page.');
+    };
+    show('pay');
+  }
+
   (async function start() {
     const { data } = await sb.auth.getSession();
     const user = data.session && data.session.user;
@@ -158,6 +281,8 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
       try { if (order) localStorage.setItem('bi_after_login', 'checkout'); } catch (e) {}
       location.replace('account.html'); return;
     }
+    const wanted = new URLSearchParams(location.search).get('order');
+    if (wanted && /^[0-9a-f-]{36}$/i.test(wanted)) return payStep(user, wanted, 'Mobile wallet');
     if (!order || !Array.isArray(order.items) || !order.items.length) { try { localStorage.removeItem('bi_after_login'); } catch (e) {} return show('empty'); }
 
     // prices are re-added here from the items so the numbers on screen always agree
@@ -183,13 +308,11 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
     }
     $('care').onchange = drawDue; drawDue();
     $('agreeDep').textContent = money(deposit) + ' (' + DEPOSIT + '%)';
-    $('payBtn').textContent = (LIVE_ORDERS ? 'Pay ' : 'Place order for ') + money(deposit);
+    $('payBtn').textContent = (LIVE_ORDERS ? 'Continue to payment · ' : 'Place order for ') + money(deposit);
     $('tplNote').hidden = LIVE_ORDERS;
 
-    const notes = { 'Card': 'You finish payment on the card provider’s secure page. We never see or store your card details.',
-      'Mobile wallet': 'You will get a payment request to your wallet number to confirm.',
-      'Fawry': 'You will get a Fawry reference number. The order starts once the payment is received.',
-      'InstaPay or bank transfer': 'We email you our account details. The order starts once we confirm your transfer.' };
+    const notes = { 'Mobile wallet': 'Next you will see our wallet number. Send the deposit, then upload a screenshot.',
+      'InstaPay': 'Next you will see our InstaPay address. Send the deposit, then upload a screenshot.' };
     const pm = () => document.querySelector('input[name=pm]:checked').value;
     const drawNote = () => { $('pmNote').textContent = notes[pm()]; };
     document.querySelectorAll('input[name=pm]').forEach(r => r.onchange = drawNote); drawNote();
@@ -213,12 +336,13 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
       const details = [lines.join('\n'), 'Total: ' + money(total) + ' | Deposit ' + DEPOSIT + '%: ' + money(deposit), $('care').checked ? 'Care plan: ' + money(CARE) + '/month' : '',
         'Pay with: ' + pm(), 'Name: ' + name, 'Contact: ' + user.email + (phone ? ' / ' + phone : ''), $('cNotes').value.trim() ? 'Notes: ' + $('cNotes').value.trim() : ''].filter(Boolean).join('\n');
 
+      let placedId = null;
       try {
         if (LIVE_ORDERS) {
           const first = items.find(x => SERVICES.indexOf(x.name) > -1);
-          const { error } = await sb.rpc('place_order', { p_service: first ? first.name : 'Something else', p_details: details.slice(0, 2000), p_budget: money(total) });
+          const { data: newId, error } = await sb.rpc('place_order', { p_service: first ? first.name : 'Something else', p_details: details.slice(0, 2000), p_budget: money(total), p_total: total });
           if (error) throw error;
-          // NEXT: call your server function here to create the payment, then redirect to the provider's page.
+          placedId = newId;
         } else {
           await new Promise(r => setTimeout(r, 700));
           console.log('Order (template mode, not saved):\n' + details);
@@ -228,6 +352,7 @@ input:focus, textarea:focus { border-color:var(--blue); outline:none; }
         return err(/too many/i.test(e.message || '') ? 'Too many orders in a short time. Try again later.' : 'Could not place the order. Please try again.');
       }
       try { localStorage.removeItem('bi_checkout'); localStorage.removeItem('bi_after_login'); } catch (e) {}
+      if (LIVE_ORDERS && placedId) { try { history.replaceState(null, '', 'checkout.html?order=' + placedId); } catch (e) {} return payStep(user, placedId, pm()); }
       $('doneMsg').textContent = LIVE_ORDERS ? 'Thank you, ' + name + '. We will confirm your payment and email you the next step.' : 'Thank you, ' + name + '. This was a test, so nothing was saved or charged.';
       show('done'); scrollTo(0, 0);
     };

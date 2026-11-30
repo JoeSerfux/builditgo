@@ -193,7 +193,7 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
   <form id="orderForm" method="dialog" novalidate>
     <h2>New order</h2><p style="color:var(--muted);margin:0">Tell us what you need. We review it and reply with a quote.</p>
     <label for="oService">What do you need?</label>
-    <select id="oService"><option>Website</option><option>Own your code</option><option>Online store</option><option>Booking system</option><option>Discord bot</option><option>Desktop program</option><option>Something else</option></select>
+    <select id="oService"><option>Website</option><option>Own your code</option><option>Online store</option><option>Booking system</option><option>Discord bot</option><option>Desktop program</option><option>Custom system</option><option>Something else</option></select>
     <label for="oBudget">Rough budget (optional)</label><input id="oBudget" maxlength="60" placeholder="For example $500">
     <label for="oDetails">Details</label><textarea id="oDetails" maxlength="2000" placeholder="What does your business do, and what should this do for it?"></textarea>
     <div class="msg err" id="oMsg" role="alert"></div>
@@ -212,6 +212,7 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
   const ADMIN = 'youssefashraff60@gmail.com';
   if (!window.supabase) { document.body.insertAdjacentHTML('beforeend', '<p style="text-align:center;margin:12vh 20px">Could not load. Check your internet connection and refresh the page.</p>'); return; }
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  let pays = [], files = [];
   let profile = {}, mode = 'in', user = null, channel = null, recovering = /type=recovery/.test(location.hash);
 
   const money = n => n == null ? 'To be quoted' : '$' + Number(n).toLocaleString('en-US');
@@ -293,6 +294,29 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
       c.append(el('small', '', 'Paid ' + money(p.paid) + ' of ' + money(p.price) + ' · ' + money(Math.max(0, p.price - p.paid)) + ' left'));
     } else c.append(el('small', '', 'Price: to be quoted'));
     if (p.client_note) c.append(el('div', 'note', p.client_note));
+    if (p.status === 'delivered') {
+      if (p.delivery_summary) { const s = el('div', 'note'); s.append(el('b', '', 'Summary')); s.append(el('div', '', p.delivery_summary)); c.append(s); }
+      const full = p.price != null && Number(p.paid) >= Number(p.price);
+      const mine = files.filter(f => f.project_id === p.id);
+      const box = el('div', 'note'); box.append(el('b', '', 'Your files'));
+      if (!full) box.append(el('div', '', p.price == null ? 'Your files unlock once the project is paid in full.' : 'Pay the remaining ' + money(Math.max(0, p.price - p.paid)) + ' to unlock your files. Email support@buildit.indevs.in to arrange it.'));
+      else if (!mine.length) box.append(el('div', '', 'Paid in full. Your files will appear here shortly.'));
+      else mine.forEach(f => {
+        const row = el('div', 'row'); row.style.marginTop = '8px'; row.style.alignItems = 'center';
+        const kb = Number(f.size), sz = kb >= 1048576 ? (kb / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(kb / 1024)) + ' KB';
+        row.append(el('span', '', (f.label ? f.label + ' · ' : '') + f.file_name + ' (' + sz + ')'));
+        const d = el('button', 'btn sm', 'Download'); d.type = 'button';
+        d.onclick = async () => {
+          d.disabled = true;
+          const { data, error } = await sb.storage.from('deliveries').createSignedUrl(f.file_path, 120, { download: f.file_name });
+          d.disabled = false;
+          if (error || !data) return toast('Could not start the download. Try again.');
+          location.href = data.signedUrl;
+        };
+        row.append(d); box.append(row);
+      });
+      c.append(box);
+    }
     return c;
   }
   function drawProjects(rows) {
@@ -316,27 +340,44 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
     rows.forEach(o => {
       const c = el('div', 'item'), r = el('div', 'row'), l = el('div');
       l.append(el('h3', '', o.service)); l.append(el('small', '', 'Ordered ' + day(o.created_at)));
-      r.append(l, el('span', 'pill ' + o.status, label(o.status))); c.append(r);
+      const pay = pays.find(x => x.order_id === o.id);   // newest first
+      let stText = label(o.status);
+      if (o.status === 'pending') {
+        if (pay && pay.status === 'pending') stText = 'Payment under review';
+        else if (pay && pay.status === 'rejected') stText = 'Payment not accepted';
+        else if (o.plan_total != null) stText = 'Waiting for your payment';
+      }
+      r.append(l, el('span', 'pill ' + o.status, stText)); c.append(r);
       const m = el('div', 'meta');
       const q = el('span', '', 'Quote '); q.append(el('b', '', money(o.price))); m.append(q);
       if (o.budget) { const bb = el('span', '', 'Your budget '); bb.append(el('b', '', o.budget)); m.append(bb); }
+      if (o.plan_total != null && o.status === 'pending') { const dd = el('span', '', 'Deposit due '); dd.append(el('b', '', money(Math.round(Number(o.plan_total) / 2)))); m.append(dd); }
       c.append(m);
+      if (pay && pay.status === 'rejected' && o.status === 'pending') c.append(el('div', 'note', 'Your payment was not accepted' + (pay.reject_reason ? ': ' + pay.reject_reason : '.') + ' Please send a new screenshot.'));
+      if (pay && pay.status === 'pending' && o.status === 'pending') c.append(el('div', 'note', 'We received your screenshot and are checking it. Work starts once it is confirmed.'));
       if (o.details) c.append(el('div', 'note', o.details));
       if (o.status === 'pending') {
         const a = el('div', 'acts'); a.style.justifyContent = 'flex-start';
         const x = el('button', 'btn ghost sm', 'Cancel order'); x.type = 'button';
         x.onclick = async () => { if (!confirm('Cancel this order?')) return; const { error } = await sb.rpc('cancel_order', { p_id: o.id }); if (error) toast('Could not cancel. Try again.'); else { toast('Order cancelled'); load(); } };
-        a.append(x); c.append(a);
+        const waiting = pay && pay.status === 'pending';
+        if (o.plan_total != null && !waiting) { const g = el('a', 'btn sm', pay ? 'Send a new screenshot' : 'Pay now'); g.href = 'checkout.html?order=' + o.id; a.append(g); }
+        if (!waiting) a.append(x);
+        if (a.childNodes.length) c.append(a);
       }
       box.append(c);
     });
   }
   async function load() {
-    const [pr, or, pf] = await Promise.all([
+    const [pr, or, pf, py] = await Promise.all([
       sb.from('buildit_projects').select('*').eq('client_id', user.id).order('created_at', { ascending: false }),
       sb.from('buildit_orders').select('*').eq('client_id', user.id).order('created_at', { ascending: false }),
-      sb.from('profiles').select('full_name,phone').eq('id', user.id).maybeSingle()
+      sb.from('profiles').select('full_name,phone').eq('id', user.id).maybeSingle(),
+      sb.from('buildit_payments').select('*').eq('client_id', user.id).order('created_at', { ascending: false })
     ]);
+    pays = py.error ? [] : (py.data || []);
+    const fl = await sb.from('buildit_deliveries').select('*').eq('client_id', user.id).order('created_at');
+    files = fl.error ? [] : (fl.data || []);   // the database only returns files for projects that are delivered and paid in full
     if (pr.error || or.error) { toast('Could not load your data. Refresh the page.'); return; }
     profile = pf.data || {};
     const name = profile.full_name || (user.user_metadata && user.user_metadata.full_name) || '';
@@ -353,6 +394,7 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
     channel = sb.channel('mine-' + user.id)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_projects' }, load)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_orders' }, load)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'buildit_payments' }, load)
       .subscribe();
   }
 
