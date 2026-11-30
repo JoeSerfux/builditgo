@@ -114,6 +114,7 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
       <label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required>
       <label for="fPass">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
       <button class="btn" id="authBtn" type="submit">Sign in</button>
+      <p id="consent" hidden style="color:var(--muted);font-size:13px;margin:12px 0 0">By creating an account you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
       <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
       <div class="msg" id="forgotRow"><a href="forgot-password.html" id="forgot">Forgot your password?</a></div>
     </form>
@@ -235,7 +236,7 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
   function setMode(m) {
     mode = m; const up = m === 'up';
     $('tabIn').setAttribute('aria-selected', !up); $('tabUp').setAttribute('aria-selected', up);
-    $('upOnly').hidden = !up; $('forgotRow').hidden = up;
+    $('upOnly').hidden = !up; $('consent').hidden = !up; $('forgotRow').hidden = up;
     $('authTitle').textContent = up ? 'Create your account' : 'Welcome back';
     $('authSub').textContent = up ? 'Track your projects and place orders in one place.' : 'Sign in to see your projects and orders.';
     $('authBtn').textContent = up ? 'Create account' : 'Sign in';
@@ -374,6 +375,16 @@ dialog::backdrop { background:rgba(0,0,0,.65); } dialog h2 { font-size:24px; mar
     if (!session) { user = null; if (channel) sb.removeChannel(channel); channel = null; $('topnav').replaceChildren(Object.assign(el('a', 'l', 'Back to website'), { href: 'index.html' })); show('authView'); return; }
     user = session.user;
     if (user.email === ADMIN) { location.replace('admin-portal.html'); return; }
+    try {
+      // Only jump to checkout if the person was just sent here from checkout (flag is used once, and the saved plan must be under 30 minutes old)
+      const flag = localStorage.getItem('bi_after_login') === 'checkout';
+      localStorage.removeItem('bi_after_login');
+      if (flag) {
+        const pl = JSON.parse(localStorage.getItem('bi_checkout') || 'null');
+        if (pl && Date.now() - (pl.t || 0) < 30 * 60 * 1000) { location.replace('checkout.html'); return; }
+        localStorage.removeItem('bi_checkout');
+      }
+    } catch (e) {}
     const nav = $('topnav'); nav.replaceChildren();
     const w = el('a', 'l', 'Website'); w.href = 'index.html'; nav.append(w);
     const out = el('button', 'btn ghost sm', 'Sign out'); out.type = 'button'; out.onclick = () => sb.auth.signOut(); nav.append(out);

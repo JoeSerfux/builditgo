@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Custom Discord bots – tickets, server management and more</title>
+<meta name="description" content="Sample project by buildIt: a Discord bot with moderation, tickets, welcome roles and levels. Try its commands live.">
+<meta name="theme-color" content="#4b4fd6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%234b4fd6'/%3E%3Ccircle cx='15' cy='20' r='3' fill='white'/%3E%3Ccircle cx='25' cy='20' r='3' fill='white'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--rgb:75,79,214;--bg:#f5f5ff;--surface:#fff;--ink:#1b1d4d;--muted:#5c5f8f;--line:#dcdcf5;--blue:#4b4fd6;--onblue:#fff;--sun:#c9caff;--dark:#2b2d6e;--b1:#7a7df0;--b2:#4b4fd6;--bd1:#5f63e6;--bd2:#34369e;--fh:"Sora",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif}
+.hero{padding:60px 0 36px;text-align:center}.hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;max-width:14em;margin:0 auto}
+.hero p{font-size:19px;color:var(--muted);max-width:34em;margin:18px auto 0}
+.app{display:grid;grid-template-columns:200px 1fr;height:560px;border-radius:18px;overflow:hidden;background:#313338;color:#dbdee1;box-shadow:0 40px 80px -40px rgba(30,32,100,.8);font:400 15px/1.45 var(--fb)}
+.side{background:#2b2d31;padding:14px 10px;overflow:auto}.side h4{margin:0 6px 12px;color:#fff;font:700 15px var(--fh)}
+.side span{display:block;padding:6px 8px;border-radius:6px;color:#949ba4}.side span.on{background:#404249;color:#fff}
+.main{display:flex;flex-direction:column;min-width:0}.head{padding:12px 16px;border-bottom:1px solid #26282c;font-weight:500;color:#fff}
+.log{flex:1;overflow:auto;padding:14px 16px;display:grid;align-content:start;gap:14px}
+.m{display:flex;gap:12px}.m.gone .t{text-decoration:line-through;opacity:.45}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:700 15px var(--fh)}
+.m b{color:#fff;font-weight:500}.m time{color:#949ba4;font-size:12px;margin-left:6px}
+.tag{background:#5865f2;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;margin-left:6px}
+.card2{margin-top:6px;border-left:4px solid #5865f2;background:#2b2d31;border-radius:6px;padding:10px 12px;max-width:440px}
+.card2 b{display:block;margin-bottom:2px}.bar{height:8px;border-radius:4px;background:#404249;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#5865f2;width:0;transition:width .8s}
+.typing{color:#949ba4;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 0}
+.chips button{border:1px solid #4a4d55;background:#2b2d31;color:#dbdee1;border-radius:99px;padding:6px 12px;font:500 13px var(--fb);cursor:pointer}.chips button:hover{border-color:#8f94ff;color:#fff}
+.comp{display:flex;gap:8px;padding:12px 16px 16px}.comp input{flex:1;min-width:0;padding:11px 14px;border-radius:8px;border:0;background:#383a40;color:#fff;font:400 15px var(--fb)}.comp input:focus{outline:2px solid #8f94ff}
+.comp button{border:0;border-radius:8px;background:#5865f2;color:#fff;padding:0 18px;font:500 15px var(--fb);cursor:pointer}
+.sec{padding:60px 0}.sec h2{text-align:center;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.grid .card h3{font-size:20px;margin-bottom:8px}.grid .card p{margin:0;color:var(--muted);font-size:15.5px}
+.grid code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:14px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.app{grid-template-columns:1fr;height:620px}.side{display:none}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><span>This is a sample project built by buildIt. Try the bot below, everything works.</span><div class="r"><a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a></div></div>
+<main class="wrap">
+  <div class="hero">
+    <h1>We build the Discord bot your server needs</h1>
+    <p>Ticket bots, server management bots, or anything else you need. Tell us what your community does and we build the bot around it. Try a sample bot in the server below.</p>
+  </div>
+  <div class="app" aria-label="Sample Discord server">
+    <div class="side"><h4>Nova Community</h4><span># welcome</span><span class="on"># general</span><span># support</span><span># rules</span><span># mod-log</span></div>
+    <div class="main">
+      <div class="head"># general</div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="comp" id="f"><input id="in" type="text" maxlength="80" placeholder="Type a command, like /help" autocomplete="off" aria-label="Message"><button type="submit">Send</button></form>
+    </div>
+  </div>
+  <section class="sec">
+    <h2>What we can build for your server</h2>
+    <div class="grid">
+      <div class="card"><h3>Ticket bots</h3><p>Members open a private support channel with <code>/ticket</code>. Staff reply and close it when done.</p></div>
+      <div class="card"><h3>Server management</h3><p>Removes spam, warns or mutes members, gives roles, welcomes newcomers and logs everything for your staff.</p></div>
+      <div class="card"><h3>Levels and giveaways</h3><p>Active members earn XP and ranks. Run giveaways and events with one command.</p></div>
+      <div class="card"><h3>Anything you need</h3><p>Custom commands, reminders, forms, or a link to your website or store. If you can describe it, we can build it.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:34px"><a class="btn" href="../index.html#contact">Tell us what you need</a></p>
+  </section>
+  <footer><span>Nova is a sample bot (a fictional bot)</span><span>Discord bots by <a href="../index.html">buildIt</a></span></footer>
+</main>
+<script src="demo.js"></script>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id),log=$('log');
+const COL=['#5865f2','#3ba55d','#eb459e','#faa61a','#ed4245'];
+const now=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+let tickets=1041,xp=1240;
+function msg(name,text,opt){opt=opt||{};const m=document.createElement('div');m.className='m';
+ const av=document.createElement('div');av.className='av';av.style.background=opt.bot?'#5865f2':COL[(name.charCodeAt(0)||0)%COL.length];av.textContent=name[0];
+ const b=document.createElement('div');const h=document.createElement('div');const n=document.createElement('b');n.textContent=name;h.appendChild(n);
+ if(opt.bot){const t=document.createElement('span');t.className='tag';t.textContent='BOT';h.appendChild(t);}
+ const tm=document.createElement('time');tm.textContent=now();h.appendChild(tm);
+ const t=document.createElement('div');t.className='t';t.textContent=text||'';b.append(h,t);
+ if(opt.card){const c=document.createElement('div');c.className='card2';const ct=document.createElement('b');ct.textContent=opt.card[0];const cd=document.createElement('div');cd.textContent=opt.card[1];c.append(ct,cd);
+  if(opt.bar!=null){const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');bar.appendChild(i);c.appendChild(bar);setTimeout(()=>i.style.width=opt.bar+'%',60);}b.appendChild(c);}
+ m.append(av,b);log.appendChild(m);log.scrollTop=log.scrollHeight;return m;}
+function bot(text,card,bar,delay){const ty=msg('Nova','',{bot:true});const tt=ty.querySelector('.t');tt.className='typing';tt.textContent='typing…';
+ setTimeout(()=>{ty.remove();msg('Nova',text,{bot:true,card:card,bar:bar});},delay||550);}
+const CMD={
+ '/help':()=>bot('Here is what I can do:',['Commands','/ticket  open a support ticket\n/rank  see your level\n/warn @name reason  warn a member\n/giveaway  start a giveaway']),
+ '/ticket':()=>{tickets++;bot('Your ticket is open.',['Ticket #'+tickets,'A private channel was created. A staff member will join soon.']);},
+ '/rank':()=>{xp+=35;bot('',['You, level 7',xp.toLocaleString('en-US')+' XP · '+Math.max(0,1400-xp)+' XP to level 8'],Math.min(100,Math.round((xp-1000)/4)));},
+ '/giveaway':()=>bot('Giveaway started.',['Prize: 1 month of Nitro','Ends in 10 minutes. Members enter with one tap.']),
+ '/warn':a=>{const who=(a[0]||'').replace('@','')||'member';bot('',['Warning issued',who+' was warned ('+(a.slice(1).join(' ')||'no reason given')+'). Logged in #mod-log.']);}
+};
+function run(text){text=text.trim();if(!text)return;msg('You',text);const p=text.split(/\s+/),c=p[0].toLowerCase();
+ if(CMD[c])CMD[c](p.slice(1));else if(c[0]==='/')bot('I do not know that command. Try /help.');}
+$('f').onsubmit=e=>{e.preventDefault();run($('in').value);$('in').value='';};
+[['/help',()=>run('/help')],['/ticket',()=>run('/ticket')],['/rank',()=>run('/rank')],['/giveaway',()=>run('/giveaway')],
+ ['Send a spam link',()=>{const m=msg('Mark','FREE GIFTS!! click here http://free-gifts.example');setTimeout(()=>{m.classList.add('gone');bot('',['Message removed','Mark was muted for 10 minutes: links are not allowed here.']);},700);}],
+ ['Join as a new member',()=>{msg('Sam','joined the server');bot('Welcome to Nova Community, Sam!',['Role added','You are now a Member. Say hi in #general and read #rules.']);}]
+].forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=x[1];$('chips').appendChild(b);});
+msg('Nova','Hi everyone! Try a command like /help, or use the buttons under the chat.',{bot:true});
+})();
+</script>
+</body>
+</html>

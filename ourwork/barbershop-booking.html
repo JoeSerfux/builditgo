@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fade &amp; Co Barbershop – book your chair</title>
+<meta name="description" content="Sample project by buildIt: a barbershop website where customers pick a barber, a service and a time.">
+<meta name="theme-color" content="#17233b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2317233b'/%3E%3Cpath d='M10 30L30 10' stroke='%23c63d2f' stroke-width='6'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--rgb:198,61,47;--bg:#f4efe6;--surface:#fffaf1;--ink:#17233b;--muted:#5d6678;--line:#ddd3c2;--blue:#c63d2f;--onblue:#fff;--sun:#f0d9a8;--dark:#17233b;--b1:#d9594a;--b2:#a82e22;--bd1:#2a3c63;--bd2:#17233b;--fh:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--fb:"Barlow",system-ui,sans-serif}
+h1,h2,h3{text-transform:uppercase;letter-spacing:.01em}
+.pole{height:10px;background:repeating-linear-gradient(135deg,#c63d2f 0 14px,#fff 14px 28px,#1f4e9c 28px 42px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:700 30px var(--fh);text-decoration:none;letter-spacing:.04em}.logo b{color:var(--blue)}
+.hero{padding:56px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(52px,8vw,104px);line-height:.92}
+.hero p{font-size:20px;color:var(--muted);max-width:26em;margin:20px 0 28px}
+.prices{display:grid;gap:10px}
+.prices div{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;font-size:18px}
+.prices b{font:700 26px var(--fh)}
+.prices small{display:block;color:var(--muted);font-size:14px}
+section{padding:70px 0}
+.book{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start;margin-top:36px}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:26px}
+.lbl{display:block;margin:22px 0 8px;font:700 18px var(--fh);letter-spacing:.04em;text-transform:uppercase}.lbl:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opt{text-align:left;cursor:pointer;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px var(--fb)}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.opt[aria-pressed=true] small{color:#cdd5e6}
+.opt:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.who{display:flex;gap:12px;align-items:center}.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:700 18px var(--fh);flex:none}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days .opt{text-align:center;padding:9px 0}.days b{font:700 20px var(--fh);display:block}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.slots .opt{text-align:center;padding:10px 4px}
+.empty{color:var(--muted)}
+input{width:100%;margin-top:10px;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px var(--fb)}
+input:focus{outline:0;border-color:var(--ink)}
+.sum{position:sticky;top:60px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}.row span{color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px}.total strong{font:700 40px var(--fh);color:var(--blue)}
+.sum .btn{width:100%;margin-top:14px;text-transform:uppercase;letter-spacing:.05em}
+.err{margin-top:10px;color:#b3261e;font-size:14px}.err:empty{display:none}
+.done{text-align:center;padding:10px 0}.done h3{font-size:34px;margin-bottom:8px}
+.done ul{list-style:none;padding:0;margin:16px 0;text-align:left;display:grid;gap:8px}.done li{padding:10px 14px;background:var(--bg);border-radius:10px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.hero,.book{grid-template-columns:1fr}.sum{position:static}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><span>This is a sample project built by buildIt. Everything on this page works.</span><div class="r"><a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a></div></div>
+<div class="pole" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="top"><a class="logo" href="#top">FADE <b>&amp;</b> CO</a><a class="btn" href="#book">Book a chair</a></div>
+  <div class="hero" id="top">
+    <div>
+      <h1>Sharp cut.<br>No waiting.</h1>
+      <p>Pick your barber, pick your cut, pick a time. We keep your chair ready, so you walk in and walk out looking good.</p>
+      <a class="btn" href="#book">Book a chair</a>
+    </div>
+    <div class="prices" aria-label="Prices">
+      <div><span>Haircut<small>30 min</small></span><b>$12</b></div>
+      <div><span>Beard trim<small>20 min</small></span><b>$8</b></div>
+      <div><span>Haircut and beard<small>45 min</small></span><b>$18</b></div>
+      <div><span>Kids cut<small>25 min</small></span><b>$9</b></div>
+    </div>
+  </div>
+  <section id="book" style="padding-top:20px">
+    <h2>Book your chair</h2>
+    <div class="book">
+      <div class="panel">
+        <span class="lbl">1. Barber</span><div class="opts" id="barber"></div>
+        <span class="lbl">2. Service</span><div class="opts" id="svc"></div>
+        <span class="lbl">3. Day</span><div class="days" id="days"></div>
+        <span class="lbl">4. Time</span><div class="slots" id="slots"><span class="empty">Pick a barber and a day to see free times.</span></div>
+        <span class="lbl">5. Your details</span>
+        <input id="nm" type="text" placeholder="Your name" autocomplete="name">
+        <input id="ph" type="tel" placeholder="Phone or WhatsApp" autocomplete="tel">
+      </div>
+      <div class="panel sum">
+        <div id="box">
+          <h3 style="font-size:26px">Your booking</h3>
+          <div class="row"><span>Barber</span><b id="r-b">Not chosen</b></div>
+          <div class="row"><span>Service</span><b id="r-s">Not chosen</b></div>
+          <div class="row"><span>When</span><b id="r-t">Not chosen</b></div>
+          <div class="total"><span>Price</span><strong id="r-p">$0</strong></div>
+          <small style="color:var(--muted)">Pay at the shop. Free to cancel until 2 hours before.</small>
+          <button class="btn" id="go" type="button">Confirm booking</button>
+          <div class="err" id="err" role="alert"></div>
+        </div>
+        <div class="done" id="done" hidden>
+          <h3>You are booked</h3><p id="d-line"></p>
+          <ul><li>Confirmation sent to your phone</li><li>Reminder 2 hours before</li><li>Your barber has it on his calendar</li></ul>
+          <button class="btn ghost" id="again" type="button">Book another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><span>© 2026 Fade &amp; Co (a fictional barbershop) · Mon to Sat, 11 AM to 8 PM · Closed Sunday</span><span>Booking system by <a href="../index.html">buildIt</a></span></footer>
+</main>
+<div class="pole" aria-hidden="true"></div>
+<script src="demo.js"></script>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id);
+const barbers=[['Karim','Fades and classic cuts'],['Omar','Beards and shaves'],['Youssef','Kids and styling']];
+const svcs=[['Haircut','30 min',12],['Beard trim','20 min',8],['Haircut and beard','45 min',18],['Kids cut','25 min',9]];
+const times=[];for(let m=11*60;m<=19*60+30;m+=30){const h=Math.floor(m/60),mm=m%60;times.push((h>12?h-12:h)+':'+(mm?'30':'00')+(h>=12?' PM':' AM'));}
+const st={b:null,s:null,d:null,t:null};
+const days=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d);}
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+const taken=(d,b,i)=>((d.getDate()*31+b*17+i*13)*2654435761>>>0)%100<38;
+const mk=(box,items,fn,html)=>items.forEach((x,i)=>{const e=document.createElement('button');e.type='button';e.className='opt';e.setAttribute('aria-pressed','false');e.innerHTML=html(x,i);e.onclick=()=>{fn(i);[...box.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));};box.appendChild(e);});
+mk($('barber'),barbers,i=>{st.b=i;st.t=null;slots();upd();},(x)=>'<span class="who"><span class="av">'+x[0][0]+'</span><span>'+x[0]+'<small>'+x[1]+'</small></span></span>');
+mk($('svc'),svcs,i=>{st.s=i;upd();},x=>x[0]+'<small>'+x[1]+' · $'+x[2]+'</small>');
+mk($('days'),days,i=>{st.d=i;st.t=null;slots();upd();},d=>'<small>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</small><b>'+d.getDate()+'</b>');
+[...$('days').children].forEach((c,i)=>{if(days[i].getDay()===0){c.disabled=true;c.title='Closed on Sunday';}});
+function slots(){const box=$('slots');box.innerHTML='';if(st.b===null||st.d===null){box.innerHTML='<span class="empty">Pick a barber and a day to see free times.</span>';return;}
+ times.forEach((t,i)=>{const e=document.createElement('button');e.type='button';e.className='opt';e.textContent=t;e.setAttribute('aria-pressed','false');if(taken(days[st.d],st.b,i)){e.disabled=true;e.title='Taken';}
+ e.onclick=()=>{st.t=t;[...box.children].forEach(c=>c.setAttribute('aria-pressed',c===e));upd();};box.appendChild(e);});}
+function upd(){$('r-b').textContent=st.b===null?'Not chosen':barbers[st.b][0];$('r-s').textContent=st.s===null?'Not chosen':svcs[st.s][0];
+ $('r-t').textContent=st.d===null||!st.t?'Not chosen':fmt(days[st.d])+', '+st.t;$('r-p').textContent='$'+(st.s===null?0:svcs[st.s][2]);$('err').textContent='';}
+$('go').onclick=()=>{const n=$('nm').value.trim(),p=$('ph').value.trim();
+ if(st.b===null||st.s===null||st.d===null||!st.t)return $('err').textContent='Please choose a barber, a service, a day and a time.';
+ if(!n)return $('err').textContent='Please add your name.';
+ if(!/^[+0-9 ()\-]{6,25}$/.test(p))return $('err').textContent='Please add a valid phone number.';
+ $('d-line').textContent=n.split(' ')[0]+', '+barbers[st.b][0]+' is expecting you on '+fmt(days[st.d])+' at '+st.t+'.';
+ $('box').hidden=true;$('done').hidden=false;window.toast('Booking confirmed ✓');};
+$('again').onclick=()=>{st.b=st.s=st.d=st.t=null;document.querySelectorAll('.opt').forEach(c=>c.setAttribute('aria-pressed','false'));$('nm').value=$('ph').value='';slots();upd();$('done').hidden=true;$('box').hidden=false;};
+upd();})();
+</script>
+</body>
+</html>

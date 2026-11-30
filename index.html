@@ -229,6 +229,9 @@ section h2 { text-align: center; }
 .s2 { background: #151d42; }
 .s2 i { background: #ff7a1a; }
 .s3 { background: #c4502c; }
+.s4 { background: #17233b; }
+.s4 i { background: #c63d2f; }
+.s5 { background: #4b4fd6; }
 .shot i { flex: 1; background: rgba(255, 255, 255, .9); border-radius: 6px 6px 0 0; height: var(--h); }
 .s3 i { background: #fff; }
 a.work-link { display: block; text-decoration: none; color: inherit; }
@@ -354,6 +357,28 @@ footer { padding: 26px 0 44px; border-top: 1px solid var(--line); color: var(--m
 .nav nav#menu .msep { height: 1px; background: var(--line); margin: 8px 4px; }
 .nav nav#menu a.acct { color: var(--blue); }
 .nav nav#menu a.btn { margin-top: 8px; text-align: center; }
+
+.sum .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.sum .btn.ghost { color: var(--ink); }
+#order-hint { display: block; text-align: center; margin-top: 8px; }
+
+/* ---------- customization panels + care toggle ---------- */
+.pw { display: grid; gap: 8px; }
+.pc { background: rgba(255,255,255,.10); border: 1.5px solid rgba(255,255,255,.28); border-radius: 14px; padding: 14px 16px; color: #fff; }
+.pch { margin: 0 0 10px; font-weight: 500; font-size: 15px; color: #d1e8e2; }
+.po { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.16); cursor: pointer; }
+.po .pt { flex: 1; } .po small { display: block; color: #d1e8e2; font-size: 13px; }
+.po b { white-space: nowrap; font-weight: 500; }
+.po input[type=number] { width: 58px; padding: 6px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.4); background: rgba(0,0,0,.25); color: #fff; font: inherit; }
+.po input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue); }
+.pn { display: block; margin-top: 10px; font-size: 14px; color: #d1e8e2; }
+.pn textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.4); background: rgba(0,0,0,.25); color: #fff; font: inherit; resize: vertical; }
+.pn textarea::placeholder { color: #b9d6cf; }
+.care { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin-bottom: 16px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; }
+.care:has(input:checked) { border-color: var(--blue); }
+.care input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--blue); }
+.care small { display: block; color: var(--muted); font-size: 13.5px; }
+.od-tb .sb td { color: var(--muted); font-size: 14px; padding: 2px 0 2px 14px; border-bottom: 0; }
 </style>
 <style>
 /* ===== buildIt EXTRA EFFECTS (delete this whole block to remove them) ===== */
@@ -510,13 +535,11 @@ footer { padding: 26px 0 44px; border-top: 1px solid var(--line); color: var(--m
 .aurora::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(53, 208, 192, .05) 1px, transparent 1px) 0 0 / 52px 52px, linear-gradient(90deg, rgba(53, 208, 192, .05) 1px, transparent 1px) 0 0 / 52px 52px; -webkit-mask: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); mask: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); }
 .aurora::after { content: ""; position: absolute; inset: 0; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 #services h2::before { content: "[ 01 ]  What we build"; }
-#tech h2::before { content: "[ 02 ]  The stack"; }
-#plan h2::before { content: "[ 03 ]  Planner"; }
-#process h2::before { content: "[ 04 ]  Process"; }
-#work h2::before { content: "[ 05 ]  Selected work"; }
-#pricing h2::before { content: "[ 06 ]  Pricing"; }
-#faq h2::before { content: "[ 07 ]  FAQ"; }
-#contact h2::before { content: "[ 08 ]  Contact"; }
+#plan h2::before { content: "[ 02 ]  Plan and price"; }
+#process h2::before { content: "[ 03 ]  Process"; }
+#work h2::before { content: "[ 04 ]  Selected work"; }
+#faq h2::before { content: "[ 05 ]  FAQ"; }
+#contact h2::before { content: "[ 06 ]  Contact"; }
 section h2::before { display: block; margin-bottom: 14px; font: 500 12.5px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
 .final h2::before { color: var(--sun); }
 h1, h2, h3 { letter-spacing: -.005em; }
@@ -596,6 +619,126 @@ h2 { font-size: clamp(32px, 4.2vw, 52px); }
 .cb-m.bot { color: var(--ink); }
 .cb-note { color: #9cc3bc; }
 </style>
+<style>
+/* ===== planner redesign: service cards on the left, receipt on the right ===== */
+#plan.dark { overflow: clip; }                 /* clip (not hidden) so the receipt can stay sticky */
+#plan [hidden] { display: none !important; }
+#plan :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+#plan .conf { grid-template-columns: minmax(0, 1.4fr) minmax(310px, .8fr); gap: 26px; }
+#plan .opts { display: grid; gap: 14px; }
+
+/* service card */
+#plan .svc { background: #082726; border: 1.5px solid rgba(255,255,255,.14); border-radius: 18px; transition: border-color .2s, box-shadow .25s; }
+#plan .svc.on { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 26px 50px -30px rgba(0,0,0,.85); }
+#plan .svc-head { display: grid; grid-template-columns: 48px minmax(0,1fr) auto auto; gap: 14px; align-items: center; width: 100%; padding: 16px 18px; background: none; border: 0; border-radius: 18px; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+#plan .svc:not(.on) .svc-head:hover { background: rgba(255,255,255,.05); }
+#plan .svc-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(53,208,192,.14); color: var(--blue); transition: background .2s, color .2s; }
+#plan .svc-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#plan .svc.on .svc-ico { background: var(--blue); color: var(--onblue); }
+#plan .svc-name { display: block; font: 700 20px var(--font-heading); letter-spacing: -.01em; }
+#plan .svc-desc { display: block; margin-top: 2px; color: #b2d3cc; font: 400 14.5px/1.4 var(--font-body); }
+#plan .svc-pr { text-align: right; line-height: 1.15; }
+#plan .svc-pr small { display: block; color: #b2d3cc; font: 400 12.5px var(--font-body); text-transform: none; letter-spacing: 0; }
+#plan .svc-pr b { font: 800 22px var(--font-heading); }
+#plan .svc.on .svc-pr b { color: var(--sun); }
+
+/* on/off switch (used by the card header, add-ons and the Care plan) */
+#plan .sw { position: relative; flex: none; display: block; width: 44px; height: 26px; border-radius: 99px; background: rgba(255,255,255,.2); transition: background .2s; }
+#plan .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+#plan [aria-pressed="true"] > .sw, #plan [aria-checked="true"] > .sw, #plan .care input:checked ~ .sw { background: var(--blue); }
+#plan [aria-pressed="true"] > .sw::after, #plan [aria-checked="true"] > .sw::after, #plan .care input:checked ~ .sw::after { transform: translateX(18px); background: var(--onblue); }
+
+/* expanding body */
+#plan .svc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+#plan .svc.on .svc-body { grid-template-rows: 1fr; }
+#plan .svc-in { overflow: hidden; min-height: 0; }
+#plan .svc-pad { padding: 4px 20px 22px; border-top: 1px solid rgba(255,255,255,.12); margin: 0 0; }
+#plan .svc-pad h4 { margin: 0 0 4px; font: 700 16px var(--font-heading); letter-spacing: -.005em; text-transform: none; }
+#plan .gh { margin: 0 0 10px; color: #b2d3cc; font-size: 14px; }
+#plan .grp { margin-top: 22px; }
+#plan .inc { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(53,208,192,.09); }
+#plan .inc ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; color: #d9f6f1; font-size: 14.5px; }
+#plan .inc li::before { content: "✓"; color: var(--blue); font-weight: 800; margin-right: 7px; }
+
+/* choose one: option chips */
+#plan .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+#plan .segb { display: block; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.18); background: transparent; color: var(--ink); cursor: pointer; font: inherit; transition: border-color .15s, background .15s; }
+#plan .segb b { display: block; font: 600 15.5px var(--font-body); }
+#plan .segb small { display: block; margin-top: 3px; color: #b2d3cc; font: 400 13px/1.35 var(--font-body); text-transform: none; letter-spacing: 0; }
+#plan .segb:hover { border-color: rgba(53,208,192,.6); }
+#plan .segb[aria-checked="true"] { border-color: var(--blue); background: rgba(53,208,192,.16); box-shadow: inset 0 0 0 1px var(--blue); }
+
+/* add-on rows */
+#plan .rows { margin-top: 6px; }
+#plan .trow { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 2px; background: none; border: 0; border-bottom: 1px dashed rgba(255,255,255,.14); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+#plan .rows > .trow:last-child { border-bottom: 0; }
+#plan .trow .tt { flex: 1; min-width: 0; }
+#plan .trow .tt b { display: block; font: 600 15.5px var(--font-body); }
+#plan .trow .tt small { display: block; margin-top: 2px; color: #b2d3cc; font: 400 13.5px/1.35 var(--font-body); text-transform: none; letter-spacing: 0; }
+#plan .trow .tp { white-space: nowrap; font: 600 15px var(--font-body); color: #d9f6f1; }
+#plan .trow[aria-checked="true"] .tp { color: var(--sun); }
+#plan .qrow { cursor: default; }
+#plan .qty { display: inline-flex; align-items: center; border: 1.5px solid rgba(255,255,255,.22); border-radius: 99px; }
+#plan .qty button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--ink); font: 600 20px var(--font-body); cursor: pointer; }
+#plan .qty button:hover:not(:disabled) { background: rgba(53,208,192,.2); }
+#plan .qty button:disabled { opacity: .3; cursor: default; }
+#plan .qty output { min-width: 30px; text-align: center; font: 600 16px var(--font-body); }
+
+/* questions */
+#plan .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 8px; }
+#plan .qs label { display: block; color: #cfe8e2; font-size: 14px; }
+#plan .qs label.wide { grid-column: 1 / -1; }
+#plan .qs label > span { display: block; margin-bottom: 5px; }
+#plan .qs input, #plan .qs select, #plan .qs textarea { display: block; width: 100%; padding: 11px 13px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.22); background: #051514; color: var(--ink); font: 400 15px var(--font-body); resize: vertical; }
+#plan .qs input::placeholder, #plan .qs textarea::placeholder { color: #8fb5ad; }
+#plan .qs input:focus, #plan .qs select:focus, #plan .qs textarea:focus { outline: none; border-color: var(--blue); background: #071d1c; }
+
+/* receipt */
+#plan .sum { top: 96px; padding: 24px; border-radius: 22px; background: #082726; border: 1.5px solid rgba(255,255,255,.16); }
+#plan .sum h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 22px; }
+#plan .cnt { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; background: var(--blue); color: var(--onblue); font: 700 13px var(--font-body); }
+#plan .rcpt { display: grid; gap: 14px; margin-bottom: 18px; }
+#plan .empty { padding: 22px 16px; border: 1.5px dashed rgba(255,255,255,.22); border-radius: 14px; color: #b2d3cc; text-align: center; font-size: 15px; }
+#plan .ri { padding-bottom: 12px; border-bottom: 1px dashed rgba(255,255,255,.16); }
+#plan .ri:last-child { border-bottom: 0; padding-bottom: 0; }
+#plan .rl { display: flex; justify-content: space-between; gap: 10px; font: 700 17px var(--font-heading); }
+#plan .rx { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0 0 12px; color: #b2d3cc; font-size: 14px; }
+#plan .rx span:last-child { white-space: nowrap; }
+#plan .care { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 16px; padding: 12px 14px; border: 1.5px solid rgba(255,255,255,.18); border-radius: 14px; cursor: pointer; position: relative; }
+#plan .care:has(input:checked) { border-color: var(--blue); background: rgba(53,208,192,.1); }
+#plan .care:has(input:focus-visible) { outline: 3px solid var(--sun); outline-offset: 2px; }
+#plan .care input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#plan .care .sw { order: 2; margin-top: 2px; }
+#plan .care .ct { flex: 1; }
+#plan .care b { display: block; font: 600 15.5px var(--font-body); }
+#plan .care small { display: block; margin-top: 2px; color: #b2d3cc; font-size: 13.5px; }
+#plan .tots { display: grid; gap: 8px; padding-top: 14px; border-top: 2px dashed rgba(255,255,255,.22); }
+#plan .tr, #plan .now { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: #d9f6f1; font-size: 15px; }
+#plan .tr.big { align-items: flex-end; font-size: 15px; }
+#plan .tr.big strong { color: var(--sun); font: 800 38px/1 var(--font-heading); letter-spacing: -.02em; }
+#plan .now { padding: 11px 14px; border-radius: 12px; background: rgba(53,208,192,.16); color: var(--ink); font-weight: 600; }
+#plan .now b { font: 800 20px var(--font-heading); }
+#plan .tr b { font-weight: 600; }
+#plan .wk { display: block; margin-top: 12px; color: #b2d3cc; font-size: 14px; }
+#plan .sum .btn { width: 100%; text-align: center; margin-top: 14px; }
+#plan #order-hint { display: block; margin-top: 8px; color: #b2d3cc; text-align: center; font-size: 13.5px; }
+
+@media (max-width: 880px) {
+  #plan .conf { grid-template-columns: 1fr; }
+  #plan .sum { position: static; }
+}
+@media (max-width: 560px) {
+  #plan .svc-head { grid-template-columns: 44px minmax(0,1fr) auto; gap: 12px; padding: 14px; }
+  #plan .svc-ico { width: 44px; height: 44px; }
+  #plan .svc-pr { grid-column: 2; grid-row: 2; text-align: left; display: flex; align-items: baseline; gap: 6px; }
+  #plan .svc-head .sw { grid-column: 3; grid-row: 1; }
+  #plan .svc-pad { padding: 2px 14px 18px; }
+  #plan .trow .tp { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #plan .svc-body, #plan .sw, #plan .sw::after { transition: none; } }
+.cursor-glow { display: none !important; }
+footer { gap: 10px 22px; } footer a { color: inherit; }
+</style>
 </head>
 <script src="assets/scroll-slider.js"></script>
 <body>
@@ -611,7 +754,7 @@ h2 { font-size: clamp(32px, 4.2vw, 52px); }
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
   <nav id="menu" aria-label="Main menu">
-    <a href="#services">Services</a><a href="#tech">Technologies</a><a href="#plan">Plan your build</a><a href="#process">Process</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+    <a href="#services">Services</a><a href="#plan">Plan your build</a><a href="#process">Process</a><a href="#work">Work</a><a href="#faq">Questions</a>
     <span class="msep" aria-hidden="true"></span>
     <a class="acct" href="account.html">Log in</a>
     <a class="acct" href="account.html#signup">Create account</a>
@@ -651,30 +794,25 @@ h2 { font-size: clamp(32px, 4.2vw, 52px); }
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/><path d="M9 13v2M15 13v2"/></svg></div><h3>Discord bots</h3><p>Moderation, tickets, welcome flows, and custom commands that keep your community running 24/7.</p></div>
   </div>
 </div></section>
-<section id="tech" class="tech"><div class="wrap">
-  <h2>Technologies we work with</h2><p class="lead">The tools behind what we build. We pick the right ones for your company, so you never have to.</p>
-  <div class="grid">
-    <div class="card"><h3>Front end</h3><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span></div></div>
-    <div class="card"><h3>Back end</h3><div class="chips"><span>Node.js</span><span>Python</span><span>PHP</span></div></div>
-    <div class="card"><h3>Databases</h3><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span></div></div>
-    <div class="card"><h3>Websites and stores</h3><div class="chips"><span>WordPress</span><span>Shopify</span><span>Webflow</span></div></div>
-    <div class="card"><h3>Mobile apps</h3><div class="chips"><span>React Native</span><span>Flutter</span></div></div>
-    <div class="card"><h3>Desktop programs</h3><div class="chips"><span>C++</span><span>C#</span><span>.NET</span></div></div>
-    <div class="card"><h3>Payments</h3><div class="chips"><span>Stripe</span><span>Paymob</span><span>Fawry</span></div></div>
-    <div class="card"><h3>Discord bots</h3><div class="chips"><span>discord.js</span><span>discord.py</span><span>Slash commands</span><span>Webhooks</span></div></div>
-  </div>
-</div></section>
 <section id="plan" class="dark"><div class="wrap">
-  <h2>Plan your build in a minute</h2><p class="lead">Choose what you need. See a rough price and timeline right away, then send it to us as a starting point.</p>
+  <h2>Plan your build and see the price</h2><p class="lead">Pick what you need, customize each one, and see your exact price. Then order on site, or talk to us first.</p>
   <div class="conf">
     <div class="opts" id="opts"></div>
-    <div class="sum">
-      <h3>Your stack</h3>
-      <div class="tower" id="tower" aria-live="polite"></div>
-      <div class="tot"><span>Estimated range</span><strong id="price">$0</strong></div>
-      <small id="weeks">Choose at least one part to begin.</small>
-      <a class="btn" id="send-plan" href="#contact">Send this plan</a>
-    </div>
+    <aside class="sum" aria-label="Your order">
+      <h3>Your order <span class="cnt" id="count">0</span></h3>
+      <div class="rcpt" id="rcpt" aria-live="polite"></div>
+      <label class="care"><input type="checkbox" id="care"><span class="sw" aria-hidden="true"></span><span class="ct"><b>Care plan, $10 a month</b><small>Optional. Hosting, backups, updates and small changes. Cancel anytime.</small></span></label>
+      <div class="tots">
+        <div class="tr big"><span>Project total</span><strong id="price">$0</strong></div>
+        <div class="now" id="rowNow" hidden><span id="nowLbl">Pay now</span><b id="nowAmt"></b></div>
+        <div class="tr" id="rowRest" hidden><span>Pay when we deliver</span><b id="restAmt"></b></div>
+        <div class="tr" id="rowCare" hidden><span>Care plan, after launch</span><b>$10/month</b></div>
+      </div>
+      <small id="weeks" class="wk">Choose at least one service to begin.</small>
+      <button type="button" class="btn" id="order-plan" disabled>Place order</button>
+      <small id="order-hint"></small>
+      <a class="btn ghost" id="send-plan" href="#contact">Talk to us first</a>
+    </aside>
   </div>
 </div></section>
 <section id="process"><div class="wrap">
@@ -692,23 +830,16 @@ h2 { font-size: clamp(32px, 4.2vw, 52px); }
     <a class="card work-link" href="ourwork/dental-clinic.html"><div class="shot s1"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i></div><h3>Dental clinic booking</h3><p>Online appointments and reminders that cut missed visits.</p><span class="tag">Website and booking system</span><span class="view">Open the demo →</span></a>
     <a class="card work-link" href="ourwork/logistics-dashboard.html"><div class="shot s2"><i style="--h:80%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:45%"></i><i style="--h:70%"></i></div><h3>Logistics dashboard</h3><p>One screen for every shipment, driver, and delay.</p><span class="tag">Business system</span><span class="view">Open the demo →</span></a>
     <a class="card work-link" href="ourwork/home-goods-store.html"><div class="shot s3"><i style="--h:35%"></i><i style="--h:60%"></i><i style="--h:75%"></i><i style="--h:55%"></i><i style="--h:92%"></i></div><h3>Home goods store</h3><p>A fast shop with stock that updates itself.</p><span class="tag">Online store</span><span class="view">Open the demo →</span></a>
-  </div>
-</div></section>
-<section id="pricing" class="flush"><div class="wrap">
-  <h2>Pricing that fits your project</h2><p class="lead">Every project is different, so prices depend on your budget and what you need. These ranges are placeholders.</p>
-  <div class="grid">
-    <div class="card plan"><h3>Starter site</h3><div class="big">$100 – $250</div><p>For a business that needs to be found online.</p><ul><li>Up to 5 pages</li><li>Works on every phone</li><li>Contact form</li></ul><a class="btn" href="#contact">Choose Starter</a></div>
-    <div class="card plan hl" data-badge="Most chosen"><h3>Custom system</h3><div class="big">$1,000 – $5,000</div><p>For a business that needs a tool built around it.</p><ul><li>Planned around your process</li><li>User accounts and data</li><li>Training for your team</li></ul><a class="btn" href="#contact">Choose Custom</a></div>
-    <div class="card plan"><h3>Own your code</h3><div class="big">+$100 – $300</div><p>An extra for anyone who wants to keep everything.</p><ul><li>Full source code and files</li><li>Move to any host you like</li><li>Hand it to any developer</li></ul><a class="btn" href="#contact">Add Own your code</a></div>
-    <div class="card plan"><h3>Care plan</h3><div class="big">$20 – $100/mo</div><p>For anything we build, or already built.</p><ul><li>Hosting and backups</li><li>Updates and fixes</li><li>Small changes each month</li></ul><a class="btn" href="#contact">Choose Care</a></div>
+    <a class="card work-link" href="ourwork/barbershop-booking.html"><div class="shot s4"><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:90%"></i></div><h3>Barbershop booking</h3><p>Pick a barber, a cut and a time. No phone calls.</p><span class="tag">Website and booking system</span><span class="view">Open the demo →</span></a>
+    <a class="card work-link" href="ourwork/discord-bot.html"><div class="shot s5"><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:75%"></i></div><h3>Discord bots</h3><p>Tickets, server management, or anything you need. Try a sample live.</p><span class="tag">Discord bot</span><span class="view">Open the demo →</span></a>
   </div>
 </div></section>
 <section id="faq" class="flush"><div class="wrap">
   <h2>Questions we hear</h2>
   <div class="faq">
-    <details><summary>Who owns the code?</summary><p>By default we host and look after the code for you, so there is nothing for you to manage. If you want the full source code, add <b>Own your code</b> (an extra $100 to $300). Once the project is paid, the code is yours to keep, move, or hand to any developer.</p></details>
+    <details><summary>Who owns the code?</summary><p>By default we host and look after the code for you, so there is nothing for you to manage. If you want the full source code, add <b>Own your code</b> (an extra $50 to $125). Once the project is paid, the code is yours to keep, move, or hand to any developer.</p></details>
     <details><summary>What if I want changes halfway?</summary><p>Weekly demos make this easy. Small changes fit in the plan, and bigger ones are priced before we start them.</p></details>
-    <details><summary>How much do I pay upfront?</summary><p>Usually 30 to 50 percent, with the rest paid as milestones are delivered.</p></details>
+    <details><summary>How much do I pay upfront?</summary><p>Usually 50 percent to start, and the rest when we deliver. You see a demo every week, so you always know what you are paying for.</p></details>
     <details><summary>Do you work with small companies?</summary><p>Yes, that is who we build for most. We start small and grow with you.</p></details>
   </div>
 </div></section>
@@ -735,19 +866,19 @@ h2 { font-size: clamp(32px, 4.2vw, 52px); }
       </div>
       <div>
         <span class="fl" id="l-budget">Rough budget (optional)</span>
-        <div class="pills" data-for="budget" role="group" aria-labelledby="l-budget"><button type="button" class="pill" aria-pressed="false">Under $100</button><button type="button" class="pill" aria-pressed="false">$100 – $300</button><button type="button" class="pill" aria-pressed="false">$300 – $800</button><button type="button" class="pill" aria-pressed="false">$800 – $2,000</button><button type="button" class="pill" aria-pressed="false">$2,000 or more</button><button type="button" class="pill" aria-pressed="false">Not sure yet</button></div>
+        <div class="pills" data-for="budget" role="group" aria-labelledby="l-budget"><button type="button" class="pill" aria-pressed="false">Under $50</button><button type="button" class="pill" aria-pressed="false">$50 – $150</button><button type="button" class="pill" aria-pressed="false">$150 – $500</button><button type="button" class="pill" aria-pressed="false">$500 – $1,500</button><button type="button" class="pill" aria-pressed="false">$1,500 or more</button><button type="button" class="pill" aria-pressed="false">Not sure yet</button></div>
       </div>
       <div class="fld"><textarea id="f-message" data-field="message" data-required placeholder=" "></textarea><label for="f-message">What do you want to build?</label></div>
       <input type="hidden" data-field="interest"><input type="hidden" data-field="budget">
       <input data-field="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn send" id="send-form" type="button">Send my idea →</button>
-      <small class="fine">We only use your details to reply to you.</small>
+      <small class="fine">We only use your details to reply to you. By sending, you agree to our <a href="privacy.html">Privacy Policy</a>.</small>
       <div id="form-status" class="fs" role="status" aria-live="polite"></div>
     </div>
   </div>
 </div></section>
 </main>
-<div class="wrap"><footer><span>© 2026 buildIt</span><span>Websites and systems for companies</span></footer></div>
+<div class="wrap"><footer><span>© 2026 buildIt</span><span><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <a href="#contact">Contact</a></span></footer></div>
 <div class="cb" id="cb">
   <div class="cb-tip" id="cb-tip" role="note"><span>New here? Ask me what we build or what it costs.</span><button type="button" id="cb-tipx" aria-label="Dismiss">×</button></div>
   <section class="cb-panel" id="cb-panel" role="dialog" aria-label="Chat with the buildIt assistant">
@@ -758,7 +889,7 @@ h2 { font-size: clamp(32px, 4.2vw, 52px); }
   </section>
   <button class="cb-fab" id="cb-fab" type="button" aria-expanded="false" aria-controls="cb-panel" aria-label="Open chat"><svg class="c" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
-<script type="application/json" id="site-data">{"planner": {"title": "Plan your build in a minute", "lead": "Choose what you need. See a rough price and timeline right away, then send it to us as a starting point.", "currency": "$", "stackTitle": "Your stack", "emptyStack": "Your stack will appear here.", "estimateLabel": "Estimated range", "chooseFirst": "Choose at least one part to begin.", "weeksText": "About {weeks} weeks to build. Depends on your budget and requests.", "sendButton": "Send this plan", "messageTemplate": "I would like a quote for: {parts}.", "messageIfNone": "I would like a quote for: a custom project.", "parts": [{"name": "Website", "desc": "Pages that explain and convert", "min": 100, "max": 250, "weeks": 2}, {"name": "Own your code", "desc": "Extra: get the full source code and files", "min": 100, "max": 300, "weeks": 0}, {"name": "Online store", "desc": "Products, payments, orders", "min": 400, "max": 900, "weeks": 4}, {"name": "Booking system", "desc": "Appointments and reminders", "min": 500, "max": 800, "weeks": 3}, {"name": "Discord bot", "desc": "Commands, moderation, tickets", "min": 150, "max": 600, "weeks": 1}, {"name": "Desktop program", "desc": "Windows software in C# or C++", "min": 300, "max": 1100, "weeks": 6}]}, "form": {"fields": ["name", "email", "phone", "budget", "message"], "required": ["name", "email", "message"], "button": "Send my idea →", "sendingText": "Sending…", "successText": "Thank you! Your idea is in. We’ll reply right away, 24 hours at most.", "missingText": "Please add your name, email, and a short message.", "errorSuffix": " You can also email or call us using the details above."}}</script>
+<script type="application/json" id="site-data">{"planner": {"title": "Plan your build and see the price", "lead": "Pick what you need, customize each one, and see your exact price. Then order on site, or talk to us first.", "currency": "$", "emptyStack": "Pick a service on the left. Your price shows up here.", "chooseFirst": "Choose at least one service to begin.", "weeksText": "About {weeks} weeks to build.", "sendButton": "Send this plan", "messageTemplate": "I would like a quote for: {parts}.", "messageIfNone": "I would like a quote for: a custom project.", "parts": [{"name": "Website", "desc": "Pages that explain what you do and bring in customers", "price": 60, "weeks": 2, "icon": "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "ask": "Pages you want, colors you like, anything that matters to you", "includes": ["Mobile-friendly design", "Contact form that reaches you", "WhatsApp and call buttons", "A demo every week", "Small changes midway"], "groups": [{"id": "size", "title": "Number of pages", "kind": "choice", "hint": "", "options": [{"id": "p5", "label": "Up to 5 pages", "price": 0, "note": "Home, about, services, contact and one more"}, {"id": "p10", "label": "Up to 10 pages", "price": 30, "note": ""}, {"id": "p20", "label": "Up to 20 pages", "price": 70, "note": ""}]}, {"id": "lang", "title": "Language", "kind": "choice", "hint": "", "options": [{"id": "en", "label": "English only", "price": 0, "note": ""}, {"id": "ar", "label": "Arabic only", "price": 0, "note": "Right-to-left layout"}, {"id": "both", "label": "Arabic and English", "price": 30, "note": "A language switch on every page"}]}, {"id": "add", "title": "Add-ons", "kind": "toggle", "hint": "", "options": [{"id": "logo", "label": "Logo and color touch-up", "price": 25, "note": "We tidy your brand look"}, {"id": "seo", "label": "SEO setup", "price": 30, "note": "Titles, descriptions, sitemap, Google listing"}, {"id": "blog", "label": "Blog or news section", "price": 40, "note": "You publish posts yourself"}, {"id": "gal", "label": "Photo or project gallery", "price": 15, "note": ""}, {"id": "map", "label": "Google Maps and review links", "price": 10, "note": ""}, {"id": "dom", "label": "Domain and business email setup", "price": 20, "note": "We connect it for you"}, {"id": "rush", "label": "Rush delivery", "price": 30, "note": "Ready in about 5 days"}]}], "questions": [{"id": "biz", "label": "What does your business do?", "short": "Business", "type": "text", "ph": "For example: dental clinic in Nasr City"}, {"id": "logo", "label": "Do you have a logo?", "short": "Logo", "type": "select", "choices": ["Yes, I have a logo", "No, I need one", "I have one but it needs work"]}, {"id": "dom", "label": "Do you own a domain name?", "short": "Domain", "type": "select", "choices": ["Yes, I own one", "No, help me pick one", "Not sure"]}, {"id": "txt", "label": "Who writes the page text?", "short": "Text", "type": "select", "choices": ["I will send text and photos", "I need help writing it", "I have some, I need the rest"]}, {"id": "ref", "label": "Websites you like (optional)", "short": "Examples", "type": "text", "ph": "Paste links or names"}], "min": 60, "max": 180}, {"name": "Online store", "desc": "Products, payments and orders you manage yourself", "price": 200, "weeks": 4, "icon": "M5 8h14l-1 12H6L5 8zM9 8a3 3 0 016 0", "ask": "What you sell, how orders reach customers, anything special", "includes": ["Product pages and cart", "Orders you manage yourself", "Cash on delivery", "Mobile-friendly design", "A demo every week"], "groups": [{"id": "cat", "title": "Number of products", "kind": "choice", "hint": "", "options": [{"id": "c25", "label": "Up to 25 products", "price": 0, "note": ""}, {"id": "c100", "label": "Up to 100 products", "price": 40, "note": ""}, {"id": "c300", "label": "Up to 300 products", "price": 90, "note": ""}]}, {"id": "pay", "title": "How customers pay", "kind": "choice", "hint": "", "options": [{"id": "cod", "label": "Cash on delivery only", "price": 0, "note": ""}, {"id": "card", "label": "Cards (Stripe or Paymob)", "price": 40, "note": ""}, {"id": "all", "label": "Cards, wallets and Fawry", "price": 80, "note": "Vodafone Cash and similar"}]}, {"id": "add", "title": "Add-ons", "kind": "toggle", "hint": "", "options": [{"id": "disc", "label": "Discount codes", "price": 20, "note": "Coupons and offers"}, {"id": "acc", "label": "Customer accounts", "price": 45, "note": "Order history and saved details"}, {"id": "ship", "label": "Shipping zones and rates", "price": 30, "note": "Different prices per city"}, {"id": "alert", "label": "Order alerts by email and WhatsApp", "price": 25, "note": ""}, {"id": "stock", "label": "Stock tracking", "price": 35, "note": "Counts and low-stock alerts"}, {"id": "both", "label": "Arabic and English", "price": 30, "note": ""}, {"id": "rush", "label": "Rush delivery", "price": 50, "note": "Ready in about 2 weeks"}]}], "questions": [{"id": "sell", "label": "What do you sell?", "short": "Products", "type": "text", "ph": "For example: handmade candles"}, {"id": "ship", "label": "How do orders reach customers?", "short": "Delivery", "type": "select", "choices": ["Delivery across Egypt", "Delivery abroad too", "Pickup only", "Digital products"]}, {"id": "ph", "label": "Do you have product photos?", "short": "Photos", "type": "select", "choices": ["Yes, all of them", "Some of them", "No, I need help"]}], "min": 200, "max": 400}, {"name": "Booking system", "desc": "Appointments, calendars and reminders", "price": 250, "weeks": 3, "icon": "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4", "ask": "Who books, what they book, rules like cancellations or deposits", "includes": ["Online booking page", "Services with duration and price", "Email confirmations", "One staff calendar", "A demo every week"], "groups": [{"id": "staff", "title": "Staff calendars", "kind": "choice", "hint": "", "options": [{"id": "s1", "label": "1 person", "price": 0, "note": ""}, {"id": "s3", "label": "Up to 3 people", "price": 40, "note": ""}, {"id": "s10", "label": "Up to 10 people", "price": 100, "note": ""}]}, {"id": "add", "title": "Add-ons", "kind": "toggle", "hint": "", "options": [{"id": "pay", "label": "Pay when booking", "price": 50, "note": "Online payment at checkout"}, {"id": "rem", "label": "WhatsApp or SMS reminders", "price": 40, "note": "Fewer missed visits"}, {"id": "dash", "label": "Admin dashboard", "price": 60, "note": "See and manage all bookings"}, {"id": "acc", "label": "Customer accounts", "price": 35, "note": "Clients view and change their bookings"}, {"id": "sync", "label": "Google Calendar sync", "price": 30, "note": ""}, {"id": "both", "label": "Arabic and English", "price": 25, "note": ""}]}, {"id": "xtra", "title": "Locations", "kind": "qty", "hint": "Your first location is included.", "options": [{"id": "br", "label": "Extra branches", "price": 45, "note": "Per extra location"}]}], "questions": [{"id": "what", "label": "What do customers book?", "short": "Booking", "type": "text", "ph": "For example: dental check-ups, 30 minutes"}, {"id": "vol", "label": "How many bookings a day?", "short": "Volume", "type": "select", "choices": ["Under 10", "10 to 30", "More than 30"]}, {"id": "conf", "label": "Who confirms a booking?", "short": "Confirmation", "type": "select", "choices": ["Confirm automatically", "I approve each one"]}], "min": 250, "max": 460}, {"name": "Discord bot", "desc": "Tickets, server management or any bot you describe", "price": 15, "weeks": 1, "icon": "M5 9h14v10H5zM12 9V5M9 14h.01M15 14h.01", "ask": "Your server's purpose, rules, roles, commands you have in mind", "includes": ["Bot set up in your server", "A welcome message and 5 basic commands", "A short handover guide"], "groups": [{"id": "kind", "title": "What is the bot for?", "kind": "choice", "hint": "Pick the closest match. Not sure? Choose the custom bot and describe it below.", "options": [{"id": "simple", "label": "Simple bot", "price": 0, "note": "Welcome message and basic commands"}, {"id": "ticket", "label": "Ticket bot", "price": 15, "note": "Private support channels for your members"}, {"id": "manage", "label": "Server management bot", "price": 20, "note": "Moderation, roles, logs and auto-welcome"}, {"id": "both", "label": "Tickets and server management", "price": 30, "note": "Both bots in one"}, {"id": "custom", "label": "Advanced or custom bot", "price": 45, "note": "Levels, giveaways, forms, links to your website, or anything else you describe"}]}], "questions": [{"id": "do", "label": "What should the bot do?", "short": "Purpose", "type": "text", "ph": "For example: tickets for my support team"}, {"id": "size", "label": "How big is your server?", "short": "Server size", "type": "select", "choices": ["Under 100 members", "100 to 1,000", "More than 1,000"]}, {"id": "host", "label": "Where will the bot run?", "short": "Hosting", "type": "select", "choices": ["Host it for me", "I have a server for it", "Not sure yet"]}], "min": 15, "max": 60}, {"name": "Desktop program", "desc": "Windows software for billing, stock and daily work", "price": 150, "weeks": 6, "icon": "M3 5h18v11H3zM8 20h8M12 16v4", "ask": "What staff do all day, what is slow today, who uses it", "includes": ["Clean Windows interface", "Up to 3 screens", "A demo every week"], "groups": [{"id": "data", "title": "Where it runs", "kind": "choice", "hint": "", "options": [{"id": "one", "label": "One computer, works offline", "price": 0, "note": ""}, {"id": "net", "label": "Several computers on one network", "price": 120, "note": "Everyone sees the same data"}]}, {"id": "add", "title": "Add-ons", "kind": "toggle", "hint": "", "options": [{"id": "db", "label": "Database and reports", "price": 100, "note": "Store records, search, print summaries"}, {"id": "login", "label": "User logins and roles", "price": 60, "note": "Who can see and change what"}, {"id": "inv", "label": "Invoices and printing", "price": 50, "note": "Receipts and PDF export"}, {"id": "upd", "label": "Installer and updates", "price": 40, "note": ""}, {"id": "bar", "label": "Barcode scanner support", "price": 30, "note": ""}, {"id": "bak", "label": "Backup and restore", "price": 35, "note": ""}, {"id": "rtl", "label": "Arabic and right-to-left layout", "price": 20, "note": ""}]}, {"id": "scr", "title": "Screens", "kind": "qty", "hint": "", "options": [{"id": "s", "label": "Extra screens", "price": 25, "note": "Per screen after the first 3"}]}], "questions": [{"id": "do", "label": "What should the program do?", "short": "Purpose", "type": "text", "ph": "For example: invoices and stock for my pharmacy"}, {"id": "users", "label": "How many people will use it?", "short": "Users", "type": "select", "choices": ["Just me", "2 to 5 people", "More than 5"]}, {"id": "data", "label": "Do you have data to bring in?", "short": "Existing data", "type": "select", "choices": ["Starting fresh", "Excel or paper records", "An old program to replace"]}], "min": 150, "max": 475}, {"name": "Custom system", "desc": "Accounts, data and tools built around how you work", "price": 500, "weeks": 6, "icon": "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5", "ask": "What is slow or manual today, and what a better setup looks like", "includes": ["A written scope before we start", "Database built around your process", "A demo every week"], "groups": [{"id": "users", "title": "Number of users", "kind": "choice", "hint": "", "options": [{"id": "u10", "label": "Up to 10 users", "price": 0, "note": ""}, {"id": "u100", "label": "Up to 100 users", "price": 100, "note": ""}, {"id": "u1000", "label": "More than 100 users", "price": 250, "note": ""}]}, {"id": "add", "title": "Features", "kind": "toggle", "hint": "", "options": [{"id": "acc", "label": "User accounts and dashboards", "price": 250, "note": "Customers or team log in"}, {"id": "adm", "label": "Admin panel", "price": 200, "note": "Manage your data yourself"}, {"id": "pay", "label": "Online payments", "price": 150, "note": "Stripe, Paymob or Fawry"}, {"id": "not", "label": "Email and WhatsApp alerts", "price": 60, "note": ""}, {"id": "rep", "label": "Reports and exports", "price": 75, "note": "Excel and PDF"}, {"id": "trn", "label": "Team training", "price": 75, "note": "A live walkthrough for your staff"}]}, {"id": "mod", "title": "Modules", "kind": "qty", "hint": "Your core module is included.", "options": [{"id": "m", "label": "Extra modules", "price": 125, "note": "Per extra feature area"}]}], "questions": [{"id": "proc", "label": "Describe your process today", "short": "Process", "type": "area", "ph": "Step by step: who does what, and where it gets slow"}, {"id": "who", "label": "Who will use it?", "short": "Users", "type": "select", "choices": ["My team", "My customers", "Both"]}, {"id": "tools", "label": "Tools you use today", "short": "Current tools", "type": "text", "ph": "For example: Excel, WhatsApp, paper"}], "min": 500, "max": 1550}, {"name": "Own your code", "desc": "Extra on any project: get the full source code", "price": 50, "weeks": 0, "icon": "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14", "ask": "Anything we should know about the handover", "includes": ["Full source code and project files", "Yours to keep once the project is paid"], "groups": [{"id": "add", "title": "Handover extras", "kind": "toggle", "hint": "", "options": [{"id": "host", "label": "Move to your own hosting", "price": 50, "note": "We set it up for you"}, {"id": "call", "label": "Handover call", "price": 25, "note": "We brief your developer"}, {"id": "doc", "label": "Written handover notes", "price": 30, "note": "How it is built and how to run it"}]}], "questions": [{"id": "host", "label": "Where will it be hosted?", "short": "Hosting", "type": "select", "choices": ["Not decided", "I already have hosting", "I need advice"]}, {"id": "who", "label": "Who will take over the code?", "short": "Takes over", "type": "text", "ph": "Your developer or your own team"}], "min": 50, "max": 125}], "deposit": 50, "care": {"price": 10, "name": "Care plan", "desc": "Hosting, backups, updates and small changes. Cancel anytime."}}, "form": {"fields": ["name", "email", "phone", "budget", "message"], "required": ["name", "email", "message"], "button": "Send my idea →", "sendingText": "Sending…", "successText": "Thank you! Your idea is in. We’ll reply right away, 24 hours at most.", "missingText": "Please add your name, email, and a short message.", "errorSuffix": " You can also email or call us using the details above."}}</script>
 <script src="assets/supabase-config.js"></script>
 <script>
 try{localStorage.getItem('x')}catch(e){window.localStorage={getItem:()=>null,setItem:()=>{}}}
@@ -779,47 +910,185 @@ try{localStorage.getItem('x')}catch(e){window.localStorage={getItem:()=>null,set
   /* ---------- 1. Price calculator ---------- */
   const parts = planner.parts;
   const chosen = new Set();
+  // st[i] = what the customer picked for service i
+  const st = parts.map(p => { const s = { pick: {}, on: {}, qty: {}, ans: {}, note: '' }; p.groups.forEach(g => { if (g.kind === 'choice') s.pick[g.id] = 0; }); return s; });
   const money = n => planner.currency + Number(n).toLocaleString('en-US');
   const field = name => document.querySelector('[data-field="' + name + '"]');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const K = (g, o) => g.id + '.' + o.id;
+  const refs = [];
 
-  function chosenParts() { return parts.filter((p, i) => chosen.has(i)); }
+  // priced lines for one service (choices that cost something, switched-on add-ons, quantities)
+  function extrasOf(i) {
+    const p = parts[i], s = st[i], out = [];
+    p.groups.forEach(g => {
+      if (g.kind === 'choice') { const o = g.options[s.pick[g.id]]; if (o && o.price > 0) out.push({ label: g.title + ': ' + o.label, qty: 1, price: o.price }); }
+      else if (g.kind === 'toggle') g.options.forEach(o => { if (s.on[K(g, o)]) out.push({ label: o.label, qty: 1, price: o.price }); });
+      else g.options.forEach(o => { const q = s.qty[K(g, o)] || 0; if (q) out.push({ label: o.label, qty: q, price: o.price * q }); });
+    });
+    return out;
+  }
+  // unpriced details: included choices and the answers to the questions
+  function answersOf(i) {
+    const p = parts[i], s = st[i], out = [];
+    p.groups.forEach(g => { if (g.kind === 'choice') { const o = g.options[s.pick[g.id]]; if (o && !o.price) out.push({ q: g.title, a: o.label }); } });
+    p.questions.forEach(q => { const v = (s.ans[q.id] || '').trim(); if (v) out.push({ q: q.short, a: v }); });
+    return out;
+  }
+  const partPrice = i => parts[i].price + extrasOf(i).reduce((t, e) => t + e.price, 0);
 
-  function drawCalculator() {
-    const list = chosenParts();
-    const tower = $('tower');
-    tower.innerHTML = list.length ? '' : '<div class="none"></div>';
-    if (!list.length) tower.firstChild.textContent = planner.emptyStack;
-    list.forEach(p => { const d = document.createElement('div'); d.className = 'blk'; d.textContent = p.name; tower.appendChild(d); });
+  // Everything the checkout needs: exact prices, deposit, optional Care plan
+  function plan() {
+    const items = parts.map((p, i) => i).filter(i => chosen.has(i)).map(i => ({
+      name: parts[i].name, base: parts[i].price, price: partPrice(i), weeks: parts[i].weeks,
+      note: (st[i].note || '').trim(), extras: extrasOf(i), answers: answersOf(i)
+    }));
+    const total = items.reduce((t, x) => t + x.price, 0);
+    const deposit = Math.round(total * planner.deposit / 100);
+    return { items, total, deposit, rest: total - deposit, care: $('care').checked, carePrice: planner.care.price, depositPercent: planner.deposit, weeks: items.reduce((t, x) => t + x.weeks, 0) };
+  }
+  window.biPlan = plan;
 
-    const sum = key => list.reduce((total, p) => total + p[key], 0);
-    $('price').textContent = list.length ? money(sum('min')) + ' – ' + money(sum('max')) : money(0);
-    $('weeks').textContent = list.length ? planner.weeksText.replace('{weeks}', sum('weeks')) : planner.chooseFirst;
+  function row(cls, l, r) { const d = el('div', cls); d.append(el('span', '', l), el('span', '', r)); return d; }
+
+  function draw() {
+    const pl = plan(), box = $('rcpt');
+    box.replaceChildren();
+    if (!pl.items.length) box.appendChild(el('div', 'empty', planner.emptyStack));
+    pl.items.forEach(x => {
+      const it = el('div', 'ri');
+      const h = el('div', 'rl'); h.append(el('span', '', x.name), el('b', '', money(x.price))); it.appendChild(h);
+      it.appendChild(row('rx', 'Base price', money(x.base)));
+      x.extras.forEach(e => it.appendChild(row('rx', e.label + (e.qty > 1 ? ' x' + e.qty : ''), '+' + money(e.price))));
+      box.appendChild(it);
+    });
+    $('count').textContent = pl.items.length;
+    $('price').textContent = money(pl.total);
+    const has = pl.items.length > 0;
+    $('rowNow').hidden = !has; $('rowRest').hidden = !has; $('rowCare').hidden = !pl.care;
+    $('nowLbl').textContent = 'Pay now (' + pl.depositPercent + '%)';
+    $('nowAmt').textContent = money(pl.deposit);
+    $('restAmt').textContent = money(pl.rest);
+    $('weeks').textContent = !has ? planner.chooseFirst : (pl.weeks > 0 ? planner.weeksText.replace('{weeks}', pl.weeks) : '');
+    $('order-plan').disabled = !has;
+    refs.forEach((r, i) => { r.lbl.textContent = chosen.has(i) ? 'your price' : 'from'; r.amt.textContent = money(chosen.has(i) ? partPrice(i) : parts[i].price); });
+  }
+
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function icon(path) {
+    const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', path); s.appendChild(p); return s;
+  }
+  const priceTag = o => o.price ? '+' + money(o.price) : 'Included';
+
+  function buildGroup(i, g) {
+    const s = st[i], box = el('div', 'grp');
+    box.appendChild(el('h4', '', g.title));
+    if (g.hint) box.appendChild(el('p', 'gh', g.hint));
+    if (g.kind === 'choice') {
+      const seg = el('div', 'seg'); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', g.title);
+      g.options.forEach((o, k) => {
+        const b = el('button', 'segb'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(k === s.pick[g.id]));
+        b.append(el('b', '', o.label), el('small', '', o.note ? priceTag(o) + '. ' + o.note : priceTag(o)));
+        b.onclick = () => { s.pick[g.id] = k; seg.querySelectorAll('.segb').forEach((x, n) => x.setAttribute('aria-checked', String(n === k))); draw(); };
+        seg.appendChild(b);
+      });
+      box.appendChild(seg);
+    } else if (g.kind === 'toggle') {
+      const list = el('div', 'rows');
+      g.options.forEach(o => {
+        const b = el('button', 'trow'); b.type = 'button'; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', 'false');
+        const t = el('span', 'tt'); t.appendChild(el('b', '', o.label)); if (o.note) t.appendChild(el('small', '', o.note));
+        b.append(t, el('span', 'tp', '+' + money(o.price)), el('span', 'sw'));
+        b.lastChild.setAttribute('aria-hidden', 'true');
+        b.onclick = () => { const on = !s.on[K(g, o)]; s.on[K(g, o)] = on; b.setAttribute('aria-checked', String(on)); draw(); };
+        list.appendChild(b);
+      });
+      box.appendChild(list);
+    } else {
+      const list = el('div', 'rows');
+      g.options.forEach(o => {
+        const r = el('div', 'trow qrow');
+        const t = el('span', 'tt'); t.appendChild(el('b', '', o.label)); if (o.note) t.appendChild(el('small', '', o.note));
+        const q = el('span', 'qty'), out = el('output', '', '0');
+        const minus = el('button', '', '−'), plus = el('button', '', '+');
+        minus.type = plus.type = 'button'; minus.setAttribute('aria-label', 'Fewer: ' + o.label); plus.setAttribute('aria-label', 'More: ' + o.label);
+        const set = n => { n = Math.max(0, Math.min(20, n)); s.qty[K(g, o)] = n; out.textContent = n; minus.disabled = n === 0; plus.disabled = n === 20; draw(); };
+        minus.onclick = () => set((s.qty[K(g, o)] || 0) - 1); plus.onclick = () => set((s.qty[K(g, o)] || 0) + 1);
+        minus.disabled = true;
+        q.append(minus, out, plus);
+        r.append(t, el('span', 'tp', '+' + money(o.price) + ' each'), q);
+        list.appendChild(r);
+      });
+      box.appendChild(list);
+    }
+    return box;
+  }
+
+  function buildQuestions(i) {
+    const p = parts[i], s = st[i], box = el('div', 'grp');
+    box.appendChild(el('h4', '', 'Tell us about it'));
+    box.appendChild(el('p', 'gh', 'These do not change the price. They help us start with the right plan.'));
+    const grid = el('div', 'qs');
+    p.questions.forEach(q => {
+      const l = el('label', q.type === 'area' ? 'wide' : ''); l.appendChild(el('span', '', q.label));
+      let c;
+      if (q.type === 'select') {
+        c = el('select'); const d = el('option', '', 'Choose one'); d.value = ''; c.appendChild(d);
+        q.choices.forEach(v => { const o = el('option', '', v); o.value = v; c.appendChild(o); });
+        c.onchange = () => { s.ans[q.id] = c.value; };
+      } else {
+        c = q.type === 'area' ? el('textarea') : el('input'); if (q.type === 'area') c.rows = 3; else c.type = 'text';
+        c.maxLength = q.type === 'area' ? 300 : 120; c.placeholder = q.ph || '';
+        c.oninput = () => { s.ans[q.id] = c.value; };
+      }
+      l.appendChild(c); grid.appendChild(l);
+    });
+    const n = el('label', 'wide'); n.appendChild(el('span', '', 'Anything else we should know?'));
+    const ta = el('textarea'); ta.rows = 2; ta.maxLength = 400; ta.placeholder = p.ask; ta.oninput = () => { s.note = ta.value; };
+    n.appendChild(ta); grid.appendChild(n);
+    box.appendChild(grid);
+    return box;
   }
 
   parts.forEach((p, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', 'false');
+    const card = el('div', 'svc');
+    const head = el('button', 'svc-head'); head.type = 'button'; head.dataset.name = p.name;
+    head.setAttribute('aria-pressed', 'false'); head.setAttribute('aria-controls', 'svc-body-' + i);
+    const ico = el('span', 'svc-ico'); ico.appendChild(icon(p.icon));
+    const tx = el('span', 'svc-tx'); tx.append(el('span', 'svc-name', p.name), el('span', 'svc-desc', p.desc));
+    const pr = el('span', 'svc-pr'), lbl = el('small', '', 'from'), amt = el('b', '', money(p.price)); pr.append(lbl, amt);
+    const sw = el('span', 'sw'); sw.setAttribute('aria-hidden', 'true');
+    head.append(ico, tx, pr, sw);
+    refs[i] = { lbl, amt };
 
-    const check = document.createElement('span'); check.className = 'k'; check.textContent = '✓';
-    const text = document.createElement('span'); text.className = 't'; text.textContent = p.name;
-    const desc = document.createElement('small'); desc.textContent = p.desc; text.appendChild(desc);
-    const price = document.createElement('span'); price.className = 'p'; price.textContent = money(p.min) + ' – ' + money(p.max);
-    b.append(check, text, price);
+    const body = el('div', 'svc-body'); body.id = 'svc-body-' + i; body.inert = true;
+    const inner = el('div', 'svc-in'), pad = el('div', 'svc-pad');
+    const inc = el('div', 'inc'); inc.appendChild(el('h4', '', 'Included in the base price'));
+    const ul = el('ul'); p.includes.forEach(t => ul.appendChild(el('li', '', t))); inc.appendChild(ul); pad.appendChild(inc);
+    p.groups.forEach(g => pad.appendChild(buildGroup(i, g)));
+    pad.appendChild(buildQuestions(i));
+    inner.appendChild(pad); body.appendChild(inner);
 
-    b.onclick = () => {
-      chosen.has(i) ? chosen.delete(i) : chosen.add(i);
-      b.setAttribute('aria-pressed', chosen.has(i));
-      drawCalculator();
+    head.onclick = () => {
+      const on = !chosen.has(i);
+      on ? chosen.add(i) : chosen.delete(i);
+      card.classList.toggle('on', on); head.setAttribute('aria-pressed', String(on)); body.inert = !on;
+      draw();
     };
-    $('opts').appendChild(b);
+    card.append(head, body); $('opts').appendChild(card);
   });
-  drawCalculator();
+  $('care').onchange = draw;
+  draw();
 
-  // "Send this plan" fills the contact form's message box.
+  // "Talk to us first" fills the contact form's message box with the plan and the details.
   $('send-plan').onclick = () => {
-    const names = chosenParts().map(p => p.name).join(', ');
+    const names = plan().items.map(x => {
+      const bits = x.extras.map(e => e.label + (e.qty > 1 ? ' x' + e.qty : '')).concat(x.answers.map(a => a.q + ': ' + a.a));
+      return x.name + (bits.length ? ' (' + bits.join(', ') + ')' : '') + (x.note ? ' - ' + x.note : '');
+    }).join('; ');
     const box = field('message');
-    if (box) box.value = names ? planner.messageTemplate.replace('{parts}', names) : planner.messageIfNone;
+    if (box) box.value = (names ? planner.messageTemplate.replace('{parts}', names) : planner.messageIfNone).slice(0, 3900);
   };
 
   /* ---------- 2. Contact form ---------- */
@@ -875,8 +1144,8 @@ try{localStorage.getItem('x')}catch(e){window.localStorage={getItem:()=>null,set
 (function () {
   'use strict';
   const groups = Array.from(document.querySelectorAll('.pills[data-for]'));
-  const opts = Array.from(document.querySelectorAll('#opts .opt'));
-  const nameOf = o => o.querySelector('.t').firstChild.textContent.trim();
+  const opts = Array.from(document.querySelectorAll('#opts .svc-head'));
+  const nameOf = o => o.dataset.name;
   const optByName = {}; opts.forEach(o => { optByName[nameOf(o)] = o; });
 
   const sync = g => {
@@ -925,17 +1194,17 @@ try{localStorage.getItem('x')}catch(e){window.localStorage={getItem:()=>null,set
   const money = n => cur + Number(n).toLocaleString('en-US');
 
   /* ---- buttons the bot can show under a message ---- */
-  const ACTS = { plan: ['Plan your build', '#plan'], contact: ['Start a project', '#contact'], work: ['See our work', '#work'], pricing: ['See pricing', '#pricing'] };
+  const ACTS = { plan: ['Plan your build', '#plan'], contact: ['Start a project', '#contact'], work: ['See our work', '#work'], pricing: ['See pricing', '#plan'] };
 
   /* ---- built-in answers (used when the AI is not connected) ----
      Words starting with = must match a whole word. Edit freely. */
-  const priceList = () => parts.map(p => p.name + ': ' + money(p.min) + ' – ' + money(p.max)).join('\n');
+  const priceList = () => parts.filter(p => !p.monthly).map(p => p.name + ': ' + money(p.min) + ' – ' + money(p.max)).join('\n');
   const KB = [
     { k: ['=hi', '=hello', '=hey', 'good morning', 'good evening', 'سلام', 'مرحبا', 'اهلا', 'أهلا'], a: () => 'Hi! 👋 Ask me what we build, how a project works, or what it costs.' },
     { k: ['what are you', 'who are you', 'who is buildit', 'what is buildit', 'what do you do', 'what do you build', 'what you build', 'what can you build', 'services', 'about', 'offer', 'بتعملوا', 'انتو ايه'], a: () => 'buildIt builds the digital side of your business: websites, online stores, booking systems, Discord bots, and Windows desktop programs.\n\nYou focus on growing your business. We design, build, and look after the tech. [[plan]]' },
     { k: ['how does it work', 'how it works', 'how do you work', 'process', 'steps', 'how long', 'timeline', 'how fast', 'weeks', 'start a project', 'get started'], a: () => 'Here is how a project runs:\n1. Talk: a 30-minute call about your business (day 1)\n2. Plan: a written scope with a clear quote and timeline (within 3 days)\n3. Build: a demo every week, so you can steer early (2 to 8 weeks)\n4. Care: we host, update, and fix things afterwards\n\nYou get the quote before we write any code. [[contact]]' },
     { k: ['discount', 'cheaper', 'lower price', 'negotiat', 'too expensive', 'over my budget', 'higher than my budget', 'above my budget', 'cant afford', "can't afford", 'less money', 'خصم', 'غالي'], a: () => 'Prices follow what you need, so we can usually fit a smaller budget instead of just cutting the price: start with the essentials now and add more later, or remove features you do not need yet. Tell us your budget in the contact form and the team will suggest a plan that fits. [[contact]]' },
-    { k: ['price', 'cost', 'how much', 'budget', 'expensive', 'cheap', 'quote', 'afford', '$', 'سعر', 'كام', 'تكلفة', 'اسعار'], a: () => 'Here are rough ranges (your real quote comes after a quick chat):\n' + priceList() + '\n\nCare plan (hosting and updates): $20 – $100/mo. [[plan]]' },
+    { k: ['price', 'cost', 'how much', 'budget', 'expensive', 'cheap', 'quote', 'afford', '$', 'سعر', 'كام', 'تكلفة', 'اسعار'], a: () => 'Here are rough ranges (your real quote comes after a quick chat):\n' + priceList() + '\n\nCare plan (hosting and updates): $10/mo, optional. [[plan]]' },
     { k: ['new', 'beginner', 'no idea', 'not sure', 'dont know', "don't know", 'where do i start', 'where to start', 'first time', 'small business', 'startup', 'help me'], a: () => 'No problem, most owners start without a plan. Tell us what slows your business down (bookings, orders, answering the same questions again and again) and we will suggest what to build first.\n\nYou can also use the planner to pick parts and see a rough price. [[plan]][[contact]]' },
     { k: ['discord', 'bot', 'telegram', 'ديسكورد', 'بوت'], a: () => 'Yes, we build Discord bots: moderation, tickets, welcome flows, custom commands, and more for your community or business. Usually about 1 week of work. [[plan]]' },
     { k: ['store', 'shop', 'ecommerce', 'e-commerce', 'sell online', 'selling', 'متجر', 'بيع'], a: () => 'We build online stores with products, payments, and orders that you can manage yourself, no developer needed. We work with Shopify, WordPress, or a fully custom store, plus local payments like Paymob and Fawry. [[pricing]]' },
@@ -943,10 +1212,10 @@ try{localStorage.getItem('x')}catch(e){window.localStorage={getItem:()=>null,set
     { k: ['booking', 'appointment', 'reservation', 'schedule', 'clinic', 'حجز', 'مواعيد'], a: () => 'We build booking systems with online appointments and automatic reminders, which cut missed visits. A dental clinic is one of our sample projects. [[work]]' },
     { k: ['desktop', 'windows', 'software', 'program', 'offline', 'without internet'], a: () => 'We build Windows desktop programs for billing, inventory, and team tools, including ones that work without internet.' },
     { k: ['mobile', 'android', 'ios', 'iphone', 'flutter', 'react native', 'تطبيق'], a: () => 'Yes, we build mobile apps with React Native and Flutter, so one project can run on both Android and iPhone. [[contact]]' },
-    { k: ['own the code', 'owns the code', 'own my code', 'own your code', '=own', 'ownership', 'my code', 'source code'], a: () => 'By default we host and look after the code for you. If you want the full source code, add Own your code (an extra $100 to $300) and it is yours to keep once the project is paid. [[plan]]' },
+    { k: ['own the code', 'owns the code', 'own my code', 'own your code', '=own', 'ownership', 'my code', 'source code'], a: () => 'By default we host and look after the code for you. If you want the full source code, add Own your code (an extra $50 to $125) and it is yours to keep once the project is paid. [[plan]]' },
     { k: ['who owns', 'who is behind', 'who made', 'who created', 'who founded', 'founder', 'owner of buildit', 'the company', 'your team', 'who runs', 'ceo'], a: () => 'buildIt is a small, independent studio. I do not have details about the people behind it in this chat, but you can ask the team directly and they will reply fast. [[contact]]' },
-    { k: ['pay', 'deposit', 'upfront', 'installment', 'milestone', 'fawry', 'paymob', 'stripe'], a: () => 'Usually 30 to 50 percent upfront, and the rest as milestones are delivered. You see a demo every week, so you always know what you are paying for.' },
-    { k: ['support', 'maintenance', 'maintain', 'hosting', 'host', 'after launch', 'care plan', 'update', 'fix'], a: () => 'After launch we can host, back up, update, and fix everything with a Care plan ($20 – $100/mo), including small changes each month. It also works for sites we did not build. [[pricing]]' },
+    { k: ['pay', 'deposit', 'upfront', 'installment', 'milestone', 'fawry', 'paymob', 'stripe'], a: () => 'Usually 50 percent upfront, and the rest when we deliver. You see a demo every week, so you always know what you are paying for.' },
+    { k: ['support', 'maintenance', 'maintain', 'hosting', 'host', 'after launch', 'care plan', 'update', 'fix'], a: () => 'After launch we can host, back up, update, and fix everything with a Care plan ($10/mo), including small changes each month. It also works for sites we did not build. [[pricing]]' },
     { k: ['change', 'revision', 'midway', 'edit later'], a: () => 'Weekly demos make changes easy. Small changes fit in the plan, and bigger ones are priced before we start them.' },
     { k: ['tech', 'stack', 'language', 'react', 'node', 'python', 'wordpress', 'shopify', 'webflow'], a: () => 'We use modern tools like React, Next.js, Node.js, Python, PostgreSQL, WordPress, Shopify, and Webflow, and we pick the right ones for your company so you never have to. [[work]]' },
     { k: ['contact', 'email', 'phone', 'whatsapp', 'call', 'talk to', 'speak', 'human', 'reach', 'تواصل'], a: () => 'Send us a message with your idea and we will reply fast. You can use the form, or email support@buildit.indevs.in. [[contact]]' },
@@ -1195,6 +1464,32 @@ try{localStorage.getItem('x')}catch(e){window.localStorage={getItem:()=>null,set
     var acct = document.querySelectorAll('#menu a.acct');
     if (acct.length) { acct[0].href = href; acct[0].textContent = label + ' & settings'; for (var i = 1; i < acct.length; i++) acct[i].remove(); }
   } catch (e) { /* never break the site */ }
+})();
+</script>
+
+<script>
+/* PLACE ORDER button.
+   Logged in      -> "Place order" opens the checkout page (checkout.html).
+   Not logged in  -> "Log in to order": sign in first, then the checkout opens. */
+(function () {
+  var btn = document.getElementById('order-plan'); if (!btn) return;
+  var logged = false;
+  try {
+    var C = window.BUILDIT_CONFIG, ref = new URL(C.SUPABASE_URL).hostname.split('.')[0];
+    var s = JSON.parse(localStorage.getItem('sb-' + ref + '-auth-token') || 'null');
+    logged = !!(s && s.user && s.refresh_token);
+  } catch (e) {}
+  btn.textContent = logged ? 'Place order' : 'Log in to order';
+  var hint = document.getElementById('order-hint');
+  if (hint) hint.textContent = logged ? 'Next: choose how to pay.' : 'You need a free account to order. It takes a minute.';
+  btn.addEventListener('click', function () {
+    var pl = window.biPlan && window.biPlan(); if (!pl || !pl.items.length) return;
+    try {
+      pl.t = Date.now(); localStorage.setItem('bi_checkout', JSON.stringify(pl));
+      if (!logged) localStorage.setItem('bi_after_login', 'checkout');
+    } catch (e) {}
+    location.href = logged ? 'checkout.html' : 'account.html';
+  });
 })();
 </script>
 </body>

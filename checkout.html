@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout – buildIt</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2335d0c0'/%3E%3Crect x='11.5' y='7' width='7' height='26.500' rx='3.500' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#061211; --surface:#0f2726; --ink:#eefcf8; --muted:#aacdc6; --line:#265150; --blue:#35d0c0; --onblue:#04201f; --sun:#ffcb9a; --bad:#ff9a9a;
+  --fh:"Chakra Petch","IBM Plex Sans",system-ui,sans-serif; --fb:"IBM Plex Sans",system-ui,sans-serif; color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+* { box-sizing:border-box; }
+html { height:100%; scroll-padding-top:env(safe-area-inset-top,0px); }
+body { margin:0; min-height:100%; color:var(--ink); font:400 16px/1.55 var(--fb);
+  background:radial-gradient(60% 520px at 0% 0%, rgba(17,100,102,.45), transparent 75%) no-repeat, var(--bg); }
+h1,h2,h3 { font-family:var(--fh); margin:0; line-height:1.1; letter-spacing:-.02em; }
+a { color:var(--blue); }
+.wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+.top { border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--bg) 88%,transparent); }
+.top .wrap { display:flex; justify-content:space-between; align-items:center; height:64px; gap:12px; }
+.logo { font:700 24px var(--fh); text-decoration:none; color:var(--ink); } .logo b { color:var(--blue); }
+.top nav { display:flex; gap:14px; align-items:center; font-size:14px; flex-wrap:wrap; justify-content:flex-end; }
+.top nav a { color:var(--muted); text-decoration:none; }
+.btn { display:inline-block; background:var(--blue); color:var(--onblue); padding:13px 22px; border-radius:10px; font:500 16px var(--fb); border:0; cursor:pointer; text-decoration:none; text-align:center; }
+.btn:hover { filter:brightness(1.08); } .btn:disabled { opacity:.55; cursor:wait; }
+.btn.ghost { background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+:focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
+[hidden] { display:none !important; }
+
+main { padding:34px 0 60px; }
+h1 { font-size:clamp(28px,4vw,38px); margin-bottom:6px; }
+.sub { color:var(--muted); margin:0 0 26px; }
+.co { display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:start; }
+@media (max-width:820px) { .co { grid-template-columns:1fr; } }
+.box { background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:24px; margin-bottom:18px; }
+.box h2 { font-size:21px; margin-bottom:14px; }
+table { width:100%; border-collapse:collapse; }
+td { padding:9px 0; border-bottom:1px solid var(--line); vertical-align:top; } td:last-child { text-align:right; white-space:nowrap; padding-left:14px; }
+tr.sb td { color:var(--muted); font-size:14.5px; padding:3px 0 3px 14px; border-bottom:0; }
+tr.g td { font-weight:600; }
+tr.big td { font:700 22px var(--fh); border-bottom:0; padding-top:14px; color:var(--blue); }
+label.f { display:block; font-size:13.5px; color:var(--muted); margin:14px 0 5px; }
+input[type=text], input[type=tel], textarea { width:100%; background:var(--bg); color:var(--ink); border:1.5px solid var(--line); border-radius:10px; padding:11px 13px; font:inherit; }
+input:focus, textarea:focus { border-color:var(--blue); outline:none; }
+.ro { padding:11px 13px; border:1.5px solid var(--line); border-radius:10px; color:var(--muted); background:color-mix(in srgb,var(--bg) 70%,var(--surface)); }
+.pm { display:flex; gap:12px; align-items:flex-start; padding:14px; margin-bottom:10px; border:1.5px solid var(--line); border-radius:14px; cursor:pointer; }
+.pm:has(input:checked) { border-color:var(--blue); background:color-mix(in srgb,var(--blue) 8%,var(--surface)); }
+.pm input { margin-top:5px; width:18px; height:18px; accent-color:var(--blue); }
+.pm b { display:block; } .pm small { color:var(--muted); font-size:13.5px; display:block; }
+.care, .agree { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1.5px solid var(--line); border-radius:14px; cursor:pointer; margin-top:14px; }
+.care:has(input:checked) { border-color:var(--blue); }
+.care input, .agree input { margin-top:4px; width:18px; height:18px; accent-color:var(--blue); }
+.care small { display:block; color:var(--muted); font-size:13.5px; }
+.note { margin-top:14px; padding:12px 14px; background:var(--bg); border:1.5px solid var(--line); border-radius:12px; color:var(--muted); font-size:14.5px; }
+.err { color:var(--bad); min-height:1.4em; margin:12px 0 0; font-size:14.5px; }
+.pay { width:100%; margin-top:6px; font-size:17px; padding:15px; }
+.center { text-align:center; padding:40px 24px; } .center .big { font-size:44px; color:var(--blue); }
+.center p { color:var(--muted); max-width:34em; margin:10px auto 22px; }
+.actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="index.html">build<b>It</b></a>
+  <nav><a href="index.html#plan">Back to your plan</a><a href="account.html">My account</a></nav>
+</div></div>
+
+<main><div class="wrap">
+  <div id="loading"><p class="sub">Loading your order…</p></div>
+
+  <div id="empty" class="box center" hidden>
+    <h2>Your order is empty</h2>
+    <p>Choose what you need in the planner, then come back here to pay.</p>
+    <div class="actions"><a class="btn" href="index.html#plan">Plan your build</a></div>
+  </div>
+
+  <div id="view" hidden>
+    <h1>Checkout</h1>
+    <p class="sub">Check your order, choose how to pay, and place it.</p>
+    <div class="co">
+      <div>
+        <div class="box"><h2>Your order</h2>
+          <table id="sum"></table>
+          <label class="care"><input type="checkbox" id="care"><span><b>Add Care plan: $10/month</b> (optional)<small>Hosting, backups, updates and small changes. Billed monthly after launch. Cancel anytime.</small></span></label>
+        </div>
+        <div class="box"><h2>Your details</h2>
+          <label class="f" for="cName">Full name</label><input id="cName" type="text" autocomplete="name" maxlength="100">
+          <label class="f" for="cPhone">Phone or WhatsApp</label><input id="cPhone" type="tel" autocomplete="tel" maxlength="25">
+          <label class="f">Email (from your account)</label><div class="ro" id="cEmail"></div>
+          <label class="f" for="cNotes">Anything else we should know? (optional)</label><textarea id="cNotes" rows="3" maxlength="600"></textarea>
+        </div>
+      </div>
+      <div>
+        <div class="box"><h2>Pay with</h2>
+          <label class="pm"><input type="radio" name="pm" value="Card" checked><span><b>Credit or debit card</b><small>Visa and Mastercard. Secure checkout by Stripe or Paymob.</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="Mobile wallet"><span><b>Mobile wallet</b><small>Vodafone Cash, Orange Cash, Etisalat Cash and We Pay.</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="Fawry"><span><b>Fawry</b><small>Get a reference number and pay at any Fawry outlet or in the Fawry app.</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="InstaPay or bank transfer"><span><b>InstaPay or bank transfer</b><small>Send the deposit to our account and share the receipt. We confirm it by hand.</small></span></label>
+          <p class="note" id="pmNote"></p>
+        </div>
+        <div class="box">
+          <table id="due"></table>
+          <label class="agree"><input type="checkbox" id="agree"><span>I understand that <b id="agreeDep"></b> is paid now and the rest is paid when buildIt delivers. I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> (including refunds) and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <div class="err" id="err" role="alert"></div>
+          <button class="btn pay" id="payBtn" type="button"></button>
+          <p class="note" id="tplNote">Template mode: no payment is taken and nothing is saved yet. Real payments will be connected later.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="done" class="box center" hidden>
+    <div class="big" aria-hidden="true">&#10003;</div>
+    <h2>Order received</h2>
+    <p id="doneMsg"></p>
+    <div class="actions"><a class="btn" href="account.html">See my orders</a><a class="btn ghost" href="index.html">Back to website</a></div>
+  </div>
+</div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/supabase-config.js"></script>
+<script>
+/* =====================================================================
+   CHECKOUT (template mode)
+   Order data comes from "Plan your build" on the home page. While
+   LIVE_ORDERS is false nothing is saved or charged. To go live:
+     1. set LIVE_ORDERS = true (the order is then saved with place_order)
+     2. on the server (a Supabase Edge Function) recalculate the price from
+        your own price list, never trust the numbers in this page, create the
+        payment with Stripe / Paymob / Fawry, and send the customer to the
+        provider's page. Never collect card numbers on this site.
+   ===================================================================== */
+(function () {
+  'use strict';
+  const LIVE_ORDERS = false;
+  const DEPOSIT = 50;
+  const SERVICES = ['Website', 'Own your code', 'Online store', 'Booking system', 'Discord bot', 'Desktop program'];
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + Number(n).toLocaleString('en-US');
+  const show = id => ['loading', 'empty', 'view', 'done'].forEach(x => $(x).hidden = x !== id);
+  const row = (tb, a, b, cls) => { const r = document.createElement('tr'); if (cls) r.className = cls; const x = document.createElement('td'), y = document.createElement('td'); x.textContent = a; y.textContent = b; r.append(x, y); tb.append(r); };
+
+  if (!window.supabase || !window.BUILDIT_CONFIG) { $('loading').innerHTML = '<p class="sub">Could not load. Check your internet connection and refresh the page.</p>'; return; }
+  const sb = window.supabase.createClient(window.BUILDIT_CONFIG.SUPABASE_URL, window.BUILDIT_CONFIG.SUPABASE_ANON_KEY);
+
+  let order = null;
+  try { order = JSON.parse(localStorage.getItem('bi_checkout') || 'null'); } catch (e) {}
+  if (order && (!order.t || Date.now() - order.t > 864e5)) order = null;   // plans older than a day are dropped
+
+  (async function start() {
+    const { data } = await sb.auth.getSession();
+    const user = data.session && data.session.user;
+    if (!user) {                                   // not logged in: sign in, then come straight back here
+      try { if (order) localStorage.setItem('bi_after_login', 'checkout'); } catch (e) {}
+      location.replace('account.html'); return;
+    }
+    if (!order || !Array.isArray(order.items) || !order.items.length) { try { localStorage.removeItem('bi_after_login'); } catch (e) {} return show('empty'); }
+
+    // prices are re-added here from the items so the numbers on screen always agree
+    const items = order.items.map(x => ({ name: String(x.name), base: +x.base || 0, note: String(x.note || ''), answers: (x.answers || []).slice(0, 12).map(w => ({ q: String(w.q).slice(0, 60), a: String(w.a).slice(0, 300) })), extras: (x.extras || []).map(e => ({ label: String(e.label), qty: +e.qty || 1, price: +e.price || 0 })) }));
+    items.forEach(x => { x.price = x.base + x.extras.reduce((t, e) => t + e.price, 0); });
+    const total = items.reduce((t, x) => t + x.price, 0), deposit = Math.round(total * DEPOSIT / 100), rest = total - deposit, CARE = 10;
+
+    const sum = $('sum');
+    items.forEach(x => {
+      row(sum, x.name, money(x.base), 'g');
+      x.extras.forEach(e => row(sum, '+ ' + e.label + (e.qty > 1 ? ' x' + e.qty : ''), money(e.price), 'sb'));
+      x.answers.forEach(w => row(sum, w.q + ': ' + w.a, '', 'sb'));
+      if (x.note) row(sum, 'Your request: ' + x.note, '', 'sb');
+    });
+    $('care').checked = !!order.care;
+    const due = $('due');
+    function drawDue() {
+      due.replaceChildren();
+      row(due, 'Project total', money(total));
+      row(due, 'Pay when we deliver', money(rest));
+      if ($('care').checked) row(due, 'Care plan, after launch', money(CARE) + '/month');
+      row(due, 'Pay now (' + DEPOSIT + '%)', money(deposit), 'big');
+    }
+    $('care').onchange = drawDue; drawDue();
+    $('agreeDep').textContent = money(deposit) + ' (' + DEPOSIT + '%)';
+    $('payBtn').textContent = (LIVE_ORDERS ? 'Pay ' : 'Place order for ') + money(deposit);
+    $('tplNote').hidden = LIVE_ORDERS;
+
+    const notes = { 'Card': 'You finish payment on the card provider’s secure page. We never see or store your card details.',
+      'Mobile wallet': 'You will get a payment request to your wallet number to confirm.',
+      'Fawry': 'You will get a Fawry reference number. The order starts once the payment is received.',
+      'InstaPay or bank transfer': 'We email you our account details. The order starts once we confirm your transfer.' };
+    const pm = () => document.querySelector('input[name=pm]:checked').value;
+    const drawNote = () => { $('pmNote').textContent = notes[pm()]; };
+    document.querySelectorAll('input[name=pm]').forEach(r => r.onchange = drawNote); drawNote();
+
+    $('cEmail').textContent = user.email || '';
+    $('cName').value = (user.user_metadata && user.user_metadata.full_name) || '';
+    $('cPhone').value = (user.user_metadata && user.user_metadata.phone) || '';
+    try { const p = await sb.from('profiles').select('full_name,phone').eq('id', user.id).maybeSingle(); if (p.data) { if (p.data.full_name) $('cName').value = p.data.full_name; if (p.data.phone) $('cPhone').value = p.data.phone; } } catch (e) {}
+    show('view');
+
+    $('payBtn').onclick = async () => {
+      const err = t => { $('err').textContent = t; };
+      err('');
+      const name = $('cName').value.trim(), phone = $('cPhone').value.trim();
+      if (!name) return err('Enter your name.');
+      if (phone && !/^[+0-9 ()\-]{6,25}$/.test(phone)) return err('Enter a valid phone number.');
+      if (!$('agree').checked) return err('Please tick the box to confirm the payment terms.');
+      $('payBtn').disabled = true; const label = $('payBtn').textContent; $('payBtn').textContent = 'Processing…';
+
+      const lines = items.map(x => x.name + ' ' + money(x.base) + (x.extras.length ? ' + ' + x.extras.map(e => e.label + (e.qty > 1 ? ' x' + e.qty : '') + ' ' + money(e.price)).join(', ') : '') + (x.answers.length ? ' | ' + x.answers.map(w => w.q + ': ' + w.a).join('; ') : '') + (x.note ? ' | Request: ' + x.note : ''));
+      const details = [lines.join('\n'), 'Total: ' + money(total) + ' | Deposit ' + DEPOSIT + '%: ' + money(deposit), $('care').checked ? 'Care plan: ' + money(CARE) + '/month' : '',
+        'Pay with: ' + pm(), 'Name: ' + name, 'Contact: ' + user.email + (phone ? ' / ' + phone : ''), $('cNotes').value.trim() ? 'Notes: ' + $('cNotes').value.trim() : ''].filter(Boolean).join('\n');
+
+      try {
+        if (LIVE_ORDERS) {
+          const first = items.find(x => SERVICES.indexOf(x.name) > -1);
+          const { error } = await sb.rpc('place_order', { p_service: first ? first.name : 'Something else', p_details: details.slice(0, 2000), p_budget: money(total) });
+          if (error) throw error;
+          // NEXT: call your server function here to create the payment, then redirect to the provider's page.
+        } else {
+          await new Promise(r => setTimeout(r, 700));
+          console.log('Order (template mode, not saved):\n' + details);
+        }
+      } catch (e) {
+        $('payBtn').disabled = false; $('payBtn').textContent = label;
+        return err(/too many/i.test(e.message || '') ? 'Too many orders in a short time. Try again later.' : 'Could not place the order. Please try again.');
+      }
+      try { localStorage.removeItem('bi_checkout'); localStorage.removeItem('bi_after_login'); } catch (e) {}
+      $('doneMsg').textContent = LIVE_ORDERS ? 'Thank you, ' + name + '. We will confirm your payment and email you the next step.' : 'Thank you, ' + name + '. This was a test, so nothing was saved or charged.';
+      show('done'); scrollTo(0, 0);
+    };
+  })();
+})();
+</script>
+</body>
+</html>
