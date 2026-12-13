@@ -74,7 +74,7 @@
         'get started',
       ],
       a: () =>
-        'Here is how a project runs:\n1. Talk: a 30-minute call about your business (day 1)\n2. Plan: a written scope with a clear quote and timeline (within 3 days)\n3. Build: a demo every week, so you can steer early (2 to 8 weeks)\n4. Care: we host, update, and fix things afterwards\n\nYou get the quote before we write any code. [[contact]]',
+        'Here is how a project runs:\n1. Talk: a 30-minute call about your business (day 1)\n2. Plan: a written scope with a clear quote and timeline (within 3 days)\n3. Build: a demo every week, so you can steer early (1 to 3 weeks)\n4. Care: we host, update, and fix things afterwards\n\nYou get the quote before we write any code. [[contact]]',
     },
     {
       k: [
@@ -114,7 +114,7 @@
       a: () =>
         'Here are rough ranges (your real quote comes after a quick chat):\n' +
         priceList() +
-        '\n\nCare plan (hosting and updates): $10/mo, optional. [[plan]]',
+        '\n\nCare plan (hosting and updates): $15/mo, optional. [[plan]]',
     },
     {
       k: [
@@ -176,7 +176,7 @@
         'source code',
       ],
       a: () =>
-        'By default we host and look after the code for you. If you want the full source code, add Own your code (an extra $50 to $125) and it is yours to keep once the project is paid. [[plan]]',
+        'Yes, you own the code of anything you buy from us, at no extra cost. We can host it for you with the Care plan ($15/mo), or you can host it yourself: we hand you the full code once the project is paid. [[plan]]',
     },
     {
       k: [
@@ -213,7 +213,7 @@
         'fix',
       ],
       a: () =>
-        'After launch we can host, back up, update, and fix everything with a Care plan ($10/mo), including small changes each month. It also works for sites we did not build. [[pricing]]',
+        'After launch we can host, back up, update, and fix everything with a Care plan ($15/mo), including small changes each month. It also works for sites we did not build. [[pricing]]',
     },
     {
       k: ['change', 'revision', 'midway', 'edit later'],

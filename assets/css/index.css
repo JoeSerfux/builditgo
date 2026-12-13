@@ -3282,3 +3282,50 @@ footer a {
 html {
   overflow-x: clip;
 }
+
+/* sample cards: a live mini preview of each demo instead of a drawing */
+.shot {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+}
+.shot::before,
+.shot::after {
+  display: none;
+}
+.shot iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  background: #fff;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: scale(var(--k, 0.25));
+}
+
+/* sample slider */
+.slider { margin: 30px -20px 0; }
+.track { position: relative; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 28px max(20px, calc((100% - 560px) / 2)) 96px; margin-bottom: -60px; cursor: grab; }
+.track::-webkit-scrollbar { display: none; }
+.track.drag { cursor: grabbing; scroll-snap-type: none; }
+.track .card.work-link { flex: 0 0 min(560px, 82vw); scroll-snap-align: center; scale: 0.9; opacity: 0.45; filter: saturate(0.6); transition: scale 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s, filter 0.5s, box-shadow 0.5s; user-select: none; -webkit-user-drag: none; }
+.track .card.work-link.on { scale: 1; opacity: 1; filter: none; box-shadow: 0 30px 60px -34px rgba(53, 208, 192, 0.55); }
+.track .shot::after { display: block; content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.3) 50%, transparent 65%); transform: translateX(-130%); }
+.track .card.on .shot::after { animation: sweep 1.2s 0.3s ease; }
+@keyframes sweep { to { transform: translateX(130%); } }
+.track .card.on:hover .shot iframe { transform: scale(calc(var(--k, 0.25) * 1.04)); }
+.shot iframe { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ctrl { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 20px; }
+.sbtn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--blue); background: var(--surface); border: 1.5px solid var(--line); transition: transform 0.2s, border-color 0.2s, background 0.2s; }
+.sbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sbtn:hover { transform: scale(1.1); border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, var(--surface)); }
+.dots { display: flex; gap: 8px; align-items: center; }
+.dots button { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 0; cursor: pointer; background: var(--line); transition: width 0.35s, background 0.35s; }
+.dots button.on { width: 30px; background: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .track .card.on .shot::after { animation: none; } }

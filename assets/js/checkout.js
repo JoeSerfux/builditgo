@@ -4,7 +4,6 @@
   const { DEPOSIT, PAY, EGP_RATE } = window.BUILDIT_CONFIG || {};
   const SERVICES = [
     'Website',
-    'Own your code',
     'Online store',
     'Booking system',
     'Discord bot',
@@ -255,7 +254,7 @@
     const total = items.reduce((t, x) => t + x.price, 0),
       deposit = Math.round((total * DEPOSIT) / 100),
       rest = total - deposit,
-      CARE = 10;
+      CARE = 15;
 
     const sum = $('sum');
     items.forEach((x) => {

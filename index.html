@@ -71,7 +71,7 @@
           </button>
         </div>
         <nav id="menu" aria-label="Main menu">
-          <a href="#services">Services</a><a href="#plan">Plan your build</a><a href="#process">Process</a
+          <a href="#services">Services</a><a href="#plan">Plan your build</a><a href="pricing.html">Pricing</a><a href="#process">Process</a
           ><a href="#work">Work</a><a href="#faq">Questions</a>
           <span class="msep" aria-hidden="true"></span>
           <a class="acct" href="account.html">Log in</a>
@@ -96,7 +96,7 @@
             </div>
             <div class="proof">
               <span><i>Custom</i> quotes</span><span><i>Weekly</i> demos</span
-              ><span>Optional: <i>own your code</i></span>
+              ><span>You <i>own your code</i></span>
             </div>
           </div>
           <div class="stage" aria-hidden="true">
@@ -217,15 +217,15 @@
               <label class="care"
                 ><input type="checkbox" id="care" /><span class="sw" aria-hidden="true"></span
                 ><span class="ct"
-                  ><b>Care plan, $10 a month</b
-                  ><small>Optional. Hosting, backups, updates and small changes. Cancel anytime.</small></span
+                  ><b>Care plan, $15 a month</b
+                  ><small>Optional. We host it, back it up and make small changes. Prefer to host it yourself? Skip this. The code is yours.</small></span
                 ></label
               >
               <div class="tots">
                 <div class="tr big"><span>Project total</span><strong id="price">$0</strong></div>
                 <div class="now" id="rowNow" hidden><span id="nowLbl">Pay now</span><b id="nowAmt"></b></div>
                 <div class="tr" id="rowRest" hidden><span>Pay when we deliver</span><b id="restAmt"></b></div>
-                <div class="tr" id="rowCare" hidden><span>Care plan, after launch</span><b>$10/month</b></div>
+                <div class="tr" id="rowCare" hidden><span>Care plan, after launch</span><b>$15/month</b></div>
               </div>
               <small id="weeks" class="wk">Choose at least one service to begin.</small>
               <button type="button" class="btn" id="order-plan" disabled>Place order</button>
@@ -253,7 +253,7 @@
             <div class="step">
               <h3>Build</h3>
               <p>A demo every week, so you see real progress and can steer early.</p>
-              <span class="d">2 to 8 weeks</span>
+              <span class="d">1 to 2 weeks</span>
             </div>
             <div class="step">
               <h3>Care</h3>
@@ -267,55 +267,47 @@
         <div class="wrap">
           <h2>Work that pays for itself</h2>
           <p class="lead">
-            Sample projects showing the kind of thing we build. Click one to open its live demo.
+            Swipe or use the arrows to browse. Click a project to open its live demo.
           </p>
-          <div class="grid">
+          <div class="slider" id="slider">
+          <div class="track" id="track" aria-label="Sample projects">
             <a class="card work-link" href="ourwork/dental-clinic.html"
-              ><div class="shot s1">
-                <i style="--h: 40%"></i><i style="--h: 65%"></i><i style="--h: 50%"></i
-                ><i style="--h: 85%"></i><i style="--h: 70%"></i>
-              </div>
+              ><div class="shot"><iframe src="ourwork/dental-clinic.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
               <h3>Dental clinic booking</h3>
               <p>Online appointments and reminders that cut missed visits.</p>
               <span class="tag">Website and booking system</span><span class="view">Open the demo →</span></a
             >
             <a class="card work-link" href="ourwork/logistics-dashboard.html"
-              ><div class="shot s2">
-                <i style="--h: 80%"></i><i style="--h: 55%"></i><i style="--h: 90%"></i
-                ><i style="--h: 45%"></i><i style="--h: 70%"></i>
-              </div>
+              ><div class="shot"><iframe src="ourwork/logistics-dashboard.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
               <h3>Logistics dashboard</h3>
               <p>One screen for every shipment, driver, and delay.</p>
               <span class="tag">Business system</span><span class="view">Open the demo →</span></a
             >
             <a class="card work-link" href="ourwork/home-goods-store.html"
-              ><div class="shot s3">
-                <i style="--h: 35%"></i><i style="--h: 60%"></i><i style="--h: 75%"></i
-                ><i style="--h: 55%"></i><i style="--h: 92%"></i>
-              </div>
+              ><div class="shot"><iframe src="ourwork/home-goods-store.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
               <h3>Home goods store</h3>
               <p>A fast shop with stock that updates itself.</p>
               <span class="tag">Online store</span><span class="view">Open the demo →</span></a
             >
             <a class="card work-link" href="ourwork/barbershop-booking.html"
-              ><div class="shot s4">
-                <i style="--h: 55%"></i><i style="--h: 80%"></i><i style="--h: 45%"></i
-                ><i style="--h: 70%"></i><i style="--h: 90%"></i>
-              </div>
+              ><div class="shot"><iframe src="ourwork/barbershop-booking.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
               <h3>Barbershop booking</h3>
               <p>Pick a barber, a cut and a time. No phone calls.</p>
               <span class="tag">Website and booking system</span><span class="view">Open the demo →</span></a
             >
             <a class="card work-link" href="ourwork/discord-bot.html"
-              ><div class="shot s5">
-                <i style="--h: 70%"></i><i style="--h: 40%"></i><i style="--h: 85%"></i
-                ><i style="--h: 60%"></i><i style="--h: 75%"></i>
-              </div>
+              ><div class="shot"><iframe src="ourwork/discord-bot.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
               <h3>Discord bots</h3>
               <p>Tickets, server management, or anything you need. Try a sample live.</p>
               <span class="tag">Discord bot</span><span class="view">Open the demo →</span></a
             >
           </div>
+          <div class="ctrl">
+            <button class="sbtn" id="prev" type="button" aria-label="Previous sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="dots" id="dots"></div>
+            <button class="sbtn" id="next" type="button" aria-label="Next sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
         </div>
       </section>
       <section id="faq" class="flush">
@@ -325,9 +317,7 @@
             <details>
               <summary>Who owns the code?</summary>
               <p>
-                By default we host and look after the code for you, so there is nothing for you to manage. If
-                you want the full source code, add <b>Own your code</b> (an extra $50 to $125). Once the
-                project is paid, the code is yours to keep, move, or hand to any developer.
+                You do. Every project you pay for, the code is yours, at no extra cost. By default we host and look after it for you (the Care plan, $15 a month), so there is nothing to manage. If you prefer to host it yourself, we hand you the full code and everything you need to run it.
               </p>
             </details>
             <details>
@@ -412,7 +402,6 @@
                   aria-labelledby="l-interest"
                 >
                   <button type="button" class="pill" aria-pressed="false">Website</button
-                  ><button type="button" class="pill" aria-pressed="false">Own your code</button
                   ><button type="button" class="pill" aria-pressed="false">Online store</button
                   ><button type="button" class="pill" aria-pressed="false">Discord bot</button
                   ><button type="button" class="pill" aria-pressed="false">Booking system</button
@@ -423,11 +412,11 @@
               <div>
                 <span class="fl" id="l-budget">Rough budget (optional)</span>
                 <div class="pills" data-for="budget" role="group" aria-labelledby="l-budget">
-                  <button type="button" class="pill" aria-pressed="false">Under $50</button
-                  ><button type="button" class="pill" aria-pressed="false">$50 – $150</button
-                  ><button type="button" class="pill" aria-pressed="false">$150 – $500</button
-                  ><button type="button" class="pill" aria-pressed="false">$500 – $1,500</button
-                  ><button type="button" class="pill" aria-pressed="false">$1,500 or more</button
+                  <button type="button" class="pill" aria-pressed="false">Under $100</button
+                  ><button type="button" class="pill" aria-pressed="false">$100 – $300</button
+                  ><button type="button" class="pill" aria-pressed="false">$300 – $700</button
+                  ><button type="button" class="pill" aria-pressed="false">$700 – $2,000</button
+                  ><button type="button" class="pill" aria-pressed="false">$2,000 or more</button
                   ><button type="button" class="pill" aria-pressed="false">Not sure yet</button>
                 </div>
               </div>
@@ -505,6 +494,7 @@
     <script src="assets/js/chat.js"></script>
     <script src="assets/js/effects.js"></script>
     <script src="assets/js/menu.js"></script>
+    <script src="assets/js/previews.js"></script>
     <script src="assets/js/account-button.js"></script>
 
     <script src="assets/js/order-button.js"></script>
