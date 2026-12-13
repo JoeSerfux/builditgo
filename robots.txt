@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-portal.html
+Disallow: /account.html
+Disallow: /checkout.html
+Disallow: /reset-password.html
+Disallow: /forgot-password.html
+
+Sitemap: https://buildit.is-a.software/sitemap.xml
