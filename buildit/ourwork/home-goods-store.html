@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nest &amp; Co – home goods</title>
+    <meta
+      name="description"
+      content="Sample project by buildIt: an online store with a working cart, live stock, and checkout."
+    />
+    <meta name="theme-color" content="#c4502c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c4502c'/%3E%3Cpath d='M8 21l12-10 12 10M12 19v11h16V19' stroke='white' stroke-width='3.500' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="demo.css" />
+    <link rel="stylesheet" href="home-goods-store.css" />
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span>This is a sample project built by buildIt. Add things to the cart and try checkout.</span>
+      <div class="r">
+        <a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="wrap">
+        <a class="logo" href="#top"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d9673c" />
+                <stop offset="1" stop-color="#a63a1a" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="10" fill="url(#g)" />
+            <path
+              d="M8 21l12-10 12 10M12 19v11h16V19"
+              stroke="#fff"
+              stroke-width="3.500"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          ><span>Nest<b>&amp;Co</b></span></a
+        >
+        <nav>
+          <a href="#shop">Shop</a><a href="#why">Why Nest</a><a href="#news">Newsletter</a>
+          <button class="cartbtn" id="open-cart" type="button" aria-label="Open cart">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6z" />
+              <path d="M9 8a3 3 0 0 1 6 0" /></svg
+            >Cart <span class="n" id="count">0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <main>
+      <div class="wrap" id="top">
+        <div class="hero">
+          <div>
+            <h1 class="enter">Make home <span class="hl-word shim">feel like yours.</span></h1>
+            <p class="enter" style="--rd: 0.15s">
+              Small pieces that change a whole room. Fast delivery, easy returns, and free shipping over $60.
+            </p>
+            <div class="cta enter" style="--rd: 0.3s">
+              <a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#why">Why Nest</a>
+            </div>
+            <div class="proof enter" style="--rd: 0.45s">
+              <span><i>Free</i> shipping $60+</span><span><i>30-day</i> returns</span
+              ><span><i>Secure</i> checkout</span>
+            </div>
+          </div>
+          <div class="stage enter" style="--rd: 0.3s" aria-hidden="true">
+            <div class="blob"></div>
+            <div class="it i1"><svg viewBox="0 0 100 100" data-art="vase"></svg></div>
+            <div class="it i2"><svg viewBox="0 0 100 100" data-art="lamp"></svg></div>
+            <div class="it i3"><svg viewBox="0 0 100 100" data-art="plant"></svg></div>
+            <div class="chip">Stock updates live</div>
+          </div>
+        </div>
+      </div>
+      <div class="mq" aria-hidden="true">
+        <div>
+          <span>Vases</span><span>Lighting</span><span>Candles</span><span>Cushions</span><span>Kitchen</span
+          ><span>Plants</span><span>Decor</span><span>Gifts</span><span>Vases</span><span>Lighting</span
+          ><span>Candles</span><span>Cushions</span><span>Kitchen</span><span>Plants</span><span>Decor</span
+          ><span>Gifts</span>
+        </div>
+      </div>
+
+      <section id="shop">
+        <div class="wrap">
+          <div class="shophead">
+            <h2 data-rv>New in the shop</h2>
+            <p class="lead" data-rv>
+              Everything is in stock and ready to ship. Add to cart and watch the total update.
+            </p>
+          </div>
+          <div class="cats" id="cats"></div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+
+      <section id="why" class="dark">
+        <div class="wrap">
+          <h2 data-rv style="text-align: center">Shopping, made simple</h2>
+          <div class="perks">
+            <div class="perk" data-rv>
+              <div class="ico">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+                  <circle cx="7" cy="18" r="1.800" />
+                  <circle cx="17" cy="18" r="1.800" />
+                </svg>
+              </div>
+              <h3>Fast delivery</h3>
+              <p>Orders leave our shelf the same day and arrive in 2 to 4 days.</p>
+            </div>
+            <div class="perk" data-rv>
+              <div class="ico">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5" />
+                </svg>
+              </div>
+              <h3>Easy returns</h3>
+              <p>Changed your mind? Send it back within 30 days, no questions.</p>
+            </div>
+            <div class="perk" data-rv>
+              <div class="ico">
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="10" width="16" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+              </div>
+              <h3>Secure payment</h3>
+              <p>Pay by card or cash on delivery. Your details stay private.</p>
+            </div>
+            <div class="perk" data-rv>
+              <div class="ico">
+                <svg viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6z" /></svg>
+              </div>
+              <h3>Always in sync</h3>
+              <p>Stock and orders update by themselves, so you never sell what you do not have.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="news" style="padding-bottom: 0">
+        <div class="wrap">
+          <div class="final" data-rv>
+            <h2>Get 10% off your first order</h2>
+            <p>Join the list for new arrivals and quiet little offers. No spam, ever.</p>
+            <form class="sub" id="newsf">
+              <input
+                id="em"
+                type="email"
+                placeholder="you@example.com"
+                aria-label="Email address"
+                required
+              /><button class="btn white" type="submit">Join</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="wrap">
+      <footer>
+        <span>© 2026 Nest &amp; Co (a fictional store)</span
+        ><span>Online store by <a href="../index.html">buildIt</a></span>
+      </footer>
+    </div>
+
+    <div class="shade" id="shade"></div>
+    <aside class="drawer" id="drawer" aria-label="Your cart">
+      <div class="dh">
+        <h3>Your cart</h3>
+        <button type="button" id="close-cart" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartbody" style="display: flex; flex-direction: column; flex: 1; min-height: 0">
+        <div class="ship" id="ship"></div>
+        <div class="items" id="items"></div>
+        <div class="df">
+          <div class="r"><span>Subtotal</span><span id="sub">$0</span></div>
+          <div class="r"><span>Shipping</span><span id="shp">$0</span></div>
+          <div class="r t"><span>Total</span><span id="tot">$0</span></div>
+          <button class="btn" id="checkout" type="button">Checkout</button>
+        </div>
+      </div>
+      <div class="ok" id="ok" hidden>
+        <div class="tick">
+          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
+        </div>
+        <h3>Order placed!</h3>
+        <p id="okline"></p>
+        <button class="btn" type="button" id="keep">Keep shopping</button>
+      </div>
+    </aside>
+
+    <script src="demo.js"></script>
+    <script src="home-goods-store.js"></script>
+  </body>
+</html>

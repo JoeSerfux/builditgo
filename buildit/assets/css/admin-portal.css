@@ -1,0 +1,257 @@
+/* Styles for admin-portal.html. Colors are at the top (:root). */
+
+:root {
+  --bg: #061211;
+  --surface: #0f2726;
+  --ink: #eefcf8;
+  --muted: #aacdc6;
+  --line: #265150;
+  --blue: #35d0c0;
+  --onblue: #04201f;
+  --sun: #ffcb9a;
+  --bad: #ff9a9a;
+  --fh: 'Chakra Petch', 'IBM Plex Sans', system-ui, sans-serif;
+  --fb: 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 15.5px/1.5 var(--fb);
+  background: var(--bg);
+  min-height: 100vh;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--fh);
+  margin: 0;
+  line-height: 1.1;
+}
+a {
+  color: var(--blue);
+}
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 62px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.top h1 {
+  font-size: 22px;
+}
+.top nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.btn {
+  background: var(--blue);
+  color: var(--onblue);
+  padding: 9px 16px;
+  border-radius: 10px;
+  font: 500 14.5px var(--fb);
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+.btn.sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.btn.bad {
+  color: var(--bad);
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 16px;
+  flex-wrap: wrap;
+}
+.tabs button {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  padding: 7px 16px;
+  font: 500 14px var(--fb);
+  cursor: pointer;
+}
+.tabs button[aria-selected='true'] {
+  background: var(--blue);
+  color: var(--onblue);
+  border-color: var(--blue);
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+.list {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 60px;
+}
+.item {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.item .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.item small,
+.muted {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.details {
+  margin: 10px 0;
+  padding: 9px 12px;
+  background: var(--bg);
+  border-left: 3px solid var(--sun);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+.ctl {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 4px;
+}
+input,
+select,
+textarea {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font: inherit;
+  width: 100%;
+}
+.ctl input,
+.ctl select {
+  width: auto;
+}
+.ctl input[type='number'] {
+  width: 110px;
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.pill {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+}
+.bd {
+  height: 7px;
+  background: var(--bg);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0 4px;
+}
+.bd i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  width: min(520px, 94vw);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+.g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.acts {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+.empty {
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.gate {
+  max-width: 440px;
+  margin: 12vh auto;
+  text-align: center;
+  padding: 0 20px;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 500;
+  display: none;
+  z-index: 50;
+}
+[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,352 @@
+/* Styles for checkout.html. Colors are at the top (:root). */
+
+:root {
+  --bg: #061211;
+  --surface: #0f2726;
+  --ink: #eefcf8;
+  --muted: #aacdc6;
+  --line: #265150;
+  --blue: #35d0c0;
+  --onblue: #04201f;
+  --sun: #ffcb9a;
+  --bad: #ff9a9a;
+  --fh: 'Chakra Petch', 'IBM Plex Sans', system-ui, sans-serif;
+  --fb: 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--ink);
+  font: 400 16px/1.55 var(--fb);
+  background:
+    radial-gradient(60% 520px at 0% 0%, rgba(17, 100, 102, 0.45), transparent 75%) no-repeat,
+    var(--bg);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--fh);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+a {
+  color: var(--blue);
+}
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+.top .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  gap: 12px;
+}
+.logo {
+  font: 700 24px var(--fh);
+  text-decoration: none;
+  color: var(--ink);
+}
+.logo b {
+  color: var(--blue);
+}
+.top nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.top nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--onblue);
+  padding: 13px 22px;
+  border-radius: 10px;
+  font: 500 16px var(--fb);
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+
+main {
+  padding: 34px 0 60px;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  margin-bottom: 6px;
+}
+.sub {
+  color: var(--muted);
+  margin: 0 0 26px;
+}
+.co {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .co {
+    grid-template-columns: 1fr;
+  }
+}
+.box {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+.box h2 {
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 14px;
+}
+tr.sb td {
+  color: var(--muted);
+  font-size: 14.5px;
+  padding: 3px 0 3px 14px;
+  border-bottom: 0;
+}
+tr.g td {
+  font-weight: 600;
+}
+tr.big td {
+  font: 700 22px var(--fh);
+  border-bottom: 0;
+  padding-top: 14px;
+  color: var(--blue);
+}
+label.f {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 14px 0 5px;
+}
+input[type='text'],
+input[type='tel'],
+textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font: inherit;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--blue);
+  outline: none;
+}
+.ro {
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+}
+.pm {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.pm:has(input:checked) {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, var(--surface));
+}
+.pm input {
+  margin-top: 5px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.pm b {
+  display: block;
+}
+.pm small {
+  color: var(--muted);
+  font-size: 13.5px;
+  display: block;
+}
+.care,
+.agree {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  margin-top: 14px;
+}
+.care:has(input:checked) {
+  border-color: var(--blue);
+}
+.care input,
+.agree input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.care small {
+  display: block;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.err {
+  color: var(--bad);
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-size: 14.5px;
+}
+.pay {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 17px;
+  padding: 15px;
+}
+.center {
+  text-align: center;
+  padding: 40px 24px;
+}
+.center .big {
+  font-size: 44px;
+  color: var(--blue);
+}
+.center p {
+  color: var(--muted);
+  max-width: 34em;
+  margin: 10px auto 22px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.to {
+  margin-top: 6px;
+  padding: 12px 16px;
+  border: 1.5px dashed var(--blue);
+  border-radius: 14px;
+}
+.to .r {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+.to small {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+}
+.to b {
+  font: 600 19px var(--fh);
+  word-break: break-all;
+}
+.cp {
+  background: transparent;
+  color: var(--blue);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font: 500 13px var(--fb);
+  flex: none;
+}
+input[type='file'] {
+  width: 100%;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+}
+#pPrev {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+}
+.rej {
+  border-color: var(--bad);
+  color: var(--bad);
+}

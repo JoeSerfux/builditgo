@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Your account – buildIt</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#061211" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2335d0c0'/%3E%3Crect x='11.5' y='7' width='7' height='26.500' rx='3.500' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/account.css" />
+  </head>
+  <body>
+    <div class="top">
+      <div class="wrap">
+        <a class="logo" href="index.html">build<b>It</b></a>
+        <nav id="topnav"><a class="l" href="index.html">Back to website</a></nav>
+      </div>
+    </div>
+
+    <!-- SIGN IN / SIGN UP -->
+    <main id="authView" hidden>
+      <div class="auth">
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="sub" id="authSub">Sign in to see your projects and orders.</p>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabIn" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" id="tabUp" aria-selected="false">Create account</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div id="upOnly" hidden>
+            <label for="fName">Full name</label><input id="fName" autocomplete="name" maxlength="100" />
+            <label for="fPhone">Phone or WhatsApp (optional)</label
+            ><input id="fPhone" type="tel" autocomplete="tel" maxlength="25" />
+          </div>
+          <label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required />
+          <label for="fPass">Password</label
+          ><input id="fPass" type="password" autocomplete="current-password" minlength="8" required />
+          <button class="btn" id="authBtn" type="submit">Sign in</button>
+          <p id="consent" hidden style="color: var(--muted); font-size: 13px; margin: 12px 0 0">
+            By creating an account you agree to our
+            <a href="terms.html" target="_blank" rel="noopener">Terms</a> and
+            <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+          </p>
+          <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+          <div class="msg" id="forgotRow">
+            <a href="forgot-password.html" id="forgot">Forgot your password?</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- SET NEW PASSWORD (after the reset email link) -->
+    <main id="resetView" hidden>
+      <div class="auth">
+        <h1>New password</h1>
+        <p class="sub">Choose a new password for your account.</p>
+        <form id="resetForm" novalidate>
+          <label for="rPass">New password (8+ characters)</label
+          ><input id="rPass" type="password" autocomplete="new-password" minlength="8" />
+          <button class="btn" type="submit">Save password</button>
+          <div class="msg" id="resetMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </main>
+
+    <!-- DASHBOARD -->
+    <main id="appView" class="wrap" hidden>
+      <div class="hello">
+        <h1 id="hi">Hello</h1>
+        <p id="sub">Here is everything we are building for you.</p>
+      </div>
+      <div class="tabbar" role="tablist" aria-label="Account sections">
+        <button type="button" role="tab" data-t="overview" aria-selected="true">Overview</button>
+        <button type="button" role="tab" data-t="projects" aria-selected="false">Projects</button>
+        <button type="button" role="tab" data-t="orders" aria-selected="false">Orders</button>
+        <button type="button" role="tab" data-t="settings" aria-selected="false">Settings</button>
+      </div>
+
+      <section id="t-overview" class="pane">
+        <div class="stats">
+          <div class="stat"><b id="sProj">0</b><span>Projects</span></div>
+          <div class="stat"><b id="sActive">0</b><span>In progress</span></div>
+          <div class="stat"><b id="sOrd">0</b><span>Orders</span></div>
+        </div>
+        <div class="two">
+          <div class="item">
+            <h3>Payments</h3>
+            <div class="pay">
+              <div><b id="payTotal">$0</b><span>Total</span></div>
+              <div><b id="payPaid">$0</b><span>Paid</span></div>
+              <div><b id="payLeft">$0</b><span>Left to pay</span></div>
+            </div>
+            <div class="bar"><i id="payBar" style="width: 0"></i></div>
+            <small id="payNote">No priced projects yet.</small>
+          </div>
+          <div class="item">
+            <h3>Quick actions</h3>
+            <div class="qa">
+              <button class="btn sm" type="button" id="qaOrder">New order</button>
+              <a class="btn ghost sm" href="https://wa.me/201010569441" target="_blank" rel="noopener"
+                >Message us on WhatsApp</a
+              >
+              <a class="btn ghost sm" href="mailto:support@buildit.indevs.in">Email support</a>
+              <a class="btn ghost sm" href="index.html#work">See sample work</a>
+            </div>
+          </div>
+        </div>
+        <h2 class="h2">Current project</h2>
+        <div class="list" id="featured"></div>
+        <h2 class="h2">Latest order</h2>
+        <div class="list" id="latestOrder"></div>
+      </section>
+
+      <section id="t-projects" class="pane" hidden><div class="list" id="projects"></div></section>
+
+      <section id="t-orders" class="pane" hidden>
+        <div class="phead">
+          <span class="muted">Every request you sent us.</span
+          ><button class="btn sm" id="newOrder" type="button">New order</button>
+        </div>
+        <div class="list" id="orders"></div>
+      </section>
+
+      <section id="t-settings" class="pane" hidden>
+        <div class="two">
+          <form class="item" id="profileForm" novalidate>
+            <h3>Your details</h3>
+            <label for="setEmail">Email</label><input id="setEmail" disabled />
+            <label for="setName">Full name</label><input id="setName" maxlength="100" autocomplete="name" />
+            <label for="setPhone">Phone or WhatsApp</label
+            ><input id="setPhone" maxlength="25" type="tel" autocomplete="tel" />
+            <button class="btn sm" type="submit" style="margin-top: 16px">Save details</button>
+            <div class="msg" id="profMsg" role="status"></div>
+          </form>
+          <form class="item" id="passForm" novalidate>
+            <h3>Change password</h3>
+            <label for="newPass">New password (8+ characters)</label
+            ><input id="newPass" type="password" minlength="8" autocomplete="new-password" />
+            <button class="btn sm" type="submit" style="margin-top: 16px">Save password</button>
+            <div class="msg" id="passMsg" role="status"></div>
+          </form>
+        </div>
+        <div class="item" style="margin-top: 12px">
+          <h3>Make it yours</h3>
+          <p class="muted" style="margin: 6px 0 12px">
+            Pick the accent color for your account pages. It is saved on this device.
+          </p>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent color"></div>
+        </div>
+        <div class="item" style="margin-top: 12px">
+          <h3>Sign out</h3>
+          <p class="muted" style="margin: 6px 0 12px">You can sign back in any time.</p>
+          <button class="btn ghost sm" type="button" id="outBtn">Sign out</button>
+        </div>
+      </section>
+      <p style="margin: 40px 0 60px; color: var(--muted); font-size: 14px">
+        Need something changed? Email
+        <a href="mailto:support@buildit.indevs.in">support@buildit.indevs.in</a> or call
+        <a href="tel:+201010569441">+201010569441</a>.
+      </p>
+    </main>
+
+    <dialog id="orderDlg">
+      <form id="orderForm" method="dialog" novalidate>
+        <h2>New order</h2>
+        <p style="color: var(--muted); margin: 0">
+          Tell us what you need. We review it and reply with a quote.
+        </p>
+        <label for="oService">What do you need?</label>
+        <select id="oService">
+          <option>Website</option>
+          <option>Online store</option>
+          <option>Booking system</option>
+          <option>Discord bot</option>
+          <option>Desktop program</option>
+          <option>Custom system</option>
+          <option>Something else</option>
+        </select>
+        <label for="oBudget">Rough budget (optional)</label
+        ><input id="oBudget" maxlength="60" placeholder="For example $500" />
+        <label for="oDetails">Details</label
+        ><textarea
+          id="oDetails"
+          maxlength="2000"
+          placeholder="What does your business do, and what should this do for it?"
+        ></textarea>
+        <div class="msg err" id="oMsg" role="alert"></div>
+        <div class="acts">
+          <button type="button" class="btn ghost" id="oCancel">Close</button
+          ><button type="submit" class="btn" id="oSend">Send order</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="assets/supabase-config.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"
+      integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"
+      crossorigin="anonymous"
+    ></script>
+    <script src="assets/js/account.js"></script>
+  </body>
+</html>
