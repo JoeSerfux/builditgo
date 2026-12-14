@@ -1,0 +1,30 @@
+/* buildIt mission theme for every inner page. Load it AFTER the page's own css. */
+@property --blue{syntax:'<color>';inherits:true;initial-value:#4fd8ff}
+:root{--bg:#03060c;--surface:#08111c;--surface-2:#050c15;--ink:#e8f4ff;--muted:#8fa8bf;--line:#183049;--blue:#4fd8ff;--onblue:#00131c;--sun:#bfe9ff;--bad:#ff7a9c;--danger:#ff7a9c;--ok:#4dffb0;--brand-1:#2aa8d8;--brand-2:#0b4f73;--brand-deep-1:#0b4f73;--brand-deep-2:#04223a;--font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+html{background:var(--bg)}
+body{background:var(--bg)!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(79,216,255,.06) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(79,216,255,.06) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask:radial-gradient(120% 90% at 50% 0,#000,transparent 85%);mask:radial-gradient(120% 90% at 50% 0,#000,transparent 85%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.box,.item,.auth,.pc,.facts>div,.stat,.final,.login,.fm,dialog,.gate{position:relative;border-radius:6px!important;border-color:var(--line)!important;background:linear-gradient(180deg,rgba(79,216,255,.05),transparent 40%),var(--surface)!important}
+.box::before,.item::before,.auth::before,.pc::before,.facts>div::before,.stat::before,.login::before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border:2px solid var(--blue);border-right:0;border-bottom:0;border-radius:6px 0 0 0;pointer-events:none;background:none;height:14px;right:auto;bottom:auto}
+.item.is-new::before{width:4px;height:auto;bottom:0;border:0;border-radius:0;background:var(--blue)}
+.stat::before{width:14px}
+.btn,.tabs button,.tab,.pill,input,select,textarea,.pm,.care,.agree{border-radius:4px!important}
+.btn{font-family:var(--font-mono);letter-spacing:.03em}
+.btn:not(.ghost):hover,.btn:not(.ghost):focus-visible{box-shadow:0 0 24px -4px var(--blue)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)!important}
+.tabs button[aria-selected=true],.tabbar button[aria-selected=true],.tab[aria-pressed=true]{box-shadow:0 0 18px -6px var(--blue)}
+h1,h2{letter-spacing:-.03em}
+h1{text-shadow:0 0 36px color-mix(in srgb,var(--blue) 30%,transparent)}
+.top,.nav{background:rgba(3,6,12,.78)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)!important}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo:not(:has(svg))::before{content:"";width:32px;height:32px;flex:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%234fd8ff'/><stop offset='1' stop-color='%237c5cff'/></linearGradient></defs><circle cx='20' cy='20' r='15' fill='%2304101c' stroke='url(%23g)' stroke-width='2.5'/><rect x='14.5' y='10.5' width='4.6' height='19' rx='2.3' fill='white'/><circle cx='22.5' cy='23.5' r='5' fill='none' stroke='white' stroke-width='3.6'/><ellipse cx='20' cy='20' rx='19' ry='7' fill='none' stroke='url(%23g)' stroke-width='1.2' opacity='.7' transform='rotate(-25 20 20)'/><circle cx='37.2' cy='11.97' r='2.6' fill='%234dffb0'/></svg>") center/contain no-repeat;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--blue) 45%,transparent))}
+.logo b{text-shadow:0 0 14px color-mix(in srgb,var(--blue) 60%,transparent)}
+.pill.delivered,.pill.completed,.pill.new{box-shadow:0 0 14px -4px var(--blue)}
+.bar i,.bd i,.paybar i{box-shadow:0 0 10px var(--blue)}
+footer{border-color:var(--line)!important;font-family:var(--font-mono);font-size:13px}
+.toast{border-radius:4px!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.logo{gap:0}
+.logo::before{margin-right:10px}

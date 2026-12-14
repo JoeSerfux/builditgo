@@ -423,7 +423,7 @@ try {
         let message = '';
         try {
           const data = await res.json();
-          message = data.error || '';
+          message = data.error || (res.status === 404 ? 'The form service is not deployed yet.' : '');
         } catch (e) {}
         throw new Error(message || 'Could not save your request. Please try again.');
       }

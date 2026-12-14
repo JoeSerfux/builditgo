@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="demo.css" />
     <link rel="stylesheet" href="discord-bot.css" />
+    <link rel="stylesheet" href="demo-pro.css" />
   </head>
   <body>
     <div class="demo-bar">
@@ -38,12 +39,12 @@
       <div class="app" aria-label="Sample Discord server">
         <div class="side">
           <h4>Nova Community</h4>
-          <span># welcome</span><span class="on"># general</span><span># support</span><span># rules</span
-          ><span># mod-log</span>
+          <div id="chans"></div>
         </div>
         <div class="main">
-          <div class="head"># general</div>
+          <div class="head" id="head"># general</div>
           <div class="log" id="log" aria-live="polite"></div>
+          <div class="hints" id="hints"></div>
           <div class="chips" id="chips"></div>
           <form class="comp" id="f">
             <input
@@ -97,5 +98,6 @@
     </main>
     <script src="demo.js"></script>
     <script src="discord-bot.js"></script>
+    <script src="demo-pro.js"></script>
   </body>
 </html>

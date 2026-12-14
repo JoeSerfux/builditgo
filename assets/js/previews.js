@@ -37,8 +37,25 @@
       if (d < gap) { gap = d; best = i; }
     });
     cur = best;
+    load();
     cards.forEach(function (c, i) { c.classList.toggle('on', i === best); dots[i].classList.toggle('on', i === best); });
   }
+  /* each demo is a whole page, so load only the one on screen and its two neighbours */
+  var near = !('IntersectionObserver' in window);
+  function load() {
+    if (!near) return;
+    [-1, 0, 1].forEach(function (k) {
+      var f = cards[(cur + k + cards.length) % cards.length].querySelector('iframe[data-src]');
+      if (f) {
+        f.src = f.getAttribute('data-src');
+        f.removeAttribute('data-src');
+      }
+    });
+  }
+  if (!near)
+    new IntersectionObserver(function (es, o) {
+      if (es[0].isIntersecting) { near = true; o.disconnect(); load(); }
+    }, { rootMargin: '300px 0px' }).observe(track);
   var tick = false;
   track.addEventListener('scroll', function () {
     if (tick) return;

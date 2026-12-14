@@ -64,9 +64,12 @@
     },
     { id: 8, n: 'Serving bowl', d: 'Oven and dishwasher safe', c: 'Kitchen', p: 29, st: 11, art: 'bowl' },
   ];
-  const cats = ['All', 'Decor', 'Lighting', 'Kitchen', 'Plants'];
+  const cats = ['All', 'Decor', 'Lighting', 'Kitchen', 'Plants', 'Saved'];
   const cart = {}; // id -> qty
   let cat = 'All';
+  let find = '',
+    sort = '';
+  const saved = new Set();
   const left = (p) => p.st - (cart[p.id] || 0);
 
   cats.forEach((c) => {
@@ -86,9 +89,19 @@
   function drawGrid() {
     const g = $('grid');
     g.innerHTML = '';
-    products
-      .filter((p) => cat === 'All' || p.c === cat)
-      .forEach((p, i) => {
+    const list = products.filter(
+      (p) =>
+        (cat === 'All' || (cat === 'Saved' ? saved.has(p.id) : p.c === cat)) &&
+        (p.n + ' ' + p.d + ' ' + p.c).toLowerCase().includes(find),
+    );
+    if (sort === 'low') list.sort((a, b) => a.p - b.p);
+    else if (sort === 'high') list.sort((a, b) => b.p - a.p);
+    if (!list.length)
+      g.innerHTML =
+        '<p class="none">' +
+        (cat === 'Saved' && !find ? 'Nothing saved yet. Tap a heart to keep a piece here.' : 'No products match.') +
+        '</p>';
+    list.forEach((p, i) => {
         const l = left(p),
           card = document.createElement('div');
         card.className = 'card prod';
@@ -125,9 +138,51 @@
           (l <= 0 ? 'Sold out' : 'Add to cart') +
           '</button></div></div>';
         card.querySelector('.add').onclick = () => add(p);
+        const pic = card.querySelector('.pic');
+        pic.tabIndex = 0;
+        pic.setAttribute('role', 'button');
+        pic.setAttribute('aria-label', 'Quick view: ' + p.n);
+        pic.onclick = () => peek(p);
+        pic.onkeydown = (e) => e.target === pic && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), peek(p));
+        const fav = document.createElement('button');
+        fav.type = 'button';
+        fav.className = 'fav';
+        fav.textContent = '♥';
+        fav.setAttribute('aria-label', 'Save ' + p.n);
+        fav.setAttribute('aria-pressed', saved.has(p.id));
+        fav.onclick = (e) => {
+          e.stopPropagation();
+          saved.has(p.id) ? saved.delete(p.id) : saved.add(p.id);
+          drawGrid();
+        };
+        pic.appendChild(fav);
         g.appendChild(card);
       });
   }
+
+  let peeked = null;
+  function peek(p) {
+    peeked = p;
+    $('pv-art').style.background = tint[p.id % tint.length];
+    $('pv-art').innerHTML = '<svg viewBox="0 0 100 100">' + art[p.art] + '</svg>';
+    $('pv-name').textContent = p.n;
+    $('pv-desc').textContent = p.d + ' · ' + money(p.p) + ' · ' + (left(p) > 0 ? left(p) + ' in stock' : 'Back soon');
+    $('pv-add').disabled = left(p) <= 0;
+    $('pv').showModal();
+  }
+  $('pv-add').onclick = () => {
+    add(peeked);
+    $('pv').close();
+  };
+  $('pv-x').onclick = () => $('pv').close();
+  $('find').oninput = () => {
+    find = $('find').value.trim().toLowerCase();
+    drawGrid();
+  };
+  $('sort').onchange = () => {
+    sort = $('sort').value;
+    drawGrid();
+  };
 
   function add(p) {
     if (left(p) <= 0) return;
@@ -218,6 +273,22 @@
 
   // checkout: stock is really reduced, like a real store
   $('checkout').onclick = () => {
+    open(false);
+    $('co-total').textContent = $('tot').textContent;
+    $('co-err').textContent = '';
+    $('co').showModal();
+  };
+  $('co-x').onclick = () => $('co').close();
+  $('co-form').onsubmit = (e) => {
+    e.preventDefault();
+    const name = $('co-name').value.trim(),
+      phone = $('co-phone').value.trim(),
+      addr = $('co-addr').value.trim(),
+      pay = $('co-pay').value;
+    if (!name || !addr) return ($('co-err').textContent = 'Please add your name and address.');
+    if (!/^[+0-9 ()\-]{6,25}$/.test(phone)) return ($('co-err').textContent = 'Please add a valid phone number.');
+    $('co').close();
+    open(true);
     const total = $('tot').textContent,
       n = $('count').textContent;
     Object.keys(cart).forEach((k) => {
@@ -230,7 +301,8 @@
       (n == 1 ? ' item' : ' items') +
       ' for ' +
       total +
-      '. A confirmation email is on its way, and the stock above is already updated.';
+      '. ' + pay + '. This is a demo, so nothing is really sent. The stock is already updated.';
+    $('co-form').reset();
     $('cartbody').style.display = 'none';
     $('ok').hidden = false;
     drawGrid();

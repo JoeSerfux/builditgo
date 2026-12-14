@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="demo.css" />
     <link rel="stylesheet" href="barbershop-booking.css" />
+    <link rel="stylesheet" href="demo-pro.css" />
   </head>
   <body>
     <div class="demo-bar">
@@ -64,6 +65,7 @@
         <h2>Book your chair</h2>
         <div class="book">
           <div class="panel">
+            <button class="quick" id="next" type="button">⚡ Find my next free time</button>
             <span class="lbl">1. Barber</span>
             <div class="opts" id="barber"></div>
             <span class="lbl">2. Service</span>
@@ -97,6 +99,7 @@
                 <li>Reminder 2 hours before</li>
                 <li>Your barber has it on his calendar</li>
               </ul>
+              <button class="btn" id="cal" type="button">Add to my calendar</button>
               <button class="btn ghost" id="again" type="button">Book another</button>
             </div>
           </div>
@@ -110,5 +113,6 @@
     <div class="pole" aria-hidden="true"></div>
     <script src="demo.js"></script>
     <script src="barbershop-booking.js"></script>
+    <script src="demo-pro.js"></script>
   </body>
 </html>

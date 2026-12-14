@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  // inside the homepage mini preview: no motion, no timers, so the homepage stays fast
+  window.isPreview = window.self !== window.top;
+  if (window.isPreview) document.documentElement.classList.add('preview');
 
   // background glow + progress bar
   const bar = document.createElement('div');
@@ -10,12 +13,12 @@
   aur.className = 'aurora';
   aur.setAttribute('aria-hidden', 'true');
   aur.innerHTML = '<i></i><i></i><i></i>';
-  document.body.prepend(bar, aur);
+  if (!window.isPreview) document.body.prepend(bar, aur);
   let tick = false;
   const onScroll = () => {
     tick = false;
     const max = document.documentElement.scrollHeight - innerHeight;
-    document.documentElement.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
   };
   addEventListener(
     'scroll',
@@ -35,7 +38,7 @@
       dec = el.dataset.dec | 0,
       pre = el.dataset.pre || '',
       suf = el.dataset.suf || '';
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.isPreview || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       el.textContent = pre + to.toFixed(dec) + suf;
       return;
     }
@@ -86,6 +89,41 @@
       }),
     6000,
   );
+
+  // sticky "get a site like this" button (not inside the homepage mini previews)
+  if (!window.isPreview) {
+    const get = document.createElement('a');
+    get.className = 'get-one';
+    get.href = '../index.html#contact';
+    get.textContent = 'Get a site like this →';
+    document.body.appendChild(get);
+  }
+
+  // "Fri 3 Jan" style day + "14:30" -> Date
+  window.atTime = function (day, label) {
+    const d = new Date(day);
+    const m = String(label).match(/(\d{1,2}):(\d{2})\s*(am|pm)?/i);
+    if (!m) return d;
+    let h = +m[1];
+    if (m[3]) h = (h % 12) + (/pm/i.test(m[3]) ? 12 : 0);
+    d.setHours(h, +m[2], 0, 0);
+    return d;
+  };
+
+  // download a calendar file for a booking
+  window.addCal = function (title, start, mins) {
+    const f = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const clean = String(title).replace(/[\r\n,;\\]+/g, ' ');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//buildIt demo//EN', 'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@buildit-demo', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(start),
+      'DTEND:' + f(new Date(start.getTime() + mins * 60000)), 'SUMMARY:' + clean, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'booking.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
 
   // toast
   let tt;

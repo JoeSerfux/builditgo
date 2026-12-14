@@ -85,9 +85,9 @@
       b.className = 'opt slot';
       b.textContent = t;
       b.setAttribute('aria-pressed', 'false');
-      if (taken(days[st.day], ti)) {
+      if (taken(days[st.day], ti) || window.atTime(days[st.day], t) < new Date()) {
         b.disabled = true;
-        b.title = 'Taken';
+        b.title = 'Not available';
       }
       b.onclick = () => {
         st.time = t;
@@ -108,6 +108,7 @@
     $('s1').className = 'on'; // first bar always lit as a start marker
     $('err').textContent = '';
   }
+  let booked = null;
   $('confirm').onclick = () => {
     const name = $('nm').value.trim(),
       phone = $('ph').value.trim();
@@ -125,6 +126,7 @@
       ' for your ' +
       services[st.svc].n.toLowerCase() +
       '.';
+    booked = { title: 'Dental: ' + services[st.svc].n, start: window.atTime(days[st.day], st.time), mins: parseInt(services[st.svc].t, 10) };
     $('sumbox').hidden = true;
     $('done').hidden = false;
     window.toast('Appointment confirmed ✓');
@@ -139,6 +141,38 @@
     update();
     $('done').hidden = true;
     $('sumbox').hidden = false;
+  };
+  $('cal').onclick = () => booked && window.addCal(booked.title, booked.start, booked.mins);
+
+  // tap a treatment card to start booking it
+  const map = [0, 1, 2, 4, 3, 5];
+  document.querySelectorAll('#treatments .card').forEach((card, i) => {
+    if (map[i] === undefined) return;
+    card.dataset.pick = '';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    const pr = card.querySelector('.pr');
+    if (pr) pr.textContent += map[i] === 4 ? ' · book a consult →' : ' · book →';
+    const go = () => {
+      $('svc').children[map[i]].click();
+      $('book').scrollIntoView({ behavior: 'smooth' });
+    };
+    card.onclick = go;
+    card.onkeydown = (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go());
+  });
+
+  $('next').onclick = () => {
+    for (let d = 0; d < days.length; d++) {
+      if (days[d].getDay() === 5) continue;
+      $('days').children[d].click();
+      const free = [...$('slots').children].find((c) => !c.disabled);
+      if (free) {
+        free.click();
+        window.toast('Earliest free: ' + dl(days[d]) + ', ' + free.textContent);
+        return;
+      }
+    }
+    window.toast('No free times this week.');
   };
   update();
 })();

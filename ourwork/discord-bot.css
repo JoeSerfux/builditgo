@@ -240,3 +240,24 @@ footer {
     display: none;
   }
 }
+
+/* channels, command hints, polls */
+.side button { display: block; width: 100%; text-align: left; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: #949ba4; font: 400 15px var(--fb); cursor: pointer; white-space: nowrap; }
+.side button:hover { background: #35373c; color: #dbdee1; }
+.side button.on { background: #404249; color: #fff; }
+.side button.new { color: #fff; font-weight: 500; }
+.side button.new::after { content: ' ●'; color: #8f94ff; font-size: 10px; }
+.hints { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 16px 0; }
+.hints:empty { display: none; }
+.hints button, .poll button { border: 1px solid #4a4d55; background: #383a40; color: #dbdee1; border-radius: 8px; padding: 5px 10px; font: 400 13px var(--fb); cursor: pointer; }
+.hints button:hover, .poll button:hover { border-color: #8f94ff; }
+.poll { display: grid; gap: 6px; margin-top: 8px; }
+.poll button { text-align: left; }
+.card2 { white-space: pre-line; }
+@media (max-width: 700px) {
+  .app { grid-template-rows: auto minmax(0, 1fr); }
+  .side { display: flex; align-items: center; gap: 6px; padding: 8px; overflow-x: auto; }
+  .side h4 { display: none; }
+  .side #chans { display: flex; gap: 4px; }
+  .side button { width: auto; }
+}

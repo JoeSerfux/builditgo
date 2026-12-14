@@ -102,12 +102,16 @@
   // ----- shipments table -----
   let filter = 'all',
     query = '',
-    selected = null;
+    selected = null,
+    order = '';
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function drawTable() {
     const rows = ship.filter(
       (s) =>
         (filter === 'all' || s.s === filter) && (s.id + s.c + s.a + s.b + s.d).toLowerCase().includes(query),
     );
+    if (order) rows.sort((a, b) => (order === 'p' ? b.p - a.p : a[order].localeCompare(b[order])));
+    else rows.sort((a, b) => b.id.localeCompare(a.id));
     const tb = $('tb');
     tb.innerHTML = '';
     if (!rows.length) {
@@ -122,7 +126,7 @@
         '<td><b>' +
         s.id +
         '</b><small>' +
-        s.c +
+        esc(s.c) +
         '</small></td><td>' +
         s.a +
         ' → ' +
@@ -157,7 +161,7 @@
       '<h4>' +
       s.id +
       ' · ' +
-      s.c +
+      esc(s.c) +
       '</h4><div class="track">' +
       names.map((n, i) => '<div class="' + (i < stage ? 'on' : '') + '">' + n + '</div>').join('') +
       '</div>' +
@@ -174,17 +178,82 @@
         ? ' · <b style="color:#d6454a;font-weight:500">Delayed, customer has been notified</b>'
         : '') +
       '</p>';
+    if (s.s !== 'done') {
+      const done = document.createElement('button');
+      done.type = 'button';
+      done.className = 'btn';
+      done.style.marginTop = '14px';
+      done.textContent = 'Mark as delivered';
+      done.onclick = () => {
+        s.p = 100;
+        s.s = 'done';
+        kpis();
+        drawTable();
+        drawDetail();
+        window.toast(s.id + ' marked as delivered ✓');
+      };
+      d.appendChild(done);
+    }
     box.appendChild(d);
   }
+  $('order').onchange = () => {
+    order = $('order').value;
+    drawTable();
+  };
+  $('csv').onclick = () => {
+    const cell = (v) => {
+      v = String(v);
+      if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+      return '"' + v.replace(/"/g, '""') + '"';
+    };
+    const lines = [['ID', 'Customer', 'From', 'To', 'Driver', 'Progress %', 'Status']]
+      .concat(ship.map((s) => [s.id, s.c, s.a, s.b, s.d, s.p, label[s.s]]))
+      .map((r) => r.map(cell).join(','));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }));
+    a.download = 'shipments.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.toast('CSV downloaded');
+  };
+  let nextId = 4833;
+  $('new').onclick = () => {
+    $('ns-err').textContent = '';
+    $('ns').showModal();
+  };
+  $('ns-x').onclick = () => $('ns').close();
+  $('ns-form').onsubmit = (e) => {
+    e.preventDefault();
+    const c = $('ns-c').value.trim();
+    if (!c) return ($('ns-err').textContent = 'Please add the customer name.');
+    if ($('ns-a').value === $('ns-b').value) return ($('ns-err').textContent = 'Pick two different places.');
+    const s = { id: 'RL-' + nextId++, c, a: $('ns-a').value, b: $('ns-b').value, d: $('ns-d').value, p: 0, s: 'wait' };
+    ship.push(s);
+    $('ns').close();
+    $('ns-form').reset();
+    kpis();
+    drawTable();
+    window.toast(s.id + ' created');
+    setTimeout(() => {
+      if (s.s !== 'wait') return;
+      s.s = 'transit';
+      s.p = 3;
+      kpis();
+      drawTable();
+      drawDetail();
+      window.toast(s.id + ' picked up by ' + s.d);
+    }, 5000);
+  };
   $('q').oninput = (e) => {
     query = e.target.value.trim().toLowerCase();
     drawTable();
   };
-  document.querySelectorAll('.pill').forEach(
+  document.querySelectorAll('.pill[data-f]').forEach(
     (p) =>
       (p.onclick = () => {
         filter = p.dataset.f;
-        document.querySelectorAll('.pill').forEach((o) => o.setAttribute('aria-pressed', o === p));
+        document.querySelectorAll('.pill[data-f]').forEach((o) => o.setAttribute('aria-pressed', o === p));
         drawTable();
       }),
   );
@@ -230,10 +299,10 @@
     while (f.children.length > 5) f.removeChild(f.lastChild);
   }
   for (let i = 0; i < 4; i++) pushEvent();
-  setInterval(pushEvent, 4500);
+  if (!window.isPreview) setInterval(pushEvent, 4500);
 
   // ----- small live changes: progress creeps forward, clock ticks -----
-  setInterval(() => {
+  if (!window.isPreview) setInterval(() => {
     ship.forEach((s) => {
       if (s.s === 'transit' || s.s === 'late') {
         s.p = Math.min(100, s.p + 1);
@@ -251,6 +320,7 @@
   tick();
   setInterval(tick, 15000);
 
+  if (window.isPreview) $('trucks').ownerSVGElement.pauseAnimations();
   kpis();
   drawTable();
   document.querySelectorAll('.kpi strong').forEach((el) => {

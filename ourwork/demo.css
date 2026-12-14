@@ -269,7 +269,6 @@ body::after {
 .aurora i {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
   opacity: 0.45;
 }
 .aurora i:nth-child(1) {
@@ -414,4 +413,39 @@ body::after {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ===== shared upgrades: hidden fix, sticky "get one" button, popups, small tools ===== */
+[hidden] { display: none !important; }
+.get-one { position: fixed; right: 14px; bottom: 14px; z-index: 95; padding: 12px 20px; border-radius: 99px; font: 500 14.5px var(--fb); text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--bd1), var(--bd2)); border: 1.5px solid rgba(255,255,255,.45); box-shadow: 0 16px 32px -12px rgba(10,20,60,.7); transition: transform .2s; }
+.get-one:hover { transform: translateY(-3px) scale(1.03); }
+body.cart-open .get-one, body:has(dialog[open]) .get-one { display: none; }
+.sheet { border: 0; padding: 26px; border-radius: 24px; width: min(440px, 94vw); max-height: 90vh; overflow: auto; background: var(--surface); color: var(--ink); box-shadow: 0 50px 100px -30px rgba(0,0,0,.6); }
+.sheet[open] { animation: pop .35s cubic-bezier(.3,1.4,.5,1); }
+.sheet::backdrop { background: rgba(10,15,40,.6); backdrop-filter: blur(3px); }
+.sheet h3 { font-size: 26px; margin: 0 0 14px; }
+.sheet form, .sheet .stack { display: grid; gap: 10px; }
+.sheet input, .sheet select, .field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: 400 16px var(--fb); }
+.sheet .acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+.form-err { color: #d6454a; font-size: 14px; }
+.form-err:empty { display: none; }
+.quick { display: inline-block; margin: 0 0 16px; padding: 10px 18px; border-radius: 99px; border: 1.5px dashed var(--blue); background: transparent; color: var(--blue); font: 500 15px var(--fb); cursor: pointer; }
+.quick:hover { background: color-mix(in srgb, var(--blue) 10%, transparent); }
+[data-pick] { cursor: pointer; transition: transform .2s, border-color .2s; }
+[data-pick]:hover { transform: translateX(6px); border-color: var(--blue) !important; }
+@media (max-width: 600px) { .get-one { display: none; } } /* phones: the top bar already has "Start yours", and a floating button covers controls */
+
+/* speed */
+@media (max-width: 760px), (pointer: coarse) {
+  .aurora i { animation: none !important; }
+}
+html.preview *, html.preview *::before, html.preview *::after { animation: none !important; transition: none !important; }
+html.preview .rv { opacity: 1; }
+
+/* phones: let the top bar wrap and stop sideways scrolling */
+html, body { overflow-x: clip; }
+@media (max-width: 600px) {
+  .demo-bar, .demo-bar .r { flex-wrap: wrap; row-gap: 6px; }
+  .demo-bar .r { max-width: 100%; }
+  .tw { max-width: 100%; overflow-x: auto; }
 }

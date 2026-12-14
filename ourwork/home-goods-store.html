@@ -20,6 +20,7 @@
     />
     <link rel="stylesheet" href="demo.css" />
     <link rel="stylesheet" href="home-goods-store.css" />
+    <link rel="stylesheet" href="demo-pro.css" />
   </head>
   <body>
     <div class="demo-bar">
@@ -103,6 +104,14 @@
             <p class="lead" data-rv>
               Everything is in stock and ready to ship. Add to cart and watch the total update.
             </p>
+          </div>
+          <div class="finder">
+            <input class="field" id="find" type="search" placeholder="Search the shop" aria-label="Search products" />
+            <select class="field" id="sort" aria-label="Sort products">
+              <option value="">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select>
           </div>
           <div class="cats" id="cats"></div>
           <div class="grid" id="grid"></div>
@@ -205,7 +214,38 @@
       </div>
     </aside>
 
+    <dialog class="sheet" id="pv" aria-labelledby="pv-name">
+      <div class="stack">
+        <div class="pv-art" id="pv-art"></div>
+        <h3 id="pv-name"></h3>
+        <p id="pv-desc"></p>
+        <div class="acts">
+          <button class="btn ghost" id="pv-x" type="button">Close</button>
+          <button class="btn" id="pv-add" type="button">Add to cart</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="co" aria-label="Checkout">
+      <h3>Checkout · <span id="co-total"></span></h3>
+      <form id="co-form" novalidate>
+        <input id="co-name" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name" />
+        <input id="co-phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel" />
+        <input id="co-addr" type="text" placeholder="Delivery address" aria-label="Delivery address" autocomplete="street-address" />
+        <select id="co-pay" aria-label="Payment method">
+          <option>Cash on delivery</option>
+          <option>Card (demo)</option>
+          <option>Mobile wallet (demo)</option>
+        </select>
+        <div class="form-err" id="co-err" role="alert"></div>
+        <div class="acts">
+          <button class="btn ghost" id="co-x" type="button">Cancel</button>
+          <button class="btn" type="submit">Place order</button>
+        </div>
+      </form>
+    </dialog>
+
     <script src="demo.js"></script>
     <script src="home-goods-store.js"></script>
+    <script src="demo-pro.js"></script>
   </body>
 </html>

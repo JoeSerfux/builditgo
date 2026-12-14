@@ -720,3 +720,14 @@ body.cart-open .drawer {
     padding: 44px 20px;
   }
 }
+
+/* search, favorites, quick view */
+.finder { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 0 auto 16px; max-width: 560px; }
+.finder #find { flex: 1 1 220px; }
+.finder #sort { flex: 0 1 210px; }
+.pic { cursor: zoom-in; }
+.fav { position: absolute; right: 10px; top: 10px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; font-size: 18px; line-height: 1; background: rgba(255,255,255,.9); color: #c9b7ad; }
+.fav[aria-pressed='true'] { color: #e0484d; }
+.pv-art { border-radius: 18px; display: grid; place-items: center; height: 220px; }
+.pv-art svg { width: 170px; height: 170px; }
+#grid .none { grid-column: 1 / -1; text-align: center; color: var(--muted); }

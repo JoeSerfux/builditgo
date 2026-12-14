@@ -20,6 +20,7 @@
     />
     <link rel="stylesheet" href="demo.css" />
     <link rel="stylesheet" href="logistics-dashboard.css" />
+    <link rel="stylesheet" href="demo-pro.css" />
   </head>
   <body>
     <div class="demo-bar">
@@ -155,6 +156,14 @@
           <h3>Shipments</h3>
           <div class="sub">Search, filter, and click any row for details.</div>
           <div class="tools">
+            <button class="btn" id="new" type="button">+ New shipment</button>
+            <button class="pill" id="csv" type="button">⬇ Export CSV</button>
+            <select class="field" id="order" aria-label="Sort shipments" style="width:auto">
+              <option value="">Newest</option>
+              <option value="p">By progress</option>
+              <option value="c">By customer</option>
+              <option value="d">By driver</option>
+            </select>
             <input
               id="q"
               type="search"
@@ -199,7 +208,23 @@
       </main>
     </div>
 
+    <dialog class="sheet" id="ns" aria-label="New shipment">
+      <h3>New shipment</h3>
+      <form id="ns-form" novalidate>
+        <input id="ns-c" type="text" maxlength="40" placeholder="Customer name" aria-label="Customer name" />
+        <label>From <select id="ns-a"><option>Main hub</option><option>Cairo East</option><option>Alexandria</option><option>Giza</option><option>Suez</option><option>Port</option></select></label>
+        <label>To <select id="ns-b"><option>Main hub</option><option>Cairo East</option><option>Alexandria</option><option selected>Giza</option><option>Suez</option><option>Port</option></select></label>
+        <label>Driver <select id="ns-d"><option>Omar K.</option><option>Hany S.</option><option>Salma R.</option><option>Youssef A.</option><option>Mona T.</option></select></label>
+        <div class="form-err" id="ns-err" role="alert"></div>
+        <div class="acts">
+          <button class="btn ghost" id="ns-x" type="button">Cancel</button>
+          <button class="btn" type="submit">Create shipment</button>
+        </div>
+      </form>
+    </dialog>
+
     <script src="demo.js"></script>
     <script src="logistics-dashboard.js"></script>
+    <script src="demo-pro.js"></script>
   </body>
 </html>

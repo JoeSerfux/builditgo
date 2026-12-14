@@ -141,8 +141,8 @@
       st = false;
       const max = document.documentElement.scrollHeight - innerHeight,
         y = scrollY;
-      document.documentElement.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-      document.documentElement.style.setProperty('--scroll', y);
+      // set on the bar only: a variable on <html> restyles the whole page on every frame
+      bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
       if (nav) nav.classList.toggle('scrolled', y > 10);
       let cur = null;
       secs.forEach((s) => {
@@ -161,6 +161,14 @@
       { passive: true },
     );
     onScroll();
+
+    /* pause looping animations while they are off screen */
+    if ('IntersectionObserver' in window) {
+      const idle = new IntersectionObserver((es) =>
+        es.forEach((e) => e.target.classList.toggle('offscreen', !e.isIntersecting)),
+      );
+      $$('.stage, .mq, #plan, .final').forEach((el) => idle.observe(el));
+    }
 
     /* calculator price pops when it changes */
     const price = document.getElementById('price');

@@ -162,7 +162,7 @@
     {
       k: ['mobile', 'android', 'ios', 'iphone', 'flutter', 'react native', 'تطبيق'],
       a: () =>
-        'Yes, we build mobile apps with React Native and Flutter, so one project can run on both Android and iPhone. [[contact]]',
+        'We don’t offer mobile apps right now. We can build a website that works well on phones. [[contact]]',
     },
     {
       k: [
@@ -444,3 +444,9 @@
     if (!root.classList.contains('open') && !root.classList.contains('seen')) tip.classList.add('show');
   }, 6000);
 })();
+
+// hide the "New here?" bubble after 8 seconds
+setTimeout(function () {
+  var tip = document.getElementById('cb-tip');
+  if (tip) tip.style.display = 'none';
+}, 8000);

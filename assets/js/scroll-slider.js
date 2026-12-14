@@ -14,9 +14,9 @@
 
       /* ---------- styles ---------- */
       const css = `
-.ss { position: fixed; right: 16px; top: 50%; z-index: 35; height: min(52vh, 420px); width: 34px; transform: translateY(-50%); display: flex; justify-content: center; user-select: none; -webkit-user-select: none; touch-action: none; opacity: 0; transition: opacity .35s; }
+.ss { position: fixed; right: 16px; top: 50%; z-index: 35; height: min(52vh, 420px); width: 34px; transform: translateY(-50%); display: flex; justify-content: center; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .35s; }
 .ss.ready { opacity: 1; }
-.ss-track { position: relative; width: 34px; height: 100%; cursor: pointer; }
+.ss-track { position: relative; width: 34px; height: 100%; cursor: pointer; touch-action: none; }
 .ss-rail { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 4px; background: var(--line, #265150); overflow: hidden; transition: width .2s, margin-left .2s, box-shadow .2s; }
 .ss:hover .ss-rail, .ss.drag .ss-rail { width: 6px; margin-left: -3px; box-shadow: 0 0 18px -2px color-mix(in srgb, var(--blue, #35d0c0) 55%, transparent); }
 .ss-fill { position: absolute; left: 0; right: 0; top: 0; height: var(--fill, 0px); border-radius: 4px; background: linear-gradient(180deg, var(--brand-1, var(--b1, #22b3a8)), var(--blue, #35d0c0)); }
@@ -44,8 +44,11 @@
 html.ss-on { scrollbar-width: none; }
 html.ss-on::-webkit-scrollbar { display: none; }
 @media (max-width: 760px), (pointer: coarse) {
-  .ss { right: 3px; width: 22px; height: min(42vh, 300px); }
-  .ss-track { width: 22px; }
+  .ss { right: 3px; width: 22px; height: min(42vh, 300px); pointer-events: none; }
+  .ss-track, .ss-dot { pointer-events: none; }
+  .ss-thumb { pointer-events: auto; touch-action: none; }
+  .ss.idle .ss-thumb { pointer-events: none; }
+  .ss-track { width: 22px; touch-action: auto; }
   .ss-rail, .ss:hover .ss-rail, .ss.drag .ss-rail { width: 3px; margin-left: -1.5px; box-shadow: none; }
   .ss-btn, .ss-dot span { display: none; }
   .ss-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-width: 1.5px; }
@@ -150,7 +153,7 @@ html.ss-on::-webkit-scrollbar { display: none; }
       function draw() {
         const p = clamp(scrollY / maxScroll(), 0, 1);
         const y = p * travel();
-        thumb.style.top = y + 'px';
+        thumb.style.translate = '0 ' + y + 'px';
         fill.style.setProperty('--fill', y + thumbH() / 2 + 'px');
         const pct = Math.round(p * 100);
         thumb.setAttribute('aria-valuenow', pct);

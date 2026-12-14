@@ -778,7 +778,7 @@ window.SITE_DATA = {
     required: ['name', 'email', 'message'],
     button: 'Send my idea →',
     sendingText: 'Sending…',
-    successText: 'Thank you! Your idea is in. We’ll reply right away, 24 hours at most.',
+    successText: 'Thank you! Your idea is in. We’ll reply within 24 hours.',
     missingText: 'Please add your name, email, and a short message.',
     errorSuffix: ' You can also email or call us using the details above.',
   },
