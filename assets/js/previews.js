@@ -90,7 +90,7 @@
   track.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   /* autoplay: pauses on hover, focus, touch, drag, or when off screen */
-  if (!reduce) {
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
     var box = document.getElementById('slider');
     ['pointerenter', 'focusin', 'touchstart'].forEach(function (n) { box.addEventListener(n, function () { paused = true; }, { passive: true }); });
     ['pointerleave', 'focusout'].forEach(function (n) { box.addEventListener(n, function () { paused = false; }); });

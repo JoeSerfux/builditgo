@@ -2612,7 +2612,7 @@ details p,
 /* contact panel: bright teal, white text (it was dark text on dark) */
 .final {
   color: #fff;
-  background: linear-gradient(135deg, #1aa39b 0%, #0f7377 55%, #0a4f53 100%);
+  background: linear-gradient(135deg, #12325c 0%, #0b1f3d 55%, #060f20 100%);
   box-shadow: 0 40px 90px -40px rgba(53, 208, 192, 0.55);
 }
 .final::before {
@@ -3459,3 +3459,9 @@ body::before{background:linear-gradient(color-mix(in srgb,var(--blue) 7%,transpa
 .dk{position:absolute;right:14px;top:-13px;padding:5px 12px;border-radius:4px;background:var(--bg);border:1px solid var(--blue);color:var(--blue);font:500 11px var(--font-mono);letter-spacing:.12em;animation:bt .4s both}
 body.warp .nav .logo svg{filter:drop-shadow(0 0 22px var(--blue))}
 #sector{display:none}
+
+/* phones: no side slider or moving stars, plain scrolling */
+@media (pointer: coarse), (max-width: 760px) {
+  .ss, #stars { display: none !important; }
+  html { scroll-behavior: auto; }
+}

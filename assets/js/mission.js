@@ -41,7 +41,7 @@
       for (var i = 0, n = small ? 70 : 150; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random() * 0.9 + 0.1, a: Math.random() * 0.6 + 0.3 });
       kick();
     }
-    function kick() { if (!run) { run = true; requestAnimationFrame(loop); } }
+    function kick() { if (!small && !run) { run = true; requestAnimationFrame(loop); } }
     function loop() {
       px += (tx - px) * 0.06; vel *= 0.92;
       cx.clearRect(0, 0, W, H); cx.fillStyle = cx.strokeStyle = '#cfeaff';
