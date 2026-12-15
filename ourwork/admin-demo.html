@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Store admin panel – add unlimited products</title>
+    <meta name="description" content="Sample project by buildIt: an admin panel where you add unlimited products and see your store update instantly." />
+    <meta name="theme-color" content="#6c4cf5" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%236c4cf5'/%3E%3Cpath d='M12 14h16M12 20h16M12 26h10' stroke='white' stroke-width='3.500' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="demo.css" />
+    <link rel="stylesheet" href="admin-demo.css" />
+    <link rel="stylesheet" href="demo-pro.css" />
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span>This is a sample project built by buildIt. Manage products, keys, orders, reviews and users.</span>
+      <div class="r"><a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a></div>
+    </div>
+    <main class="wrap">
+      <div class="hero"><h1>Add unlimited products from your own admin panel</h1><p>No developer, no limit. Create a product and it shows up in your store straight away.</p></div>
+      <div id="stats"></div><div id="tabs"></div>
+      <div class="split">
+        <section class="panel" aria-label="Admin panel">
+          <div class="ph"><b>Admin panel</b><span id="cnt"></span></div>
+          <form id="f" novalidate>
+            <input id="n" type="text" maxlength="40" placeholder="Product name" aria-label="Product name" />
+            <div class="two"><input id="p" type="number" min="1" step="1" placeholder="Price ($)" aria-label="Price" /><input id="s" type="number" min="0" step="1" placeholder="Stock" aria-label="Stock" /></div>
+            <select id="c" aria-label="Category"><option>Decor</option><option>Kitchen</option><option>Lighting</option><option>Gifts</option></select>
+            <label>Photo <input id="ph" type="file" accept="image/*" /></label>
+            <img id="prev" alt="Photo preview" hidden /><button type="button" id="nophoto" hidden>Remove photo</button>
+            <div class="form-err" id="err" role="alert"></div>
+            <button class="btn" type="submit" id="go">Add product</button><button type="button" id="cancel" hidden>Cancel edit</button>
+          </form>
+          <input id="q" type="search" placeholder="Search…" aria-label="Search" />
+          <div id="extra"></div>
+          <div class="list" id="list"></div>
+        </section>
+        <section aria-label="Your store">
+          <div class="ph store"><b>Your store</b><span>Live preview</span></div>
+          <div class="shop" id="shop"></div>
+        </section>
+      </div>
+      <footer><span>Nest &amp; Co is a sample store</span><span>Admin panels by <a href="../index.html">buildIt</a></span></footer>
+    </main>
+    <script src="demo.js"></script>
+    <script src="admin-demo.js"></script>
+    <script src="demo-pro.js"></script>
+  </body>
+</html>

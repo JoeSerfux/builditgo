@@ -1,26 +1,23 @@
-/* Shared "pro" layer for the sample sites. Uses each demo's own colors (--blue, --rgb ...). */
-.demo-bar{box-shadow:0 10px 34px -14px rgba(var(--rgb),.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.demo-bar::before{content:"LIVE DEMO";display:inline-flex;align-items:center;gap:8px}
-.demo-bar::after{content:"";order:-1;width:8px;height:8px;border-radius:50%;background:#4dffb0;box-shadow:0 0 0 0 rgba(77,255,176,.6);animation:proPing 2s ease-out infinite;flex:none}
-@keyframes proPing{to{box-shadow:0 0 0 9px rgba(77,255,176,0)}}
-.pro-mode{flex:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;width:34px;height:30px;border-radius:99px;cursor:pointer;font-size:15px;line-height:1}
-.pro-mode:hover{background:rgba(255,255,255,.32)}
-/* glow + tilt on cards */
-.pro-spot{position:relative}
-.pro-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(var(--rgb),.16),transparent 70%)}
-.pro-spot:hover::before{opacity:1}
-.pro-tilt{will-change:transform}
-.pro-tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)!important;border-color:var(--blue)!important;box-shadow:0 30px 60px -26px rgba(var(--rgb),.75)!important}
-.pro-tilt.pro-rest{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-/* live activity notices */
-.pro-live{position:fixed;left:14px;bottom:56px;z-index:96;display:flex;align-items:center;gap:10px;max-width:min(320px,calc(100vw - 28px));padding:11px 16px;border-radius:14px;font:500 13.5px/1.35 var(--fb);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);box-shadow:0 20px 44px -18px rgba(0,0,0,.55);transform:translateY(20px);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
-.pro-live.on{transform:none;opacity:1}
-.pro-live i{flex:none;width:9px;height:9px;border-radius:50%;background:#3ac98a;box-shadow:0 0 10px #3ac98a}
-.pro-live small{display:block;color:var(--muted);font-size:12px}
-@media (max-width:600px){.pro-live{display:none}}
+/* Shared finish for all sample sites: flat colour, clear type, no decoration. Uses each demo's own colours. */
+body{background:var(--bg)!important;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fh)!important;letter-spacing:-.015em;line-height:1.12;text-wrap:balance}
+h1 *,h2 *{color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor}
+p{text-wrap:pretty}
+section{padding-block:clamp(48px,7vw,96px)}
+section+section{border-top:1px solid var(--line)}
+.card,.prod,.home,.perk,.kpi,.panel,.box,.step,.sp{border-radius:8px!important;border-width:1px!important;box-shadow:none!important}
+.btn,.pill{border-radius:6px!important;box-shadow:none!important;background-image:none!important}
+.btn:not(.ghost){background-color:var(--blue);border-color:var(--blue);color:var(--onblue)}
+input,select,textarea{border-radius:6px!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.demo-bar{background:var(--surface)!important;color:var(--ink)!important;border-bottom:1px solid var(--line);box-shadow:none}
+.demo-bar a{color:var(--ink)!important}
+.pro-mode{flex:none;border:1px solid var(--line);background:none;color:var(--ink);width:34px;height:30px;border-radius:6px;cursor:pointer}
 /* night mode */
 html.night{--bg:#0a0f1c;--surface:#121a2e;--ink:#eaf0ff;--muted:#97a4c4;--line:#273453;color-scheme:dark}
 html.night .hl-word{color:#14213d}
 html.night .btn.ghost{color:var(--ink)}
 html.night .sheet input,html.night .sheet select{background:var(--bg)}
-@media (prefers-reduced-motion:reduce){.pro-tilt:hover{transform:none!important}.demo-bar::after{animation:none}}
+/* no glows, dot grids or floating stickers */
+.aurora{display:none!important}
+html body,html body::before,html body::after,.hero,.hero::before,.hero::after{background-image:none!important}

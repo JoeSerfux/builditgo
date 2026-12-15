@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" role="img" aria-label="Illustration of a web developer at a laptop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a2b"/><stop offset="1" stop-color="#04090f"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2236"/><stop offset="1" stop-color="#081523"/></linearGradient>
+  </defs>
+  <rect width="440" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="340" cy="60" r="90" fill="#4fd8ff" opacity=".08"/>
+  <!-- window glow -->
+  <rect x="300" y="34" width="100" height="70" rx="8" fill="#0d2236" stroke="#183049"/><path d="M350 34v70M300 69h100" stroke="#183049"/>
+  <!-- desk -->
+  <rect x="0" y="238" width="440" height="82" fill="#0a1522"/><rect x="0" y="236" width="440" height="6" fill="#183049"/>
+  <!-- person (from behind, hoodie) -->
+  <path d="M70 238c0-52 22-84 62-92l-8 92z" fill="#1c3550"/>
+  <path d="M96 150c-34 8-50 40-50 88h150c0-48-16-80-50-88z" fill="#24435f"/>
+  <circle cx="121" cy="112" r="30" fill="#e0b48f"/>
+  <path d="M91 108c2-26 20-36 38-34 18 2 30 16 28 34-8-12-18-16-30-16s-26 4-36 16z" fill="#1b1410"/>
+  <path d="M88 112a33 33 0 0166 0" fill="none" stroke="#4fd8ff" stroke-width="6" stroke-linecap="round"/><rect x="80" y="108" width="12" height="22" rx="6" fill="#4fd8ff"/><rect x="150" y="108" width="12" height="22" rx="6" fill="#4fd8ff"/>
+  <!-- arm to laptop -->
+  <path d="M170 176c24 6 40 20 56 34l-8 14c-24-8-46-18-62-28z" fill="#24435f"/><circle cx="226" cy="214" r="8" fill="#e0b48f"/>
+  <!-- laptop -->
+  <path d="M218 150h150l10 82H208z" fill="#16283b"/>
+  <rect x="226" y="156" width="134" height="68" rx="4" fill="url(#scr)" stroke="#2a4a68"/>
+  <g stroke-linecap="round" stroke-width="4"><path d="M236 170h40" stroke="#4fd8ff"/><path d="M282 170h28" stroke="#7c8cff"/><path d="M246 182h56" stroke="#4dffb0"/><path d="M246 194h34" stroke="#4fd8ff"/><path d="M286 194h44" stroke="#ffb347"/><path d="M236 206h30" stroke="#7c8cff"/></g>
+  <path d="M196 232h200l-8 8H204z" fill="#2a4a68"/>
+  <!-- mug + plant -->
+  <rect x="396" y="214" width="22" height="24" rx="4" fill="#4fd8ff" opacity=".85"/><path d="M418 220h6a6 6 0 010 12h-6" fill="none" stroke="#4fd8ff" stroke-width="3"/>
+  <path d="M30 238v-26M30 214c-14-4-18-16-14-26 12 2 18 12 14 26zM30 214c14-4 18-16 14-26-12 2-18 12-14 26z" fill="#4dffb0" opacity=".75"/><rect x="18" y="228" width="24" height="12" rx="3" fill="#183049"/>
+</svg>

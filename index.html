@@ -15,6 +15,9 @@
     />
     <meta name="theme-color" content="#03060c" />
     <meta name="color-scheme" content="dark" />
+    <link rel="alternate" hreflang="ar" href="https://buildit.is-a.software/?lang=ar" />
+    <link rel="alternate" hreflang="en" href="https://buildit.is-a.software/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"buildIt","url":"https://buildit.is-a.software/","description":"buildIt builds websites, online stores, booking systems, Discord bots and desktop programs for companies, with weekly demos and full code ownership.","areaServed":"Worldwide","serviceType":["Website development","Online store development","Booking systems","Discord bots","Desktop software"],"availableLanguage":["English","Arabic"]}</script>
     <link rel="canonical" href="https://buildit.is-a.software/" />
     <meta property="og:title" content="buildIt – build your company, leave the coding to us" />
     <meta
@@ -41,8 +44,10 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="assets/css/extras.css" />
     <link rel="stylesheet" href="assets/css/index.css" />
     <script src="assets/js/scroll-slider.js" defer></script>
+    <script src="assets/js/lang.js"></script>
   </head>
   <body>
     <canvas id="stars" aria-hidden="true"></canvas>
@@ -77,7 +82,7 @@
         </div>
         <nav id="menu" aria-label="Main menu">
           <a href="#services">Services</a><a href="#plan">Plan your build</a><a href="pricing.html">Pricing</a><a href="#process">Process</a
-          ><a href="#work">Work</a><a href="#faq">Questions</a>
+          ><a href="#work">Work</a><a href="#about">About</a><a href="#faq">Questions</a><a data-lang-toggle href="?lang=ar" lang="ar">العربية</a>
           <span class="msep" aria-hidden="true"></span>
           <a class="acct" href="account.html">Log in</a>
           <a class="acct" href="account.html#signup">Create account</a>
@@ -89,7 +94,7 @@
       <div class="wrap" id="top">
         <div class="hero">
           <div>
-            <div class="eyebrow"><i></i><span>Welcome</span></div>
+            <div class="eyebrow"><i></i><span>Websites, stores, bots and software</span></div>
             <h1>Build your company. <span>Leave the coding</span> to us.</h1>
             <p>
               You focus on growing your business. We design, develop, and look after your website, store,
@@ -117,7 +122,7 @@
               </ul>
             </div>
             <div class="co-foot"><div>QUOTE<b>Before code</b></div><div>DEMOS<b>Every week</b></div><div>CODE<b>Yours</b></div></div>
-            <button class="btn launch" id="launch" type="button">Start launch countdown</button>
+            
           </div>
         </div>
       </div>
@@ -157,7 +162,7 @@
                 </svg>
               </div>
               <h3>Online stores</h3>
-              <p>Products, payments, and orders you can manage yourself, without a developer.</p>
+              <p>Add unlimited products from your own admin panel, take payments, and manage orders without a developer.</p>
             </div>
             <div class="card">
               <div class="ico">
@@ -306,6 +311,18 @@
               <p>Tickets, server management, or anything you need. Try a sample live.</p>
               <span class="tag">Discord bot</span><span class="view">Open the demo →</span></a
             >
+            <a class="card work-link" href="ourwork/game-store.html"
+              ><div class="shot"><iframe data-src="ourwork/game-store.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+              <h3>Game cheats store</h3>
+              <p>Plans, live status and instant key delivery for servers and sellers.</p>
+              <span class="tag">Online store</span><span class="view">Open the demo →</span></a
+            >
+          <a class="card work-link" href="ourwork/admin-demo.html"
+              ><div class="shot"><iframe data-src="ourwork/admin-demo.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+              <h3>Store admin panel</h3>
+              <p>Add unlimited products and watch your store update.</p>
+              <span class="tag">Admin panel</span><span class="view">Open the demo →</span></a
+            >
           </div>
           <div class="ctrl">
             <button class="sbtn" id="prev" type="button" aria-label="Previous sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -313,6 +330,28 @@
             <button class="sbtn" id="next" type="button" aria-label="Next sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
+        </div>
+      </section>
+      <section id="about" class="flush about">
+        <div class="wrap">
+          <div class="abt">
+            <div>
+              <h2>Hi, I’m Youssef. I build it, you talk to me.</h2>
+              <p>
+                buildIt is a small studio run by Youssef Ashraf. You deal with the person who builds your
+                project, not a sales desk. I quote before I write code, show you a demo every week, and hand
+                you the code when you pay.
+              </p>
+              <ul>
+                <li>Message me directly and get a reply within 24 hours</li>
+                <li>One clear price, with the half-now, half-on-delivery split</li>
+                <li>Your code is yours, and I host it only if you want me to</li>
+              </ul>
+            </div>
+            <img src="assets/dev.svg" alt="Illustration of a web developer at a laptop" width="440" height="320" loading="lazy" />
+          </div>
+          <!-- When you have a client: add one real quote here, for example:
+          <figure><blockquote>"..."</blockquote><figcaption>Client name, business</figcaption></figure> -->
         </div>
       </section>
       <section id="faq" class="flush">
@@ -364,6 +403,7 @@
                 <a href="mailto:support@buildit.indevs.in"><b>Email</b> support@buildit.indevs.in</a
                 ><a href="tel:+201010569441"><b>Phone</b> +201010569441</a>
               </div>
+              <div class="chans" data-contact></div>
             </div>
             <div class="fm">
               <span class="stamp">Reply within 24h</span>
@@ -409,6 +449,7 @@
                   <button type="button" class="pill" aria-pressed="false">Website</button
                   ><button type="button" class="pill" aria-pressed="false">Online store</button
                   ><button type="button" class="pill" aria-pressed="false">Discord bot</button
+                  ><button type="button" class="pill" aria-pressed="false">Game cheats store</button
                   ><button type="button" class="pill" aria-pressed="false">Booking system</button
                   ><button type="button" class="pill" aria-pressed="false">Desktop program</button
                   ><button type="button" class="pill" aria-pressed="false">Something else</button>
@@ -496,6 +537,7 @@
     <script src="assets/supabase-config.js"></script>
     <script src="assets/js/planner.js"></script>
     <script src="assets/js/forms-pills.js"></script>
+    <script src="assets/js/contact-links.js"></script>
     <script src="assets/js/chat.js"></script>
     <script src="assets/js/effects.js"></script>
     <script src="assets/js/menu.js"></script>

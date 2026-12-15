@@ -1,0 +1,4 @@
+body{background:#060b14;color:#e8f0ff;font-family:system-ui;max-width:900px;margin:auto;padding:16px}a{color:#4fd8ff}
+input,select,textarea,button{font:inherit;padding:9px;margin:4px;border-radius:8px;border:1px solid #2a3a55;background:#0d1626;color:inherit}
+button{cursor:pointer}button.on{background:#4fd8ff;color:#000}.row,.stat{border:1px solid #2a3a55;border-radius:10px;padding:10px;margin:8px 0}
+#stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:120px}

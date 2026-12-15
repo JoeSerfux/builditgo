@@ -1,91 +1,29 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Skyline Homes – find your next home</title>
-    <meta name="description" content="Sample project by buildIt: a real estate website with search, filters, favorites, a payment calculator and viewing requests." />
-    <meta name="theme-color" content="#1d3b6f" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231d3b6f'/%3E%3Cpath d='M8 21l12-10 12 10M12 19v11h16V19' stroke='%23f3d9a0' stroke-width='3.5' fill='none'/%3E%3C/svg%3E" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="demo.css" />
-    <link rel="stylesheet" href="real-estate.css" />
-    <link rel="stylesheet" href="demo-pro.css" />
-  </head>
-  <body>
-    <div class="demo-bar">
-      <span>This is a sample project built by buildIt. Search, save homes and request a viewing, it all works.</span>
-      <div class="r"><a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a></div>
-    </div>
-    <div class="nav"><div class="wrap">
-      <a class="logo" href="#top">Skyline<b>Homes</b></a>
-      <a class="btn" href="#homes">Browse homes</a>
-    </div></div>
-
-    <main id="top">
-      <div class="wrap hero">
-        <p class="eyebrow enter">Apartments · Villas · Studios</p>
-        <h1 class="enter" style="--rd: 0.1s">Find a home you will <span class="hl-word shim">love.</span></h1>
-        <p class="lead enter" style="--rd: 0.2s">Filter by what matters, save your favorites and book a viewing in one tap.</p>
-        <div class="search enter" style="--rd: 0.3s">
-          <label>Type<select id="f-type"><option value="all">Any type</option><option>Apartment</option><option>Villa</option><option>Studio</option></select></label>
-          <label>Bedrooms<select id="f-beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
-          <label><span id="f-priceLbl">Any price</span><input id="f-price" type="range" min="2000000" max="13000000" step="250000" value="13000000" /></label>
-          <button class="btn" id="go" type="button">Show homes</button>
-        </div>
-      </div>
-
-      <section id="homes"><div class="wrap">
-        <div class="bar">
-          <h2 id="count">Homes</h2>
-          <div class="tools">
-            <button class="pill" id="favBtn" type="button" aria-pressed="false">♥ Saved (0)</button>
-            <select class="field" id="f-sort" aria-label="Sort"><option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="big">Largest first</option></select>
-          </div>
-        </div>
-        <div class="grid" id="grid"></div>
-      </div></section>
-
-      <section class="dark"><div class="wrap">
-        <h2 data-rv>Why people choose Skyline</h2>
-        <div class="perks">
-          <div data-rv><strong data-count="850" data-suf="+">0</strong><span>Homes sold</span></div>
-          <div data-rv><strong data-count="14" data-suf=" days">0</strong><span>Average time to sell</span></div>
-          <div data-rv><strong data-count="4.9" data-dec="1" data-suf="/5">0</strong><span>Client rating</span></div>
-        </div>
-      </div></section>
-    </main>
-    <div class="wrap"><footer>
-      <span>© 2026 Skyline Homes (a fictional agency) · Sat – Thu, 10 AM – 7 PM</span>
-      <span>Real estate website by <a href="../index.html">buildIt</a></span>
-    </footer></div>
-
-    <dialog class="sheet home-sheet" id="dlg" aria-labelledby="m-title">
-      <div class="pic" id="m-art"></div>
-      <h3 id="m-title"></h3>
-      <p class="loc" id="m-loc"></p>
-      <div class="pr" id="m-price"></div>
-      <p id="m-desc"></p>
-      <div class="stack calc">
-        <b>Monthly payment</b>
-        <label><span id="c-downLbl"></span><input id="c-down" type="range" min="10" max="50" step="5" value="20" /></label>
-        <label>Years<select id="c-years"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
-        <div class="pr" id="c-out"></div>
-        <small>Example only, using a 16% yearly rate.</small>
-      </div>
-      <form id="book-form" novalidate>
-        <b>Book a viewing</b>
-        <input id="b-name" placeholder="Your name" autocomplete="name" />
-        <input id="b-phone" type="tel" placeholder="Phone or WhatsApp" autocomplete="tel" />
-        <select id="b-day" aria-label="Day"></select>
-        <button class="btn" type="submit">Request viewing</button>
-        <div class="form-err" id="m-err" role="alert"></div>
-      </form>
-      <p id="ok-line" hidden></p>
-      <div class="acts"><button class="btn ghost" id="m-close" type="button">Close</button></div>
-    </dialog>
-    <script src="demo.js"></script>
-    <script src="real-estate.js"></script>
-    <script src="demo-pro.js"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkylineHomes – homes in Cairo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="real-estate.css"></head>
+<body>
+<header><a class="logo" href="#top">SkylineHomes</a><nav><a href="../index.html#work">Back to buildIt</a><button id="savedBtn" type="button">Saved (0)</button></nav></header>
+<main id="top">
+<section class="hero"><h1>Find your next home in Cairo</h1><p>Search by area, compare side by side and see the monthly cost before you call.</p>
+<input id="q" type="search" placeholder="Try Maadi, villa or garden" aria-label="Search homes"><small>Sample project by buildIt. Homes and prices are made up.</small><div id="sky"></div></section>
+<h2>Explore by area</h2><div id="areas"></div>
+<div class="filters">
+<select id="type" aria-label="Type"><option value="">Any type</option><option>Apartment</option><option>Villa</option><option>Studio</option></select>
+<select id="beds" aria-label="Bedrooms"><option value="0">Any bedrooms</option><option value="2">2 or more</option><option value="3">3 or more</option></select>
+<label>Up to <b id="maxv"></b><input id="max" type="range" min="50000" max="600000" step="10000" value="600000"></label>
+<select id="sort" aria-label="Sort"><option value="">Newest</option><option value="low">Cheapest first</option><option value="big">Biggest first</option></select>
+</div>
+<p id="count" role="status"></p>
+<div class="split"><div id="list"></div><aside><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Map of homes"></svg></aside></div>
+<h2>What is your home worth?</h2><div class="filters"><select id="ea" aria-label="Area"></select><label>Size in m² <input id="em" type="number" min="30" max="1000" value="120"></label><output id="est"></output></div><p>A rough guess from the sample listings above, not a valuation.</p>
+</main>
+<div id="bar" hidden><span id="barText"></span><button id="cmp" type="button">Compare</button><button id="clear" type="button">Clear</button></div>
+<dialog id="cd"><button id="cx" type="button">Close</button><h2>Side by side</h2><div id="table"></div></dialog>
+<dialog id="d"><button id="x" type="button">Close</button><div id="art"></div><h2 id="dn"></h2><p id="dd"></p>
+<h3>Floor plan</h3><div id="plan"></div><h3>Monthly payment</h3>
+<label>Down payment <b id="downv"></b><input id="down" type="range" min="10" max="70" step="5" value="20"></label>
+<label>Years <b id="yrv"></b><input id="yr" type="range" min="1" max="20" value="10"></label>
+<output id="pay"></output><small>Estimate at 12% yearly interest. Not an offer.</small>
+<h3>Book a viewing</h3>
+<form id="f"><input id="who" required placeholder="Your name"><input id="tel" required type="tel" placeholder="Phone number"><input id="when" required type="date"><button>Book viewing</button><p id="ok" role="status"></p></form></dialog>
+<script src="real-estate.js"></script></body></html>

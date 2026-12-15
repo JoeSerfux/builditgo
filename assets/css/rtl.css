@@ -1,0 +1,8 @@
+/* Right-to-left layout for the Arabic homepage (loaded only when lang=ar). */
+html[dir=rtl] *{font-family:'Cairo',system-ui,sans-serif!important;letter-spacing:0!important}
+html[dir=rtl] body{line-height:1.75}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.3}
+html[dir=rtl] .track,html[dir=rtl] .mq>div{direction:ltr}
+html[dir=rtl] .track>.card{direction:rtl}
+html[dir=rtl] .logo,html[dir=rtl] .navr .logo{direction:ltr}
+html[dir=rtl] .cinfo a,html[dir=rtl] a[href^="mailto"],html[dir=rtl] a[href^="tel"]{direction:ltr;unicode-bidi:plaintext}
