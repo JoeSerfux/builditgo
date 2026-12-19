@@ -6,7 +6,7 @@
   var D = {
  "Included. Home, about, services, contact and one more": "داخل: الرئيسية وعنّا والخدمات والتواصل وصفحة كمان",
  "Included. Right-to-left layout": "داخل، من اليمين للشمال",
- "+$40. A language switch on every page": "+40$، زرار لغة في كل صفحة",
+ "+$20. A language switch on every page": "+20$، زرار لغة في كل صفحة",
  "Logo and color touch-up": "ظبط اللوجو والألوان",
  "We tidy your brand look": "بنظبطلك شكل البراند",
  "SEO setup": "تظبيط جوجل (SEO)",
@@ -32,7 +32,7 @@
  "Cash on delivery only": "دفع عند الاستلام بس",
  "Cards (Stripe or Paymob)": "فيزا (Stripe أو Paymob)",
  "Cards, wallets and Fawry": "فيزا ومحافظ وفوري",
- "+$130. Vodafone Cash and similar": "+130$، فودافون كاش وأخواتها",
+ "+$30. Vodafone Cash and similar": "+30$، فودافون كاش وأخواتها",
  "Coupons and offers": "كوبونات وعروض",
  "Order history and saved details": "الطلبات القديمة والبيانات المحفوظة",
  "Shipping zones and rates": "مناطق وأسعار الشحن",
