@@ -17,25 +17,25 @@
 
 /* ---------- 1. COLORS AND FONTS ---------- */
 :root {
-  --bg: #061211;
-  --surface: #0f2726;
+  --bg: #04050d;
+  --surface: #0b1024;
   --surface-2: #0b1d1c;
-  --ink: #eefcf8;
-  --muted: #aacdc6;
-  --line: #265150;
-  --blue: #35d0c0;
-  --onblue: #04201f;
-  --sun: #ffcb9a;
+  --ink: #e9efff;
+  --muted: #9aa8c7;
+  --line: #262b4a;
+  --blue: #a98bff;
+  --onblue: #0a0620;
+  --sun: #c4b8ff;
   --brand-1: #22b3a8;
-  --brand-2: #116466;
-  --brand-deep-1: #116466;
+  --brand-2: #3a2a8a;
+  --brand-deep-1: #3a2a8a;
   --brand-deep-2: #072f30;
   --danger: #ff8f8f;
   --ok: #6fe3a4;
 
-  --font-heading: 'Chakra Petch', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-heading: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 
   color-scheme: dark;
 }

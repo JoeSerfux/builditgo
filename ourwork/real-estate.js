@@ -21,14 +21,26 @@
 
   function art(h) {
     if (h.img) return `<img src="${h.img}" alt="${h.n}">`;
-    const win = (x, y) => rect(x, y, 18, 20, '#ffd98a') + rect(x + 8, y, 2, 20, h.c);
-    let body;
-    if (h.t === 'Villa') body = rect(40, 78, 120, 54, h.c) + rect(70, 50, 70, 30, h.c) + rect(34, 74, 132, 6, '#f2eee6') + rect(64, 46, 82, 6, '#f2eee6') + win(52, 92) + win(130, 92) + win(82, 56) + win(110, 56) + rect(90, 102, 20, 30, '#2b2f3a');
-    else {
-      body = rect(58, 24, 84, 108, h.c) + rect(142, 56, 30, 76, h.c) + rect(54, 20, 92, 6, '#f2eee6') + rect(90, 110, 20, 22, '#2b2f3a');
-      [34, 60, 86].forEach((y) => (body += win(68, y) + win(91, y) + win(114, y) + rect(64, y + 22, 72, 3, '#f2eee6')));
+    const g = 'g' + h.id, lit = (n) => ((n * 2654435761) >>> 0) % 100 < 46;
+    const glass = (x, y, w, t, n) => rect(x, y, w, t, lit(n + h.id * 7) ? '#ffd58a' : '#2b3c5e');
+    let far = '';
+    [[0, 70, 22], [20, 50, 18], [40, 78, 20], [140, 60, 24], [165, 82, 20], [182, 54, 18]].forEach(([x, t, w]) => (far += rect(x, 132 - t, w, t, '#0f1a33', 0).replace('/>', ' opacity=".55"/>')));
+    let b = '';
+    if (h.t === 'Villa') {
+      b += rect(24, 92, 128, 40, `url(#${g}w)`) + rect(52, 64, 112, 30, '#e9ecef') + rect(46, 60, 124, 5, '#20262e') + rect(18, 88, 140, 5, '#20262e');
+      for (let i = 0; i < 4; i++) b += glass(60 + i * 26, 70, 20, 18, i) + glass(32 + i * 28, 99, 22, 26, i + 9);
+      b += rect(158, 120, 36, 12, '#4fc3e8') + rect(158, 120, 36, 2, '#a6e3f5');
+    } else if (h.t === 'Studio') {
+      b += rect(70, 34, 60, 98, `url(#${g}w)`) + rect(66, 30, 68, 5, '#20262e');
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) b += glass(76 + c * 18, 42 + r * 15, 13, 10, r * 3 + c);
+      b += rect(30, 78, 36, 54, '#c9ced6') + rect(134, 92, 34, 40, '#d7dbe1');
+    } else {
+      b += rect(54, 24, 92, 108, `url(#${g}w)`) + rect(50, 20, 100, 5, '#20262e') + rect(146, 52, 32, 80, '#c9ced6');
+      for (let r = 0; r < 7; r++) { b += rect(54, 38 + r * 14, 92, 2, '#8a929e'); for (let c = 0; c < 5; c++) b += glass(60 + c * 17, 28 + r * 14, 12, 9, r * 5 + c); }
+      for (let r = 0; r < 5; r++) b += glass(152, 58 + r * 14, 20, 9, r + 40);
     }
-    return `<svg viewBox="0 0 200 150" aria-hidden="true">${rect(0, 0, 200, 150, '#1d2b4f')}${rect(0, 70, 200, 62, '#40507a')}<circle cx="170" cy="28" r="11" fill="#f6e7b0"/>${body}${tree(24)}${tree(182)}${rect(0, 132, 200, 18, '#22382f')}</svg>`;
+    const tr = (x) => rect(x - 1.5, 118, 3, 14, '#2a1f18') + `<circle cx="${x}" cy="114" r="10" fill="#1e4d3b"/><circle cx="${x + 4}" cy="110" r="7" fill="#2a6a50"/>`;
+    return `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c36"/><stop offset=".55" stop-color="${h.c}"/><stop offset="1" stop-color="#ffc58f"/></linearGradient><linearGradient id="${g}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset="1" stop-color="#bfc5ce"/></linearGradient></defs>${rect(0, 0, 200, 150, `url(#${g}s)`)}<circle cx="168" cy="34" r="14" fill="#fff3d6" opacity=".9"/>${far}${b}${tr(14)}${tr(190)}${rect(0, 132, 200, 18, '#0d1a2b')}${rect(0, 132, 200, 2, '#ffffff22')}</svg>`;
   }
   function plan(h) {
     const rooms = [['Living room', 0, 0, 180, 120], ['Kitchen', 180, 0, 120, 70], ['Bathroom', 180, 70, 120, 50]];
@@ -73,7 +85,7 @@
       c.querySelector('.acts').append(b);
       $('list').append(c);
     });
-    $('map').innerHTML = '<path d="M190 0C150 90 215 150 185 230S170 340 200 400" fill="none" stroke="#a9cfdc" stroke-width="20"/>' +
+    $('map').innerHTML = '<path d="M190 0C150 90 215 150 185 230S170 340 200 400" fill="none" stroke="#b9d3e3" stroke-width="26" stroke-linecap="round"/><path d="M0 120H400M0 250H400M110 0V400M290 0V400" stroke="#0a142412" stroke-width="1"/>' +
       list.map((h) => `<g class="pin" data-id="${h.id}" tabindex="0"><circle cx="${h.x}" cy="${h.y}" r="10"/><text x="${h.x}" y="${h.y + 28}" text-anchor="middle">${h.a}</text></g>`).join('');
     document.querySelectorAll('.pin').forEach((p) => {
       p.onclick = () => open(homes[p.dataset.id]);
@@ -114,7 +126,7 @@
   });
   const estimate = () => { const h = homes[$('ea').value], v = (h.p / h.m) * $('em').value; $('est').textContent = money(v * 0.9) + ' to ' + money(v * 1.1); };
   $('ea').oninput = $('em').oninput = estimate;
-  $('sky').innerHTML = '<svg viewBox="0 0 600 90" preserveAspectRatio="none">' + [40, 65, 30, 80, 50, 72, 38, 60, 85, 45, 68, 35].map((t, i) => rect(i * 50 + 4, 90 - t, 42, t, '#31436f') + rect(i * 50 + 14, 100 - t, 6, 8, '#ffd98a') + rect(i * 50 + 30, 112 - t, 6, 8, '#ffd98a')).join('') + '</svg>';
+  $('sky').innerHTML = (() => { let o = '<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">', n = 0; const r = () => (((++n) * 2654435761) >>> 0) / 4294967296; [[.35, '#1b2c50', 150, 60], [.6, '#122040', 110, 56], [1, '#0a1424', 80, 46]].forEach(([op, c, mh, w], L) => { let x = -10; while (x < 1210) { const bw = w * (.7 + r() * .9), bh = mh * (.45 + r() * .9) + L * 10; o += `<rect x="${x}" y="${260 - bh}" width="${bw}" height="${bh}" fill="${c}"/>`; if (L > 0) for (let wy = 260 - bh + 10; wy < 250; wy += 14) for (let wx = x + 6; wx < x + bw - 8; wx += 11) if (r() < .28) o += `<rect x="${wx}" y="${wy}" width="4" height="6" fill="#ffd58a" opacity="${(.5 + r() * .5).toFixed(2)}"/>`; x += bw + 2 + r() * 6; } }); return o + '</svg>'; })();
   estimate();
   draw();
 })();

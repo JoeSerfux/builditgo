@@ -2,18 +2,18 @@
 
 /* THEME: this demo's own colors and fonts */
 :root {
-  --rgb: 255, 122, 26;
+  --rgb: 255,212,0;
   --bg: #0b1020;
   --surface: #141b33;
   --ink: #e9eeff;
   --muted: #8f9cc4;
   --line: #26325a;
-  --blue: #ff7a1a;
-  --onblue: #1b0e00;
-  --sun: #ffc38a;
+  --blue: #ffd400;
+  --onblue: #111;
+  --sun: #fff08a;
   --dark: #151d42;
-  --b1: #ffb36b;
-  --b2: #ff6a00;
+  --b1: #ffe34d;
+  --b2: #e0b800;
   --bd1: #2a3670;
   --bd2: #121a3d;
   --fh: 'Space Grotesk', system-ui, sans-serif;
@@ -24,15 +24,15 @@
   opacity: 0.17;
 }
 .kpi:nth-child(1) {
-  background: linear-gradient(150deg, #ffa047, #ff6a00) !important;
-  color: #1b0e00 !important;
+  background: linear-gradient(150deg, #ffe34d, #e0b800) !important;
+  color: #111 !important;
 }
 .kpi:nth-child(1) small,
 .kpi:nth-child(1) em {
   color: #4a2200 !important;
 }
 .side {
-  background: linear-gradient(170deg, #1c2556, #0d1332);
+  background: linear-gradient(170deg, #1a2b22, #0d1813);
 }
 .map {
   background: #0e1530;
@@ -340,7 +340,7 @@
   color: var(--ink);
 }
 .bars div.today i {
-  background: linear-gradient(180deg, #8fa3ff, var(--bd2));
+  background: linear-gradient(180deg, #86efac, var(--bd2));
 }
 .on-time {
   display: flex;

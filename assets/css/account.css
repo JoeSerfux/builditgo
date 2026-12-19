@@ -1,17 +1,17 @@
 /* Styles for account.html. Colors are at the top (:root). */
 
 :root {
-  --bg: #061211;
-  --surface: #0f2726;
-  --ink: #eefcf8;
-  --muted: #aacdc6;
-  --line: #265150;
-  --blue: #35d0c0;
-  --onblue: #04201f;
-  --sun: #ffcb9a;
+  --bg: #04050d;
+  --surface: #0b1024;
+  --ink: #e9efff;
+  --muted: #9aa8c7;
+  --line: #262b4a;
+  --blue: #a98bff;
+  --onblue: #0a0620;
+  --sun: #c4b8ff;
   --bad: #ff9a9a;
-  --fh: 'Chakra Petch', 'IBM Plex Sans', system-ui, sans-serif;
-  --fb: 'IBM Plex Sans', system-ui, sans-serif;
+  --fh: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --fb: 'Barlow', system-ui, sans-serif;
   color-scheme: dark;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);

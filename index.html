@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <head>
+  <head><script>try{var t=+localStorage.getItem("bi_welcome_t")||0;if(sessionStorage.getItem("bi_welcome")||Date.now()-t<864e5)document.documentElement.classList.add("w-seen")}catch(e){}</script><style>html.w-seen #welcome{display:none!important}html.w-seen.w-lock{overflow:auto!important}</style>
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -8,16 +8,16 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>buildIt – mission control for your business</title>
+    <title>buildIt – build your company, leave the coding to us</title>
     <meta
       name="description"
       content="buildIt builds websites, online stores, booking systems, Discord bots, and desktop programs for companies. Leave the coding to us."
     />
-    <meta name="theme-color" content="#03060c" />
+    <meta name="theme-color" content="#04050d" />
     <meta name="color-scheme" content="dark" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"buildIt","url":"https://buildit.is-a.software/","description":"buildIt builds websites, online stores, booking systems, Discord bots and desktop programs for companies, with weekly demos and full code ownership.","areaServed":"Worldwide","serviceType":["Website development","Online store development","Booking systems","Discord bots","Desktop software"],"availableLanguage":["English","Arabic"]}</script>
     <link rel="alternate" hreflang="ar" href="https://buildit.is-a.software/?lang=ar" />
     <link rel="alternate" hreflang="en" href="https://buildit.is-a.software/" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"buildIt","url":"https://buildit.is-a.software/","description":"buildIt builds websites, online stores, booking systems, Discord bots and desktop programs for companies, with weekly demos and full code ownership.","areaServed":"Worldwide","serviceType":["Website development","Online store development","Booking systems","Discord bots","Desktop software"],"availableLanguage":["English","Arabic"]}</script>
     <link rel="canonical" href="https://buildit.is-a.software/" />
     <meta property="og:title" content="buildIt – build your company, leave the coding to us" />
     <meta
@@ -36,22 +36,33 @@
     <meta name="twitter:title" content="buildIt – build your company, leave the coding to us" />
     <meta name="twitter:description" content="Websites, online stores, booking systems, bots, and software for growing companies. Get a custom quote." />
     <meta name="twitter:image" content="https://buildit.is-a.software/og-image.png" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%2304101c' stroke='%234fd8ff' stroke-width='3'/%3E%3Crect x='14.500' y='10.500' width='4.600' height='19' rx='2.300' fill='white'/%3E%3Ccircle cx='22.500' cy='23.500' r='5' fill='none' stroke='white' stroke-width='3.600'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%2304101c' stroke='%23a98bff' stroke-width='3'/%3E%3Crect x='14.500' y='10.500' width='4.600' height='19' rx='2.300' fill='white'/%3E%3Ccircle cx='22.500' cy='23.500' r='5' fill='none' stroke='white' stroke-width='3.600'/%3E%3C/svg%3E" />
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/extras.css" />
     <link rel="stylesheet" href="assets/css/index.css" />
-    <script src="assets/js/scroll-slider.js" defer></script>
     <script src="assets/js/lang.js"></script>
   </head>
   <body>
-    <canvas id="stars" aria-hidden="true"></canvas>
+    <canvas id="space" aria-hidden="true"></canvas>
+    <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to buildIt">
+      <div class="w-card">
+        <div class="w-orbit" aria-hidden="true"><i></i></div>
+        <div class="w-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="14.5" y="10.5" width="4.6" height="19" rx="2.3" fill="currentColor"/><circle cx="22.5" cy="23.5" r="5" fill="none" stroke="currentColor" stroke-width="3.6"/><ellipse cx="20" cy="20" rx="19" ry="7" fill="none" stroke="#c4a8ff" stroke-width="1.2" transform="rotate(-25 20 20)"/><circle cx="37.2" cy="26.2" r="2.6" fill="#f0abfc"/></svg></div>
+        <div class="w-hi" aria-live="off"><span id="wHi">Welcome</span></div>
+        <p class="w-to" id="wTo">to our customers and our family</p>
+        <p class="w-sub" id="wSub">Thank you for trusting buildIt. Everything we build, we build for you.</p>
+        <button class="btn w-go" id="wGo" type="button">Enter buildIt</button>
+      </div>
+      <div class="w-bar" aria-hidden="true"><i></i></div>
+    </div>
+    <noscript><style>#welcome{display:none}</style></noscript>
     <!--
+  buildIt home page ("Flight Manual" theme).
   THE ORDER OF THE PAGE.
   Each <section> below is one part of the page. Move a section to reorder
   the page, delete it to remove it.
@@ -60,11 +71,11 @@
       <div class="wrap">
         <a class="logo" href="#top" aria-label="buildIt home"
           ><svg viewBox="0 0 40 40" aria-hidden="true">
-            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd8ff" /><stop offset="1" stop-color="#7c5cff" /></linearGradient></defs>
-            <circle cx="20" cy="20" r="15" fill="#04101c" stroke="url(#lg)" stroke-width="2.5" />
-            <rect x="14.5" y="10.5" width="4.6" height="19" rx="2.3" fill="#fff" />
-            <circle cx="22.5" cy="23.5" r="5" fill="none" stroke="#fff" stroke-width="3.6" />
-            <g class="orb"><ellipse cx="20" cy="20" rx="19" ry="7" fill="none" stroke="url(#lg)" stroke-width="1.2" opacity=".7" transform="rotate(-25 20 20)" /><circle cx="39" cy="20" r="2.6" fill="#4dffb0" /></g>
+            <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <rect x="14.5" y="10.5" width="4.6" height="19" rx="2.3" fill="currentColor" />
+            <circle cx="22.5" cy="23.5" r="5" fill="none" stroke="currentColor" stroke-width="3.6" />
+            <ellipse cx="20" cy="20" rx="19" ry="7" fill="none" stroke="#a98bff" stroke-width="1.2" transform="rotate(-25 20 20)" />
+            <circle cx="37.2" cy="26.2" r="2.6" fill="#a98bff" />
           </svg><span>build<b>It</b></span></a
         >
         <div class="navr">
@@ -91,7 +102,7 @@
       </div>
     </div>
     <main>
-      <div class="wrap" id="top">
+      <div class="hero-band" id="top"><div class="wrap">
         <div class="hero">
           <div>
             <div class="eyebrow"><i></i><span>Websites, stores, bots and software</span></div>
@@ -109,10 +120,10 @@
               ><span>You <i>own your code</i></span>
             </div>
           </div>
-          <div class="stage console">
+          <div class="stage console" id="scene">
             <div class="co-top"><span>MISSION CONTROL</span><b id="mclk">T+ 00:00:00</b></div>
             <div class="co-mid">
-              <svg class="radar" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="32"/><line x1="4" y1="100" x2="196" y2="100"/><line x1="100" y1="4" x2="100" y2="196"/><g class="sw"><path d="M100 100 L100 4 A96 96 0 0 1 150 17 Z"/></g><circle class="blip" cx="140" cy="62" r="3"/><circle class="blip" cx="62" cy="128" r="3"/><circle class="blip" cx="118" cy="150" r="3"/></svg>
+              <svg class="radar" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="32"/><line x1="4" y1="100" x2="196" y2="100"/><line x1="100" y1="4" x2="100" y2="196"/><g class="sweep"><path d="M100 100 L100 4 A96 96 0 0 1 150 17 Z"/></g><circle class="blip" cx="140" cy="62" r="3"/><circle class="blip" cx="62" cy="128" r="3"/><circle class="blip" cx="118" cy="150" r="3"/></svg>
               <ul class="sys">
                 <li><i class="led"></i>Websites<em>NOMINAL</em><u><i style="--v:92%"></i></u></li>
                 <li><i class="led"></i>Online stores<em>NOMINAL</em><u><i style="--v:84%"></i></u></li>
@@ -125,10 +136,8 @@
             
           </div>
         </div>
-      </div>
-      <div class="tele" aria-label="Our promises">
-        <div>STATUS<b>All systems go</b></div><div>FIRST REPLY<b>Under 24h</b></div><div>QUOTE<b>Before any code</b></div><div>PROGRESS<b>Demo every week</b></div><div>OWNERSHIP<b>100% yours</b></div>
-      </div>
+      </div></div>
+      <div class="tele" aria-label="Our promises"><div>STATUS<b>All systems go</b></div><div>FIRST REPLY<b>Under 24h</b></div><div>QUOTE<b>Before any code</b></div><div>PROGRESS<b>Demo every week</b></div><div>OWNERSHIP<b>100% yours</b></div></div>
       <div class="mq" aria-hidden="true">
         <div>
           <span>Clinics</span><span>Restaurants</span><span>Logistics</span><span>Real estate</span
@@ -213,6 +222,11 @@
             Pick what you need, customize each one, and see your exact price. Then order on site, or talk to
             us first.
           </p>
+          <ol class="flow">
+            <li class="cur"><i>1</i><span>Pick your services</span></li>
+            <li><i>2</i><span>Customize each one</span></li>
+            <li><i>3</i><span>Place your order</span></li>
+          </ol>
           <div class="conf">
             <div class="opts" id="opts"></div>
             <aside class="sum" aria-label="Your order">
@@ -348,7 +362,12 @@
                 <li>Your code is yours, and I host it only if you want me to</li>
               </ul>
             </div>
-            <img src="assets/dev.svg" alt="Illustration of a web developer at a laptop" width="440" height="320" loading="lazy" />
+            <div class="idcard">
+              <div class="id-top"><span>CREW ID · 001</span><b><i></i>ONLINE</b></div>
+              <img src="assets/dev.svg" alt="Illustration of a web developer at a laptop" width="440" height="320" loading="lazy" />
+              <div class="id-foot"><span>Youssef Ashraf</span><span>Founder · Developer</span></div>
+              <em class="chip c1">Reply under 24h</em><em class="chip c2">Code is yours</em><em class="chip c3">Weekly demos</em>
+            </div>
           </div>
           <!-- When you have a client: add one real quote here, for example:
           <figure><blockquote>"..."</blockquote><figcaption>Client name, business</figcaption></figure> -->
@@ -356,32 +375,35 @@
       </section>
       <section id="faq" class="flush">
         <div class="wrap">
-          <h2>Questions we hear</h2>
-          <div class="faq">
-            <details>
-              <summary>Who owns the code?</summary>
-              <p>
-                You do. Every project you pay for, the code is yours, at no extra cost. By default we host and look after it for you (the Care plan, $15 a month), so there is nothing to manage. If you prefer to host it yourself, we hand you the full code and everything you need to run it.
-              </p>
-            </details>
-            <details>
-              <summary>What if I want changes halfway?</summary>
-              <p>
-                Weekly demos make this easy. Small changes fit in the plan, and bigger ones are priced before
-                we start them.
-              </p>
-            </details>
-            <details>
-              <summary>How much do I pay upfront?</summary>
-              <p>
-                Usually 50 percent to start, and the rest when we deliver. You see a demo every week, so you
-                always know what you are paying for.
-              </p>
-            </details>
-            <details>
-              <summary>Do you work with small companies?</summary>
-              <p>Yes, that is who we build for most. We start small and grow with you.</p>
-            </details>
+          <div class="faqwrap">
+            <div class="faq-side">
+              <h2>Questions we hear</h2>
+              <p class="faq-lead">Straight answers, no jargon.</p>
+              <div class="faq-ask">
+                <span class="faq-q" aria-hidden="true">?</span>
+                <b>Don’t see yours?</b>
+                <small>Ask us anything. You get a reply within 24 hours.</small>
+                <a class="btn" href="#contact">Ask a question</a>
+              </div>
+            </div>
+            <div class="faq">
+              <details open>
+                <summary>Who owns the code?</summary>
+                <p>You do. Every project you pay for, the code is yours, at no extra cost. By default we host and look after it for you (the Care plan, $15 a month), so there is nothing to manage. If you prefer to host it yourself, we hand you the full code and everything you need to run it.</p>
+              </details>
+              <details>
+                <summary>What if I want changes halfway?</summary>
+                <p>Weekly demos make this easy. Small changes fit in the plan, and bigger ones are priced before we start them.</p>
+              </details>
+              <details>
+                <summary>How much do I pay upfront?</summary>
+                <p>Usually 50 percent to start, and the rest when we deliver. You see a demo every week, so you always know what you are paying for.</p>
+              </details>
+              <details>
+                <summary>Do you work with small companies?</summary>
+                <p>Yes, that is who we build for most. We start small and grow with you.</p>
+              </details>
+            </div>
           </div>
         </div>
       </section>
@@ -539,12 +561,12 @@
     <script src="assets/js/forms-pills.js"></script>
     <script src="assets/js/contact-links.js"></script>
     <script src="assets/js/chat.js"></script>
-    <script src="assets/js/effects.js"></script>
     <script src="assets/js/menu.js"></script>
     <script src="assets/js/previews.js"></script>
     <script src="assets/js/account-button.js"></script>
 
     <script src="assets/js/order-button.js"></script>
-    <script src="assets/js/mission.js"></script>
+    <script src="assets/js/scroll-slider.js" defer></script>
+    <script src="assets/js/space.js"></script>
   </body>
 </html>

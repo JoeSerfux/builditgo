@@ -1,0 +1,133 @@
+/* buildIt sample projects: full re-theme + new sections. Loaded last on every demo. */
+html[data-demo]{scroll-behavior:smooth}
+/* ---------- shared new-section components ---------- */
+html section.rb{padding:clamp(56px,8vw,96px) 0;background:transparent;color:var(--ink)}
+.rb-in{max-width:1120px;margin:0 auto;padding:0 20px}
+.wrap>.rb .rb-in,main>.rb .rb-in{padding-inline:0}
+.rb h2{font-size:clamp(28px,4.4vw,46px);margin:0 0 10px}
+.rb h3{margin:0 0 6px;font-size:20px}
+.rb-lead{color:var(--muted);max-width:40em;margin:0 0 34px;font-size:18px}
+.rb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.rb-c,.rb-q,.rb-p,.rb-plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--rr);padding:24px}
+.rb-c p,.rb-p p,.rb-plan p{margin:0;color:var(--muted)}
+.rb-tag{display:inline-block;margin-top:14px;font-weight:700;color:var(--blue)}
+.rb-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px;counter-reset:s}
+.rb-steps li{counter-increment:s;border-top:2px solid var(--blue);padding-top:16px}
+.rb-steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:50%;background:var(--blue);color:var(--onblue);font:700 16px var(--fh)}
+.rb-steps p{margin:0;color:var(--muted)}
+.rb-menu{list-style:none;margin:0;padding:0;max-width:760px}
+.rb-menu li{display:flex;align-items:baseline;gap:10px;padding:12px 0}
+.rb-menu b{font:700 19px var(--fh)}.rb-menu small{color:var(--muted)}
+.rb-menu i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.rb-menu span{font:700 19px var(--fh);color:var(--blue)}
+.rb-qs{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.rb-q{margin:0}.rb-q blockquote{margin:0 0 16px;font-size:19px;line-height:1.5}
+.rb-q figcaption{color:var(--muted);font-size:14px}.rb-q b{color:var(--ink)}
+.rb-p{text-align:left}
+.rb-av{display:grid;place-items:center;width:64px;height:64px;margin-bottom:14px;border-radius:50%;background:linear-gradient(140deg,var(--b1,var(--blue)),var(--b2,var(--blue)));color:#fff;font:800 22px var(--fh)}
+.rb-stats{display:flex;flex-wrap:wrap;gap:14px 56px;margin:0}
+.rb-stats div{min-width:120px}.rb-stats strong{display:block;font:800 clamp(34px,5vw,56px)/1 var(--fh);color:var(--blue)}
+.rb-stats span{color:var(--muted)}
+.rb-band{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:var(--surface)}
+.rb-band div{display:flex;gap:54px;width:max-content;animation:rbm 38s linear infinite;font:700 clamp(18px,2.4vw,26px) var(--fh);color:var(--ink)}
+.rb-band span::after{content:"✦";margin-left:54px;color:var(--blue)}
+@keyframes rbm{to{transform:translateX(-50%)}}
+html.preview .rb-band div{animation:none}
+@media(prefers-reduced-motion:reduce){.rb-band div{animation:none}}
+.rb-term{background:#0c0d14;color:#d7dbff;border:1px solid var(--line);border-radius:var(--rr);padding:22px;font:15px/1.8 'JetBrains Mono',ui-monospace,Menlo,monospace;overflow-x:auto}
+.rb-term b{color:var(--blue)}.rb-term em{font-style:normal;color:#7a809f}
+.rb-plan{display:flex;flex-direction:column;gap:6px}.rb-plan strong{font:800 38px var(--fh)}.rb-plan ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.rb-plan.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.rb-calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.rb-calc label{display:block;margin-bottom:16px;font-weight:600}.rb-calc label b{float:right;color:var(--blue)}
+.rb-calc input[type=range]{width:100%;accent-color:var(--blue)}
+.rb-calc output{display:block;font:800 clamp(40px,6vw,64px)/1 var(--fh);color:var(--blue)}
+@media(max-width:760px){.rb-calc{grid-template-columns:1fr}}
+
+/* ================= DENTAL: clinical sky + coral, soft and round ================= */
+html[data-demo=dental]{--rgb:217,65,43;--bg:#eaf3fb;--surface:#fff;--ink:#0a2540;--muted:#4f6580;--line:#cfdfee;--blue:#d9412b;--onblue:#fff;--sun:#ffd2c8;--dark:#0a2540;--b1:#ff7d66;--b2:#d9412b;--bd1:#ff7d66;--bd2:#d9412b;--fh:'Young Serif',Georgia,serif;--fb:'Figtree',system-ui,sans-serif;--rr:30px}
+html[data-demo=dental] body{font-family:var(--fb)}
+html[data-demo=dental] h1,html[data-demo=dental] h2,html[data-demo=dental] h3{font-weight:400!important;letter-spacing:-.01em}
+html[data-demo=dental]::before{background:radial-gradient(50% 40% at 90% 0,#ffd2c8aa,transparent 70%),radial-gradient(45% 45% at 0 30%,#bfe0ff99,transparent 70%)!important}
+html[data-demo=dental] .dark{background:var(--ink)!important;color:#eaf3fb}
+html[data-demo=dental] .dark .lead{color:#b9d3ee!important}
+html[data-demo=dental] .final{background:linear-gradient(135deg,#ff7d66,#d9412b)!important;border-radius:40px!important}
+html[data-demo=dental] .btn:not(.ghost){background-image:none!important;background:var(--blue)!important}
+html[data-demo=dental] .rb-av{border-radius:42% 58% 55% 45%/50% 45% 55% 50%}
+
+/* ================= BARBERSHOP: black + brass, sharp and uppercase ================= */
+html[data-demo=barber]{--rgb:201,162,75;--bg:#121110;--surface:#1b1917;--ink:#f1ead9;--muted:#a59d8a;--line:#3a352b;--blue:#c9a24b;--onblue:#151208;--sun:#e8cf8a;--dark:#1f1b14;--b1:#e0bb62;--b2:#a8832f;--bd1:#e8cf8a;--bd2:#a07c2c;--fh:'Oswald','Arial Narrow',sans-serif;--fb:'Libre Franklin',system-ui,sans-serif;--rr:0px;color-scheme:dark}
+html[data-demo=barber] body{font-family:var(--fb)}
+html[data-demo=barber] h1,html[data-demo=barber] h2,html[data-demo=barber] h3{text-transform:uppercase;letter-spacing:.03em!important;font-weight:600!important}
+html[data-demo=barber]::before{background:repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 14px),radial-gradient(60% 40% at 50% -10%,#c9a24b30,transparent 70%)!important}
+html[data-demo=barber] .btn{border-radius:0!important;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+html[data-demo=barber] .btn:not(.ghost){background:var(--blue)!important;background-image:none!important;box-shadow:none!important}
+html[data-demo=barber] input,html[data-demo=barber] select{border-radius:0!important;background:#0e0d0c}
+html[data-demo=barber] .rb-av{border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--blue);color:#151208}
+
+/* ================= HOME GOODS: moss + clay, quiet gallery serif ================= */
+html[data-demo=home]{--rgb:47,93,80;--bg:#eef1ea;--surface:#fbfcf8;--ink:#17261f;--muted:#5d6b62;--line:#d3dacd;--blue:#2f5d50;--onblue:#fff;--sun:#f2cf9a;--dark:#1f3d34;--b1:#4f8a77;--b2:#2f5d50;--bd1:#4f8a77;--bd2:#1f3d34;--fh:'Instrument Serif',Georgia,serif;--fb:'Hanken Grotesk',system-ui,sans-serif;--rr:26px 4px 26px 4px}
+html[data-demo=home] body{font-family:var(--fb)}
+html[data-demo=home] h1,html[data-demo=home] h2,html[data-demo=home] h3{font-weight:400!important;letter-spacing:-.015em!important}
+html[data-demo=home] h1{font-size:clamp(46px,7vw,92px)!important;line-height:.98!important}
+html[data-demo=home]::before{background:radial-gradient(40% 35% at 95% 5%,#e4572e22,transparent 70%),radial-gradient(50% 40% at 0 40%,#9fc2a933,transparent 70%)!important}
+html[data-demo=home] .dark{background:var(--dark)!important;color:#eef1ea}
+html[data-demo=home] .btn:not(.ghost){background:var(--blue)!important;background-image:none!important;box-shadow:none!important}
+html[data-demo=home] .rb-av{border-radius:999px 999px 8px 8px}
+
+/* ================= GAME STORE: ultraviolet + cyan, cut corners ================= */
+html[data-demo=game]{--rgb:139,92,246;--bg:#07060f;--surface:#120f22;--ink:#efeaff;--muted:#9a93c2;--line:#2b2450;--blue:#8b5cf6;--onblue:#fff;--sun:#67e8f9;--dark:#1a1038;--b1:#a78bfa;--b2:#6d3fe0;--bd1:#a78bfa;--bd2:#5b2fd0;--fh:'Orbitron','Chakra Petch',sans-serif;--fb:'Exo 2',system-ui,sans-serif;--rr:0px;color-scheme:dark}
+html[data-demo=game] body{font-family:var(--fb);background:radial-gradient(900px 520px at 80% -8%,#8b5cf633,transparent 62%),radial-gradient(700px 480px at 0 60%,#22d3ee1f,transparent 65%),var(--bg)!important;background-attachment:fixed}
+html[data-demo=game] h1,html[data-demo=game] h2,html[data-demo=game] h3{letter-spacing:.01em!important;font-weight:700!important}
+html[data-demo=game] h1{font-size:clamp(34px,5.2vw,64px)!important}
+html[data-demo=game] :is(.card,.prod,.perk,.step,.sp,.item,.tile,.plan,.rb-c,.rb-plan,.rb-q,.rb-p){clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));box-shadow:none!important}
+html[data-demo=game] .btn{border-radius:0!important;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+html[data-demo=game] .btn:not(.ghost){background:linear-gradient(90deg,#8b5cf6,#22d3ee)!important;color:#07060f!important;box-shadow:none!important}
+html[data-demo=game] .rb-av{border-radius:0;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+html[data-demo=game] .rb-steps li{border-top-color:var(--sun)}html[data-demo=game] .rb-steps li::before{background:var(--sun);color:#07060f;border-radius:0}
+
+/* ================= LOGISTICS: black-green ops room + hazard yellow, hard grid ================= */
+html[data-demo=logistics]{--rgb:255,212,0;--bg:#090e0c;--surface:#111a16;--ink:#e6f2ec;--muted:#86a095;--line:#233229;--blue:#ffd400;--onblue:#111;--sun:#fff08a;--dark:#0d1411;--b1:#ffe34d;--b2:#e0b800;--bd1:#2b4538;--bd2:#14221b;--fh:'Archivo',system-ui,sans-serif;--fb:'IBM Plex Sans',system-ui,sans-serif;--rr:0px;color-scheme:dark}
+html[data-demo=logistics] body{font-family:var(--fb);background:linear-gradient(#ffffff06 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/32px 100%,var(--bg)!important}
+html[data-demo=logistics] h1,html[data-demo=logistics] h2,html[data-demo=logistics] h3{font-weight:800!important;letter-spacing:-.02em!important}
+html[data-demo=logistics]::before{display:none}
+html[data-demo=logistics] :is(.card,.kpi,.panel,.box,.item,.tile,.rb-c,.rb-plan,.rb-q,.rb-p){border-radius:0!important;box-shadow:none!important;border-color:var(--line)!important}
+html[data-demo=logistics] .btn,html[data-demo=logistics] .pill,html[data-demo=logistics] input,html[data-demo=logistics] select{border-radius:0!important}
+html[data-demo=logistics] .btn:not(.ghost){background:var(--blue)!important;background-image:none!important;box-shadow:none!important;font-weight:800}
+html[data-demo=logistics] .rb-stats strong,html[data-demo=logistics] .rb-menu span{font-family:'IBM Plex Mono',ui-monospace,monospace}
+html[data-demo=logistics] .rb-av{border-radius:0;background:var(--blue);color:#111}
+
+/* ================= DISCORD BOT: dark blurple chat, big bubbles ================= */
+html[data-demo=discord]{--rgb:88,101,242;--bg:#13141f;--surface:#1e2030;--ink:#eceeff;--muted:#9aa0c8;--line:#31344f;--blue:#5865f2;--onblue:#fff;--sun:#ff7ac6;--dark:#262947;--b1:#7983f5;--b2:#4752c4;--bd1:#7983f5;--bd2:#4752c4;--fh:'Outfit',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--rr:24px;color-scheme:dark}
+html[data-demo=discord] body{font-family:var(--fb)}
+html[data-demo=discord] h1,html[data-demo=discord] h2,html[data-demo=discord] h3{font-weight:800!important}
+html[data-demo=discord]::before{background:radial-gradient(50% 40% at 90% 0,#5865f244,transparent 70%),radial-gradient(40% 40% at 0 45%,#ff7ac61f,transparent 70%)!important}
+html[data-demo=discord] .rb-c:nth-child(odd){border-bottom-left-radius:6px}html[data-demo=discord] .rb-c:nth-child(even){border-bottom-right-radius:6px}
+html[data-demo=discord] .rb-term{background:#0d0e17}
+
+/* ================= ADMIN: bright graphite + emerald, tight and tool-like ================= */
+html[data-demo=admin]{--rgb:10,127,97;--bg:#eef0f2;--surface:#fff;--ink:#101418;--muted:#5a636d;--line:#d5dae0;--blue:#0a7f61;--onblue:#fff;--sun:#a7f0d6;--dark:#101418;--b1:#2fb48f;--b2:#0a7f61;--bd1:#2fb48f;--bd2:#0a7f61;--fh:'Onest',system-ui,sans-serif;--fb:'Onest',system-ui,sans-serif;--rr:10px;color-scheme:light}
+html[data-demo=admin] body{font-family:var(--fb)}
+html[data-demo=admin]::before{background:linear-gradient(#10141808 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,#10141808 1px,transparent 1px) 0 0/28px 100%!important}
+html[data-demo=admin] h1,html[data-demo=admin] h2{font-weight:800!important;letter-spacing:-.03em!important}
+html[data-demo=admin] .btn:not(.ghost){background:var(--blue)!important;background-image:none!important;box-shadow:none!important;border-radius:10px!important}
+html[data-demo=admin] .rb-av{border-radius:12px}
+
+
+/* shared: stop the old shared style's round-everything from overriding each theme */
+html[data-demo] :is(.card,.prod,.home,.perk,.kpi,.panel,.box,.step,.sp,.item,.tile,.plan){border-radius:var(--rr)!important}
+@media(max-width:640px){html[data-demo] .rb-menu li{flex-wrap:wrap}.rb-band div{gap:32px}}
+
+/* ---------- motion (only when JS adds .rb-anim; off for reduced motion) ---------- */
+html.rb-anim :is(.rb-c,.rb-q,.rb-p,.rb-plan,.rb-steps li,.rb-menu li,.rb-stats div,.rb-calc>div){opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms)}
+html.rb-anim .rb.in :is(.rb-c,.rb-q,.rb-p,.rb-plan,.rb-steps li,.rb-menu li,.rb-stats div,.rb-calc>div){opacity:1;transform:none}
+html.rb-anim .rb h2,html.rb-anim .rb-lead{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+html.rb-anim .rb.in h2,html.rb-anim .rb.in .rb-lead{opacity:1;transform:none}
+.rb-c,.rb-p,.rb-plan,.rb-q{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.rb.in .rb-c:hover,.rb.in .rb-p:hover,.rb.in .rb-plan:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 24px 44px -28px var(--blue)}
+.rb-av{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.rb-p:hover .rb-av{transform:rotate(-8deg) scale(1.08)}
+.rb-menu li{transition:padding-left .25s,opacity .7s,transform .7s}.rb-menu li:hover{padding-left:10px}
+.rb-band div:hover{animation-play-state:paused}
+/* hero entrance on every demo */
+@keyframes rbUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){html:not(.preview)[data-demo] .hero h1{animation:rbUp .9s cubic-bezier(.2,.7,.2,1) both}html:not(.preview)[data-demo] .hero p{animation:rbUp .9s .12s cubic-bezier(.2,.7,.2,1) both}}

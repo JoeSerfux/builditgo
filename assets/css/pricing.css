@@ -1,7 +1,7 @@
 /* Styles for pricing.html. Colors are at the top (:root). */
-:root{--bg:#061211;--surface:#0f2726;--ink:#eefcf8;--muted:#aacdc6;--line:#265150;--blue:#35d0c0;--onblue:#04201f;--sun:#ffcb9a;--fh:'Chakra Petch','IBM Plex Sans',system-ui,sans-serif;--fb:'IBM Plex Sans',system-ui,sans-serif;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#04050d;--surface:#0b1024;--ink:#e9efff;--muted:#9aa8c7;--line:#262b4a;--blue:#a98bff;--onblue:#0a0620;--sun:#c4b8ff;--fh:'Barlow Condensed','Barlow',system-ui,sans-serif;--fb:'Barlow',system-ui,sans-serif;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:400 16.5px/1.6 var(--fb);background:radial-gradient(70% 560px at 0 0,rgba(17,100,102,.5),transparent 75%) no-repeat,var(--bg)}
+body{margin:0;color:var(--ink);font:400 16.5px/1.6 var(--fb);background:radial-gradient(70% 560px at 0 0,rgba(58,42,138,.5),transparent 75%) no-repeat,var(--bg)}
 h1,h2,h3{font-family:var(--fh);margin:0;line-height:1.1;letter-spacing:-.02em}
 a{color:var(--blue)}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -27,7 +27,9 @@ h2{font-size:clamp(26px,4vw,34px);margin:60px 0 18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .facts div{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
 .facts b{font:600 19px var(--fh)}.facts p{margin:6px 0 0;color:var(--muted);font-size:15px}
-.final{margin:60px 0;padding:44px 28px;text-align:center;border-radius:28px;border:1.5px solid var(--blue);background:linear-gradient(140deg,rgba(53,208,192,.16),rgba(17,100,102,.2))}
+.final{margin:60px 0;padding:44px 28px;text-align:center;border-radius:28px;border:1.5px solid var(--blue);background:linear-gradient(140deg,rgba(169,139,255,.16),rgba(58,42,138,.2))}
 .final h2{margin:0 0 8px}.final p{color:var(--muted);margin:0 0 22px}.final .btn{margin:4px}
 footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;display:flex;gap:10px 22px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.pc{animation:none;opacity:1;translate:none}}
+
+.pc ul{align-content:start}

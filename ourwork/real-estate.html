@@ -1,12 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkylineHomes – homes in Cairo</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"><link rel="stylesheet" href="real-estate.css"></head>
+<html lang="en" data-demo="estate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkylineHomes – homes in Cairo</title>
+<meta name="description" content="Sample project by buildIt: a property website with search, map, compare and payment calculator.">
+<meta name="theme-color" content="#0a1424">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;800&display=swap"><link rel="stylesheet" href="real-estate.css"><link rel="stylesheet" href="rebuild.css"></head>
 <body>
-<header><a class="logo" href="#top">SkylineHomes</a><nav><a href="../index.html#work">Back to buildIt</a><button id="savedBtn" type="button">Saved (0)</button></nav></header>
+<header id="hd"><a class="logo" href="#top"><i></i><b>Skyline<span>Homes</span></b></a><nav><a class="lk" href="#areas-s">Areas</a><a class="lk" href="#homes">Homes</a><a class="lk" href="#worth">Home value</a><a class="lk" href="../index.html#work">Back to buildIt</a><button id="savedBtn" type="button">Saved (0)</button></nav></header>
 <main id="top">
-<section class="hero"><h1>Find your next home in Cairo</h1><p>Search by area, compare side by side and see the monthly cost before you call.</p>
-<input id="q" type="search" placeholder="Try Maadi, villa or garden" aria-label="Search homes"><small>Sample project by buildIt. Homes and prices are made up.</small><div id="sky"></div></section>
-<h2>Explore by area</h2><div id="areas"></div>
+<section class="hero"><div class="hero-in"><h1>Find the home you will love coming back to</h1><p>Search Cairo by area, compare homes side by side and see the monthly cost before you call anyone.</p>
+<div class="search"><input id="q" type="search" placeholder="Try Maadi, villa or garden" aria-label="Search homes"></div>
+<div class="chips"><button type="button" data-q="Maadi">Maadi</button><button type="button" data-q="Villa">Villas</button><button type="button" data-q="Pool">With a pool</button><button type="button" data-q="Nile view">Nile view</button></div>
+<small class="note">Sample project by buildIt. Homes and prices are made up.</small></div><div id="sky" aria-hidden="true"></div></section>
+<div class="facts"><div><strong>6</strong><span>Homes to view</span></div><div><strong>$82k</strong><span>Lowest price</span></div><div><strong>3 max</strong><span>Compare side by side</span></div><div><strong>0 calls</strong><span>Needed to see monthly cost</span></div></div>
+<section class="blk" id="areas-s"><div class="in"><h2>Explore by area</h2><p class="lead">Six neighborhoods, with what a square meter costs in each.</p><div id="areas"></div></div></section>
+<section class="blk soft" id="homes"><div class="in"><h2>Homes for sale</h2>
 <div class="filters">
 <select id="type" aria-label="Type"><option value="">Any type</option><option>Apartment</option><option>Villa</option><option>Studio</option></select>
 <select id="beds" aria-label="Bedrooms"><option value="0">Any bedrooms</option><option value="2">2 or more</option><option value="3">3 or more</option></select>
@@ -14,16 +20,21 @@
 <select id="sort" aria-label="Sort"><option value="">Newest</option><option value="low">Cheapest first</option><option value="big">Biggest first</option></select>
 </div>
 <p id="count" role="status"></p>
-<div class="split"><div id="list"></div><aside><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Map of homes"></svg></aside></div>
-<h2>What is your home worth?</h2><div class="filters"><select id="ea" aria-label="Area"></select><label>Size in m² <input id="em" type="number" min="30" max="1000" value="120"></label><output id="est"></output></div><p>A rough guess from the sample listings above, not a valuation.</p>
+<div class="split"><div id="list"></div><aside><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Map of homes"></svg></aside></div></div></section>
+<section class="blk dark" id="worth"><div class="in"><h2>What is your home worth?</h2><p class="lead">A rough guess from the sample listings above, not a valuation.</p><div class="filters"><select id="ea" aria-label="Area"></select><label>Size in m² <input id="em" type="number" min="30" max="1000" value="120"></label></div><output id="est"></output></div></section>
 </main>
+<footer><div class="in"><span class="logo"><i></i><b>Skyline<span>Homes</span></b></span><small>© 2026 SkylineHomes (a fictional agency) · Website by <a href="../index.html">buildIt</a></small></div></footer>
 <div id="bar" hidden><span id="barText"></span><button id="cmp" type="button">Compare</button><button id="clear" type="button">Clear</button></div>
-<dialog id="cd"><button id="cx" type="button">Close</button><h2>Side by side</h2><div id="table"></div></dialog>
-<dialog id="d"><button id="x" type="button">Close</button><div id="art"></div><h2 id="dn"></h2><p id="dd"></p>
+<dialog id="cd"><button id="cx" type="button" class="close">Close</button><h2>Side by side</h2><div id="table"></div></dialog>
+<dialog id="d"><button id="x" type="button" class="close">Close</button><div id="art"></div><div class="dpad"><h2 id="dn"></h2><p id="dd"></p>
 <h3>Floor plan</h3><div id="plan"></div><h3>Monthly payment</h3>
 <label>Down payment <b id="downv"></b><input id="down" type="range" min="10" max="70" step="5" value="20"></label>
 <label>Years <b id="yrv"></b><input id="yr" type="range" min="1" max="20" value="10"></label>
 <output id="pay"></output><small>Estimate at 12% yearly interest. Not an offer.</small>
 <h3>Book a viewing</h3>
-<form id="f"><input id="who" required placeholder="Your name"><input id="tel" required type="tel" placeholder="Phone number"><input id="when" required type="date"><button>Book viewing</button><p id="ok" role="status"></p></form></dialog>
-<script src="real-estate.js"></script></body></html>
+<form id="f"><input id="who" required placeholder="Your name"><input id="tel" required type="tel" placeholder="Phone number"><input id="when" required type="date"><button>Book viewing</button><p id="ok" role="status"></p></form></div></dialog>
+<script>
+(function(){var h=document.getElementById('hd');function s(){h.classList.toggle('solid',scrollY>40)}addEventListener('scroll',s,{passive:true});s();
+document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){var q=document.getElementById('q');q.value=b.dataset.q;q.dispatchEvent(new Event('input'));document.getElementById('homes').scrollIntoView({behavior:'smooth'})}})})();
+</script>
+<script src="real-estate.js"></script><script src="rebuild.js"></script></body></html>

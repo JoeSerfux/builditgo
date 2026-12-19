@@ -2,14 +2,15 @@
    buildIt scroll slider
    A vertical slider on the right edge of the page. Drag the thumb, click
    the track, click a dot to jump to a section, or use the arrow keys.
-   Colors come from the site theme (--blue, --sun, --surface, --line ...),
-   so changing the theme in index.html changes the slider too.
+   Colors: purple space theme (change #a98bff / #7c5cff below).
    To remove it: delete this file and its <script> tag.
    ===================================================================== */
 (function () {
   'use strict';
   function start() {
     try {
+      /* desktop only: no slider on phones, tablets or touch screens */
+      if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) return;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* ---------- styles ---------- */
@@ -17,26 +18,26 @@
 .ss { position: fixed; right: 16px; top: 50%; z-index: 35; height: min(52vh, 420px); width: 34px; transform: translateY(-50%); display: flex; justify-content: center; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .35s; }
 .ss.ready { opacity: 1; }
 .ss-track { position: relative; width: 34px; height: 100%; cursor: pointer; touch-action: none; }
-.ss-rail { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 4px; background: var(--line, #1c3a5e); overflow: hidden; transition: width .2s, margin-left .2s, box-shadow .2s; }
-.ss:hover .ss-rail, .ss.drag .ss-rail { width: 6px; margin-left: -3px; box-shadow: 0 0 18px -2px color-mix(in srgb, var(--blue, #4fd8ff) 55%, transparent); }
-.ss-fill { position: absolute; left: 0; right: 0; top: 0; height: var(--fill, 0px); border-radius: 4px; background: linear-gradient(180deg, var(--brand-1, var(--b1, #2aa8d8)), var(--blue, #4fd8ff)); }
-.ss-dot { position: absolute; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; padding: 0; border-radius: 50%; border: 2px solid var(--line, #1c3a5e); background: var(--bg, #060f20); cursor: pointer; transition: transform .2s, border-color .2s, background .2s; z-index: 1; }
-.ss-dot:hover { transform: scale(1.35); border-color: var(--blue, #4fd8ff); }
-.ss-dot.past { border-color: var(--blue, #4fd8ff); }
-.ss-dot.act { background: var(--blue, #4fd8ff); border-color: var(--blue, #4fd8ff); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue, #4fd8ff) 22%, transparent); }
-.ss-dot span { position: absolute; right: 24px; top: 50%; transform: translate(8px, -50%); white-space: nowrap; pointer-events: none; opacity: 0; padding: 5px 11px; border-radius: 8px; font: 500 11.5px var(--font-mono, ui-monospace, monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--ink, #eef6ff); background: var(--surface, #0b1f3d); border: 1.5px solid var(--line, #1c3a5e); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .8); transition: opacity .18s, transform .18s; }
+.ss-rail { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 4px; background: var(--ss-line, rgba(255,255,255,.16)); overflow: hidden; transition: width .2s, margin-left .2s, box-shadow .2s; }
+.ss:hover .ss-rail, .ss.drag .ss-rail { width: 6px; margin-left: -3px; box-shadow: 0 0 18px -2px color-mix(in srgb, var(--ss, #a98bff) 55%, transparent); }
+.ss-fill { position: absolute; left: 0; right: 0; top: 0; height: var(--fill, 0px); border-radius: 4px; background: linear-gradient(180deg, #7c5cff, var(--ss, #a98bff)); }
+.ss-dot { position: absolute; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; padding: 0; border-radius: 50%; border: 2px solid var(--ss-line, rgba(255,255,255,.16)); background: #04050d; cursor: pointer; transition: transform .2s, border-color .2s, background .2s; z-index: 1; }
+.ss-dot:hover { transform: scale(1.35); border-color: var(--ss, #a98bff); }
+.ss-dot.past { border-color: var(--ss, #a98bff); }
+.ss-dot.act { background: var(--ss, #a98bff); border-color: var(--ss, #a98bff); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ss, #a98bff) 22%, transparent); }
+.ss-dot span { position: absolute; right: 24px; top: 50%; transform: translate(8px, -50%); white-space: nowrap; pointer-events: none; opacity: 0; padding: 5px 11px; border-radius: 8px; font: 500 11.5px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #e9efff; background: #0b1024; border: 1.5px solid var(--ss-line, rgba(255,255,255,.16)); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .8); transition: opacity .18s, transform .18s; }
 .ss-dot:hover span, .ss-dot:focus-visible span { opacity: 1; transform: translate(0, -50%); }
-.ss-thumb { position: absolute; left: 50%; top: 0; width: 22px; height: 40px; margin-left: -11px; border-radius: 99px; cursor: grab; z-index: 2; background: linear-gradient(160deg, var(--blue, #4fd8ff), var(--brand-1, var(--b1, #2aa8d8))); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset, 0 10px 24px -8px color-mix(in srgb, var(--blue, #4fd8ff) 70%, transparent), 0 0 22px -4px color-mix(in srgb, var(--blue, #4fd8ff) 60%, transparent); transition: transform .18s, box-shadow .2s; display: grid; place-items: center; }
-.ss-thumb::before { content: ""; width: 8px; height: 14px; background: repeating-linear-gradient(180deg, var(--onblue, #04101c) 0 2px, transparent 2px 5px); opacity: .7; border-radius: 2px; }
+.ss-thumb { position: absolute; left: 50%; top: 0; width: 22px; height: 40px; margin-left: -11px; border-radius: 99px; cursor: grab; z-index: 2; background: linear-gradient(160deg, var(--ss, #a98bff), #7c5cff); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset, 0 10px 24px -8px color-mix(in srgb, var(--ss, #a98bff) 70%, transparent), 0 0 22px -4px color-mix(in srgb, var(--ss, #a98bff) 60%, transparent); transition: transform .18s, box-shadow .2s; display: grid; place-items: center; }
+.ss-thumb::before { content: ""; width: 8px; height: 14px; background: repeating-linear-gradient(180deg, #0a0620 0 2px, transparent 2px 5px); opacity: .7; border-radius: 2px; }
 .ss-thumb:hover { transform: scale(1.08); }
 .ss.drag .ss-thumb { cursor: grabbing; transform: scale(1.14); }
 .ss-thumb:focus-visible { outline: 3px solid var(--sun, #a78bff); outline-offset: 3px; }
-.ss-tip { position: absolute; right: 36px; top: 50%; transform: translate(8px, -50%) scale(.9); transform-origin: right center; padding: 6px 12px; border-radius: 10px; font: 500 12px var(--font-mono, ui-monospace, monospace); letter-spacing: .1em; color: var(--onblue, #04101c); background: var(--sun, #a78bff); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+.ss-tip { position: absolute; right: 36px; top: 50%; transform: translate(8px, -50%) scale(.9); transform-origin: right center; padding: 6px 12px; border-radius: 10px; font: 500 12px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: #0a0620; background: var(--sun, #a78bff); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
 .ss-tip::after { content: ""; position: absolute; right: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
 .ss:hover .ss-tip, .ss.drag .ss-tip { opacity: 1; transform: translate(0, -50%) scale(1); }
-.ss-btn { position: absolute; left: 50%; width: 34px; height: 34px; margin-left: -17px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--blue, #4fd8ff); background: var(--surface, #0b1f3d); border: 1.5px solid var(--line, #1c3a5e); transition: transform .15s, border-color .2s, background .2s, opacity .3s; }
+.ss-btn { position: absolute; left: 50%; width: 34px; height: 34px; margin-left: -17px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--ss, #a98bff); background: #0b1024; border: 1.5px solid var(--ss-line, rgba(255,255,255,.16)); transition: transform .15s, border-color .2s, background .2s, opacity .3s; }
 .ss-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.ss-btn:hover { transform: translateY(-2px); border-color: var(--blue, #4fd8ff); background: color-mix(in srgb, var(--blue, #4fd8ff) 12%, var(--surface, #0b1f3d)); }
+.ss-btn:hover { transform: translateY(-2px); border-color: var(--ss, #a98bff); background: color-mix(in srgb, var(--ss, #a98bff) 12%, #0b1024); }
 .ss-btn:focus-visible { outline: 3px solid var(--sun, #a78bff); outline-offset: 2px; }
 .ss-btn.up { top: -46px; }
 .ss-btn.down { bottom: -46px; }
@@ -52,7 +53,7 @@ html.ss-on::-webkit-scrollbar { display: none; }
   .ss-rail, .ss:hover .ss-rail, .ss.drag .ss-rail { width: 3px; margin-left: -1.5px; box-shadow: none; }
   .ss-btn, .ss-dot span { display: none; }
   .ss-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-width: 1.5px; }
-  .ss-dot.act { box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue, #4fd8ff) 22%, transparent); }
+  .ss-dot.act { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ss, #a98bff) 22%, transparent); }
   .ss-thumb { width: 12px; height: 34px; margin-left: -6px; }
   .ss-thumb::before { width: 4px; height: 10px; }
   .ss-thumb::after { content: ""; position: absolute; inset: -6px -10px; } /* bigger touch area */

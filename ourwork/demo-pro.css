@@ -1,23 +1,37 @@
-/* Shared finish for all sample sites: flat colour, clear type, no decoration. Uses each demo's own colours. */
-body{background:var(--bg)!important;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--fh)!important;letter-spacing:-.015em;line-height:1.12;text-wrap:balance}
+/* Shared finish for all sample sites. Uses each demo's own colours (--blue, --bg, --surface ...). */
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:transparent!important;line-height:1.6;-webkit-font-smoothing:antialiased}
+/* soft glow behind the page, tinted with the demo's own accent */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 85% -5%,color-mix(in srgb,var(--blue,#6c4cf5) 20%,transparent),transparent 70%),radial-gradient(50% 45% at -5% 35%,color-mix(in srgb,var(--sun,var(--blue,#6c4cf5)) 16%,transparent),transparent 70%)}
+h1,h2,h3{font-family:var(--fh)!important;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 h1 *,h2 *{color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor}
+h1{text-shadow:0 0 60px color-mix(in srgb,var(--blue,#6c4cf5) 18%,transparent)}
 p{text-wrap:pretty}
-section{padding-block:clamp(48px,7vw,96px)}
-section+section{border-top:1px solid var(--line)}
-.card,.prod,.home,.perk,.kpi,.panel,.box,.step,.sp{border-radius:8px!important;border-width:1px!important;box-shadow:none!important}
-.btn,.pill{border-radius:6px!important;box-shadow:none!important;background-image:none!important}
-.btn:not(.ghost){background-color:var(--blue);border-color:var(--blue);color:var(--onblue)}
-input,select,textarea{border-radius:6px!important}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.demo-bar{background:var(--surface)!important;color:var(--ink)!important;border-bottom:1px solid var(--line);box-shadow:none}
+section{padding-block:clamp(56px,8vw,110px)}
+section:nth-of-type(even){background:color-mix(in srgb,var(--surface,#fff) 60%,transparent)}
+/* cards */
+.card,.prod,.home,.perk,.kpi,.panel,.box,.step,.sp,.item,.tile,.plan{border-radius:18px!important;border:1px solid var(--line)!important;background-color:var(--surface);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 22px 44px -28px rgba(10,15,40,.45)!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.card:hover,.prod:hover,.perk:hover,.kpi:hover,.step:hover,.sp:hover,.item:hover,.tile:hover,.plan:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--blue,#6c4cf5) 55%,var(--line))!important;box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 30px 60px -26px color-mix(in srgb,var(--blue,#6c4cf5) 55%,transparent)!important}
+/* buttons */
+.btn,.pill{border-radius:999px!important;transition:transform .2s,box-shadow .25s,filter .2s}
+.btn:not(.ghost){background-image:linear-gradient(135deg,color-mix(in srgb,var(--blue,#6c4cf5) 78%,#fff),var(--blue,#6c4cf5))!important;border-color:transparent;color:var(--onblue,#fff);box-shadow:0 10px 26px -10px var(--blue,#6c4cf5)!important}
+.btn:hover{transform:translateY(-2px)}.btn:not(.ghost):hover{box-shadow:0 16px 34px -10px var(--blue,#6c4cf5)!important;filter:brightness(1.06)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--blue,#6c4cf5)}.btn:active{transform:scale(.97)}
+input,select,textarea{border-radius:12px!important;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue,#6c4cf5)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue,#6c4cf5) 22%,transparent)}
+:focus-visible{outline:2px solid var(--blue,#6c4cf5);outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--blue,#6c4cf5) 35%,transparent)}
+/* top bar */
+.demo-bar{background:color-mix(in srgb,var(--surface,#fff) 78%,transparent)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)!important;border-bottom:1px solid var(--line);box-shadow:none;position:sticky;top:0;z-index:50}
 .demo-bar a{color:var(--ink)!important}
-.pro-mode{flex:none;border:1px solid var(--line);background:none;color:var(--ink);width:34px;height:30px;border-radius:6px;cursor:pointer}
+.pro-mode{flex:none;border:1px solid var(--line);background:none;color:var(--ink);width:34px;height:30px;border-radius:999px;cursor:pointer}
+/* scroll progress + reveal */
+#pro-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:99;background:linear-gradient(90deg,var(--blue,#6c4cf5),var(--sun,#fff));pointer-events:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#pro-bar{display:none}}
 /* night mode */
 html.night{--bg:#0a0f1c;--surface:#121a2e;--ink:#eaf0ff;--muted:#97a4c4;--line:#273453;color-scheme:dark}
 html.night .hl-word{color:#14213d}
 html.night .btn.ghost{color:var(--ink)}
 html.night .sheet input,html.night .sheet select{background:var(--bg)}
-/* no glows, dot grids or floating stickers */
-.aurora{display:none!important}
-html body,html body::before,html body::after,.hero,.hero::before,.hero::after{background-image:none!important}
