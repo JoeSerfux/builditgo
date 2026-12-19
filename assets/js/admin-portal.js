@@ -33,6 +33,33 @@
     tt = setTimeout(() => (t.style.display = 'none'), 2600);
   };
   const num = (v) => (v === '' || v == null ? null : Number(v));
+  const match = (parts) => {
+    const q = ($('pq') ? $('pq').value : '').toLowerCase().trim();
+    return !q || parts.join(' ').toLowerCase().includes(q);
+  };
+  function drawStats() {
+    const box = $('pStats');
+    if (!box) return;
+    const check = payments.filter((x) => x.status === 'pending').length,
+      fresh = orders.filter((o) => o.status === 'pending').length,
+      active = projects.filter((p) => p.status !== 'delivered').length,
+      got = projects.reduce((a, p) => a + Number(p.paid || 0), 0),
+      owed = projects
+        .filter((p) => p.price != null)
+        .reduce((a, p) => a + Math.max(0, Number(p.price) - Number(p.paid || 0)), 0);
+    box.replaceChildren();
+    [
+      ['New orders', fresh, fresh ? 'hot' : ''],
+      ['Payments to check', check, check ? 'hot' : ''],
+      ['Active projects', active, ''],
+      ['Collected', money(got), ''],
+      ['Still owed', money(owed), ''],
+    ].forEach(([l, v, c]) => {
+      const d = el('div', 'pstat ' + c);
+      d.append(el('strong', '', v), el('span', '', l));
+      box.append(d);
+    });
+  }
 
   function gate(html, link) {
     const g = $('gate');
@@ -111,6 +138,7 @@
     orders = o.data;
     projects = p.data;
     payments = py.error ? [] : py.data || [];
+    drawStats();
     drawOrders();
     drawProjects();
     drawClients();
@@ -236,9 +264,12 @@
       : open
         ? '(' + open + ' new)'
         : '';
-    if (!orders.length)
-      return box.append(el('div', 'empty', 'No orders yet. When a client places one, it shows up here.'));
-    orders.forEach((o) => {
+    const rows = orders.filter((o) => match([o.service, o.details, o.status, o.budget, who(o.client_id)]));
+    if (!rows.length)
+      return box.append(
+        el('div', 'empty', orders.length ? 'No orders match your search.' : 'No orders yet. When a client places one, it shows up here.'),
+      );
+    rows.forEach((o) => {
       const c = el('div', 'item'),
         r = el('div', 'row'),
         l = el('div');
@@ -250,7 +281,7 @@
           who(o.client_id) + ' · ' + day(o.created_at) + (o.budget ? ' · budget ' + o.budget : ''),
         ),
       );
-      r.append(l);
+      r.append(l, el('span', 'pill s-' + o.status, o.status.replace('_', ' ')));
       c.append(r);
       if (o.details) c.append(el('div', 'details', o.details));
       c.append(payBlock(o));
@@ -321,9 +352,12 @@
   function drawProjects() {
     const box = $('lProjects');
     box.replaceChildren();
-    if (!projects.length)
-      return box.append(el('div', 'empty', 'No projects yet. Create one from an order or with New project.'));
-    projects.forEach((p) => {
+    const rows = projects.filter((p) => match([p.title, p.service, p.status, who(p.client_id)]));
+    if (!rows.length)
+      return box.append(
+        el('div', 'empty', projects.length ? 'No projects match your search.' : 'No projects yet. Create one from an order or with New project.'),
+      );
+    rows.forEach((p) => {
       const c = el('div', 'item'),
         r = el('div', 'row'),
         l = el('div');
@@ -331,7 +365,7 @@
       const e = el('button', 'btn ghost sm', 'Edit');
       e.type = 'button';
       e.onclick = () => openDlg(p);
-      r.append(l, e);
+      r.append(l, el('span', 'pill s-' + p.status, p.status), e);
       c.append(r);
       const b = el('div', 'bd');
       const i = el('i');
@@ -360,8 +394,9 @@
   function drawClients() {
     const box = $('lClients');
     box.replaceChildren();
-    if (!clients.length) return box.append(el('div', 'empty', 'No clients yet.'));
-    clients.forEach((cl) => {
+    const rows = clients.filter((c) => match([c.full_name, c.email, c.phone]));
+    if (!rows.length) return box.append(el('div', 'empty', clients.length ? 'No clients match your search.' : 'No clients yet.'));
+    rows.forEach((cl) => {
       const c = el('div', 'item'),
         r = el('div', 'row'),
         l = el('div');
@@ -591,6 +626,11 @@
       .subscribe();
   }
   $('out').onclick = () => sb.auth.signOut();
+  $('pq').oninput = () => {
+    drawOrders();
+    drawProjects();
+    drawClients();
+  };
   sb.auth.onAuthStateChange((ev, session) => {
     if (ev === 'SIGNED_OUT') {
       location.reload();

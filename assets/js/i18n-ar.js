@@ -116,6 +116,7 @@
  "Online stores": "متاجر أونلاين",
  "Booking systems": "أنظمة حجز",
  "Discord bots": "بوتات ديسكورد",
+ "Discord": "ديسكورد",
  "Desktop programs": "برامج ديسكتوب",
  "QUOTE": "السعر",
  "Before code": "قبل الكود",

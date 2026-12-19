@@ -1,50 +1,30 @@
-<!doctype html>
-<html lang="en" data-demo="admin">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Store admin panel – add unlimited products</title>
-    <meta name="description" content="Sample project by buildIt: an admin panel where you add unlimited products and see your store update instantly." />
-    <meta name="theme-color" content="#6c4cf5" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%236c4cf5'/%3E%3Cpath d='M12 14h16M12 20h16M12 26h10' stroke='white' stroke-width='3.500' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="demo.css" />
-    <link rel="stylesheet" href="admin-demo.css" />
-    <link rel="stylesheet" href="demo-pro.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap"><link rel="stylesheet" href="rebuild.css"></head>
-  <body>
-    <div class="demo-bar">
-      <span>This is a sample project built by buildIt. Manage products, keys, orders, reviews and users.</span>
-      <div class="r"><a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a></div>
-    </div>
-    <main class="wrap">
-      <div class="hero"><h1>Add unlimited products from your own admin panel</h1><p>No developer, no limit. Create a product and it shows up in your store straight away.</p></div>
-      <div id="stats"></div><div id="tabs"></div>
-      <div class="split">
-        <section class="panel" aria-label="Admin panel">
-          <div class="ph"><b>Admin panel</b><span id="cnt"></span></div>
-          <form id="f" novalidate>
-            <input id="n" type="text" maxlength="40" placeholder="Product name" aria-label="Product name" />
-            <div class="two"><input id="p" type="number" min="1" step="1" placeholder="Price ($)" aria-label="Price" /><input id="s" type="number" min="0" step="1" placeholder="Stock" aria-label="Stock" /></div>
-            <select id="c" aria-label="Category"><option>Decor</option><option>Kitchen</option><option>Lighting</option><option>Gifts</option></select>
-            <label>Photo <input id="ph" type="file" accept="image/*" /></label>
-            <img id="prev" alt="Photo preview" hidden /><button type="button" id="nophoto" hidden>Remove photo</button>
-            <div class="form-err" id="err" role="alert"></div>
-            <button class="btn" type="submit" id="go">Add product</button><button type="button" id="cancel" hidden>Cancel edit</button>
-          </form>
-          <input id="q" type="search" placeholder="Search…" aria-label="Search" />
-          <div id="extra"></div>
-          <div class="list" id="list"></div>
-        </section>
-        <section aria-label="Your store">
-          <div class="ph store"><b>Your store</b><span>Live preview</span></div>
-          <div class="shop" id="shop"></div>
-        </section>
-      </div>
-      <footer><span>Nest &amp; Co is a sample store</span><span>Admin panels by <a href="../index.html">buildIt</a></span></footer>
-    </main>
-    <script src="demo.js"></script>
-    <script src="admin-demo.js"></script>
-    <script src="demo-pro.js"></script>
-  <script src="rebuild.js"></script></body>
-</html>
+<!doctype html><html lang="en" data-demo="admin"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Shopboard – store admin panel</title>
+<meta name="description" content="Sample project by buildIt: a store admin panel where you add unlimited products, manage orders and customers.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%234f46e5'/%3E%3Crect x='9' y='22' width='6' height='10' fill='%23fff'/%3E%3Crect x='17' y='14' width='6' height='18' fill='%23fff'/%3E%3Crect x='25' y='8' width='6' height='24' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>:root{--bg:#f4f5fb;--w:#fff;--ink:#1c1d3a;--m:#6b6e92;--l:#e3e5f2;--t:#4f46e5;--d:#3730a3;--s:#eceaff;--hf:'Plus Jakarta Sans',system-ui,sans-serif;--r:16px}
+h1,h2,h3{letter-spacing:-.02em}.hero:before{display:none}.tb input,.tb select{border:1.5px solid var(--l);border-radius:8px;padding:5px 8px;background:var(--w);width:90px}.tb select{width:auto}.tg{width:46px;height:26px;border-radius:99px;background:var(--l);border:0;position:relative;cursor:pointer;transition:.3s}.tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}.tg.on{background:var(--t)}.tg.on:after{left:23px}.sr{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--l)}.sr:last-child{border:0}.add{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:20px}.add input,.add select{padding:11px 14px;border-radius:12px;border:1.5px solid var(--l);background:var(--w);min-width:0}@media(max-width:760px){.add{grid-template-columns:1fr 1fr}}</style></head><body>
+<script src="kit.js"></script>
+<script>
+(function(){'use strict';var K=Kit,$=K.$,E=function(n){return K.fmt(n)+' EGP'};
+var PR=[{n:'Linen cushion',p:390,s:42,c:'Textiles'},{n:'Stoneware mug set',p:480,s:18,c:'Kitchen'},{n:'Arc floor lamp',p:2400,s:6,c:'Lighting'},{n:'Ribbed vase',p:650,s:0,c:'Decor'},{n:'Olive wood board',p:520,s:27,c:'Kitchen'}],
+OR=[['#2041','Mona Adel',1240,'Paid'],['#2040','Karim Samy',480,'Shipped'],['#2039','Dina Hossam',2400,'Pending'],['#2038','Omar Tarek',910,'Delivered'],['#2037','Salma Nabil',650,'Shipped'],['#2036','Hany Magdy',3200,'Delivered']],
+CU=[['Mona Adel',12,14800],['Karim Samy',7,6200],['Dina Hossam',5,9100],['Omar Tarek',9,7300],['Salma Nabil',3,2100],['Hany Magdy',15,22400]],
+ST={'Paid':'','Shipped':'y','Pending':'r','Delivered':'g'},SE=[['Email me about new orders',1],['Low stock alerts',1],['Show out-of-stock items',0],['Accept cash on delivery',1]];
+function pill(s){return'<span class="pill '+ST[s]+'">'+s+'</span>'}
+function bars(v,l){return'<div class="bars" style="margin-bottom:30px">'+v.map(function(x,i){return'<div style="--h:'+x+'%;--i:'+i+'"><span>'+l[i]+'</span></div>'}).join('')+'</div>'}
+function prow(){return PR.map(function(p,i){return'<tr><td><b>'+p.n+'</b></td><td>'+p.c+'</td><td><input type="number" data-o="pr" data-i="'+i+'" value="'+p.p+'"></td><td>'+(p.s?p.s+' in stock':'<span class="pill r">Sold out</span>')+'</td><td><button class="btn o sm" data-a="del" data-i="'+i+'">Delete</button></td></tr>'}).join('')}
+var pages={dashboard:function(){return'<section class="top"><div class="wrap"><span class="eb">Welcome back</span><h1 style="font-size:clamp(32px,5vw,56px)">Dashboard</h1></div></section><section style="padding-top:16px"><div class="wrap"><div class="gr" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+[['Sales today',48200,' EGP'],['Orders',64,''],['Customers',1280,''],['Products',PR.length,'']].map(function(k,i){return'<div class="kpi rv" style="--i:'+i+'">'+K.num(k[1],k[2])+'<small>'+k[0]+'</small></div>'}).join('')+'</div><div class="g2" style="margin-top:20px"><div class="card"><h3>Sales this week</h3>'+bars([45,62,50,78,70,92,64],['Sat','Sun','Mon','Tue','Wed','Thu','Fri'])+'</div><div class="card"><h3 style="margin-bottom:12px">Recent orders</h3>'+OR.slice(0,4).map(function(o){return'<div class="sr"><span><b>'+o[0]+'</b><br><small>'+o[1]+'</small></span>'+pill(o[3])+'</div>'}).join('')+'</div></div></div></section>'},
+products:function(){return K.head('Catalog','Products')+'<section style="padding-top:10px"><div class="wrap"><p style="margin-bottom:16px"><span class="pill g">Unlimited products</span> <small>Add as many as you want. No limits.</small></p><div class="add"><input id="an" placeholder="Product name"><input id="ap" type="number" placeholder="Price"><input id="as" type="number" placeholder="Stock"><select id="ac"><option>Decor</option><option>Kitchen</option><option>Lighting</option><option>Textiles</option></select><button class="btn" data-a="add">Add product</button></div><div class="sc"><table class="tb"><thead><tr><th>Product</th><th>Category</th><th>Price (EGP)</th><th>Stock</th><th></th></tr></thead><tbody id="pt">'+prow()+'</tbody></table></div><p id="pc" style="margin-top:14px;color:var(--m)">'+PR.length+' products</p></div></section>'},
+orders:function(){return K.head('Sales','Orders')+'<section style="padding-top:10px"><div class="wrap sc"><table class="tb"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>'+OR.map(function(o,i){return'<tr><td><b>'+o[0]+'</b></td><td>'+o[1]+'</td><td>'+E(o[2])+'</td><td><select data-o="st" data-i="'+i+'">'+Object.keys(ST).map(function(s){return'<option'+(s==o[3]?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table></div></section>'},
+customers:function(){return K.head('People','Customers')+'<section style="padding-top:10px"><div class="wrap gr">'+CU.map(function(c,i){return'<div class="card rv" style="--i:'+i%3+'"><h3>'+c[0]+'</h3><small>'+c[1]+' orders</small><p style="color:var(--t);font:700 22px var(--hf)">'+E(c[2])+'</p><div class="pg"><i style="--v:'+Math.min(100,c[2]/250)+'%"></i></div></div>'}).join('')+'</div></section>'},
+settings:function(){return K.head('Preferences','Settings')+'<section style="padding-top:10px"><div class="wrap" style="max-width:680px"><div class="card" style="padding:8px 24px">'+SE.map(function(s,i){return'<div class="sr"><span>'+s[0]+'</span><button class="tg'+(s[1]?' on':'')+'" data-a="tg" data-i="'+i+'" aria-label="toggle"></button></div>'}).join('')+'</div></div></section>'}};
+K.run({name:'Shopboard',logo:'<i>S</i>Shopboard',home:'dashboard',nav:[['dashboard','Dashboard'],['products','Products'],['orders','Orders'],['customers','Customers'],['settings','Settings']],pages:pages,
+input:function(e){var i=+e.dataset.i;if(e.dataset.o=='pr'){PR[i].p=+e.value||0}if(e.dataset.o=='st'){OR[i][3]=e.value;K.toast('Order '+OR[i][0]+' marked '+e.value)}},
+click:function(a,x){var i=+x.dataset.i;if(a=='tg'){SE[i][1]=!SE[i][1];x.classList.toggle('on')}
+if(a=='del'){PR.splice(i,1);$('#pt').innerHTML=prow();$('#pc').textContent=PR.length+' products';K.toast('Product deleted')}
+if(a=='add'){var n=$('#an').value.trim();if(!n){K.toast('Enter a product name');return}PR.unshift({n:n,p:+$('#ap').value||0,s:+$('#as').value||0,c:$('#ac').value});$('#pt').innerHTML=prow();$('#pc').textContent=PR.length+' products';$('#an').value='';K.toast('Product added')}}});
+})();
+</script><script src="demobar.js"></script></body></html>

@@ -1,4 +1,25 @@
-body{background:#04050d;color:#e9efff;font-family:system-ui;max-width:900px;margin:auto;padding:16px}a{color:#a98bff}
-input,select,textarea,button{font:inherit;padding:9px;margin:4px;border-radius:8px;border:1px solid #262b4a;background:#0b1024;color:inherit}
-button{cursor:pointer}button.on{background:#a98bff;color:#000}.row,.stat{border:1px solid #262b4a;border-radius:10px;padding:10px;margin:8px 0}
-#stats{display:flex;gap:8px;flex-wrap:wrap}.stat{flex:1;min-width:120px}
+/* Styles for admin-store.html (the shared look is in pro.css). */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #04050d; color: #e9efff; font: 400 15.5px/1.5 'Barlow', system-ui, sans-serif; }
+h1 { font-family: 'Barlow Condensed', 'Barlow', system-ui, sans-serif; margin: 0; line-height: 1.1; }
+a { color: #a98bff; }
+#msg:empty { display: none; }
+#msg { color: #ff9a9a; }
+input, select, textarea, button { font: inherit; color: inherit; border-radius: 10px; border: 1.5px solid #262b4a; background: #0b1024; padding: 9px 13px; }
+textarea { width: 100%; min-height: 90px; }
+button { cursor: pointer; transition: transform 0.15s, background 0.2s, border-color 0.2s; }
+button:hover { border-color: #a98bff; }
+#stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.stat { background: linear-gradient(180deg, rgba(20, 26, 56, 0.9), #0b1024); border: 1.5px solid #262b4a; border-radius: 14px; padding: 14px 16px; margin: 0; }
+#tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+#tabs button { border-radius: 99px; padding: 7px 18px; color: #9aa8c7; }
+#tabs button.on { background: #a98bff; border-color: #a98bff; color: #0a0620; font-weight: 600; }
+#q { width: 100%; max-width: 360px; margin-bottom: 12px; }
+#form { display: flex; flex-wrap: wrap; gap: 10px; background: #0b1024; border: 1.5px dashed #262b4a; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+#form > * { margin: 0; }
+#form button { background: #a98bff; color: #0a0620; border-color: #a98bff; font-weight: 600; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; background: #0b1024; border: 1.5px solid #262b4a; border-radius: 12px; padding: 11px 14px; margin: 8px 0; transition: border-color 0.2s; }
+.row:hover { border-color: rgba(169, 139, 255, 0.45); }
+.row > span:first-child { flex: 1; min-width: 180px; word-break: break-word; }
+.row button { padding: 6px 13px; font-size: 13.5px; }

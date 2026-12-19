@@ -40,21 +40,36 @@
     load();
     cards.forEach(function (c, i) { c.classList.toggle('on', i === best); dots[i].classList.toggle('on', i === best); });
   }
-  /* each demo is a whole page, so load only the one on screen and its two neighbours */
-  var near = !('IntersectionObserver' in window);
-  function load() {
+  /* each demo is a whole page, so keep only a few alive at once.
+     Desktop: the one on screen plus its two neighbours. Phones: just the one on screen,
+     and only once the swipe has settled. Everything else is unloaded to free memory. */
+  var lite = matchMedia('(max-width: 900px), (pointer: coarse)').matches,
+    reach = lite ? 0 : 1,
+    near = !('IntersectionObserver' in window),
+    settle = 0;
+  function sync() {
     if (!near) return;
-    [-1, 0, 1].forEach(function (k) {
-      var f = cards[(cur + k + cards.length) % cards.length].querySelector('iframe[data-src]');
-      if (f) {
-        f.src = f.getAttribute('data-src');
-        f.removeAttribute('data-src');
-      }
+    var want = {};
+    for (var k = -reach; k <= reach; k++) want[(cur + k + cards.length) % cards.length] = 1;
+    cards.forEach(function (c, i) {
+      var f = c.querySelector('iframe');
+      if (!f) return;
+      var src = f.getAttribute('data-src') || f.getAttribute('data-url');
+      if (!src) return;
+      f.setAttribute('data-url', src);
+      f.removeAttribute('data-src');
+      var live = f.getAttribute('data-live') === '1';
+      if (want[i] && !live) { f.src = src; f.setAttribute('data-live', '1'); }
+      else if (!want[i] && live) { f.src = 'about:blank'; f.setAttribute('data-live', '0'); }
     });
+  }
+  function load() {
+    clearTimeout(settle);
+    settle = setTimeout(sync, near && !lite ? 0 : 220);
   }
   if (!near)
     new IntersectionObserver(function (es, o) {
-      if (es[0].isIntersecting) { near = true; o.disconnect(); load(); }
+      if (es[0].isIntersecting) { near = true; o.disconnect(); sync(); }
     }, { rootMargin: '300px 0px' }).observe(track);
   var tick = false;
   track.addEventListener('scroll', function () {

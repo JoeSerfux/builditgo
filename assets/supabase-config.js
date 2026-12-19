@@ -16,7 +16,7 @@ window.BUILDIT_CONFIG = {
   },
   // Contact channels shown on the site. Fill in the ones you use; empty ones stay hidden.
   // whatsapp: number with country code, e.g. '201001234567'. telegram: username without @. discord: invite link.
-  CONTACT: { whatsapp: '201010569441', telegram: '', discord: '' },
+  CONTACT: { whatsapp: '201010569441', telegram: '', discord: 'https://discord.gg/QExWQGc7kx' },
 
   // Dollar to Egyptian pound rate. 0 = show dollars only.
   EGP_RATE: 0,

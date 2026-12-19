@@ -43,8 +43,9 @@
     var root = document.documentElement, cv = document.getElementById('space'), cx = cv.getContext('2d');
     var W, H, D, S = [], mx = 0, my = 0, tx = 0, ty = 0, run = true, t0 = Date.now(), sh = null, nextSh = 5;
     function size() {
-      D = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * D; H = cv.height = innerHeight * D;
-      var n = Math.round(Math.min(420, innerWidth * innerHeight / 3200)); S = [];
+      var lite = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+      D = lite ? 1 : Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * D; H = cv.height = innerHeight * D;
+      var n = Math.round(Math.min(lite ? 140 : 420, innerWidth * innerHeight / 3200)); S = [];
       for (var i = 0; i < n; i++) S.push({ x: Math.random(), y: Math.random(), z: Math.random() * 0.9 + 0.1, h: Math.random(), p: Math.random() * 6.28 });
     }
     size(); addEventListener('resize', size);

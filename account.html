@@ -21,8 +21,9 @@
     <link rel="stylesheet" href="assets/css/account.css" />
     <link rel="stylesheet" href="assets/css/mission-pages.css" />
     <script src="assets/js/lang.js"></script>
+  <link rel="stylesheet" href="assets/css/pro.css" />
   </head>
-  <body>
+  <body data-pro="account">
     <div class="top">
       <div class="wrap">
         <a class="logo" href="index.html">build<b>It</b></a>
@@ -119,19 +120,19 @@
           </div>
         </div>
         <h2 class="h2">Current project</h2>
-        <div class="list" id="featured"></div>
+        <div class="list" id="featured"><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div>
         <h2 class="h2">Latest order</h2>
-        <div class="list" id="latestOrder"></div>
+        <div class="list" id="latestOrder"><div class="sk s"></div></div>
       </section>
 
-      <section id="t-projects" class="pane" hidden><div class="list" id="projects"></div></section>
+      <section id="t-projects" class="pane" hidden><div class="list" id="projects"><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div></section>
 
       <section id="t-orders" class="pane" hidden>
         <div class="phead">
           <span class="muted">Every request you sent us.</span
           ><button class="btn sm" id="newOrder" type="button">New order</button>
         </div>
-        <div class="list" id="orders"></div>
+        <div class="list" id="orders"><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div>
       </section>
 
       <section id="t-settings" class="pane" hidden>
@@ -215,5 +216,6 @@
     <script src="assets/js/account.js"></script>
       <script src="assets/js/mission-pages.js"></script>
     <script src="assets/js/scroll-slider.js"></script>
+  <script src="assets/js/pro.js"></script>
   </body>
 </html>

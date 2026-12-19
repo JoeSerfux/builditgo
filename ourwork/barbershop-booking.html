@@ -1,118 +1,105 @@
-<!doctype html>
-<html lang="en" data-demo="barber">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Fade &amp; Co Barbershop – book your chair</title>
-    <meta
-      name="description"
-      content="Sample project by buildIt: a barbershop website where customers pick a barber, a service and a time."
-    />
-    <meta name="theme-color" content="#17233b" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2317233b'/%3E%3Cpath d='M10 30L30 10' stroke='%23c63d2f' stroke-width='6'/%3E%3C/svg%3E"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="demo.css" />
-    <link rel="stylesheet" href="barbershop-booking.css" />
-    <link rel="stylesheet" href="demo-pro.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Libre+Franklin:wght@400;600&display=swap"><link rel="stylesheet" href="rebuild.css"></head>
-  <body>
-    <div class="demo-bar">
-      <span>This is a sample project built by buildIt. Everything on this page works.</span>
-      <div class="r">
-        <a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a>
-      </div>
-    </div>
-    <div class="pole" aria-hidden="true"></div>
-    <main class="wrap">
-      <div class="top">
-        <a class="logo" href="#top">FADE <b>&amp;</b> CO</a><a class="btn" href="#book">Book a chair</a>
-      </div>
-      <div class="hero" id="top">
-        <div>
-          <h1>Sharp cut.<br />No waiting.</h1>
-          <p>
-            Pick your barber, pick your cut, pick a time. We keep your chair ready, so you walk in and walk
-            out looking good.
-          </p>
-          <a class="btn" href="#book">Book a chair</a>
-        </div>
-        <div class="prices" aria-label="Prices">
-          <div>
-            <span>Haircut<small>30 min</small></span
-            ><b>$12</b>
-          </div>
-          <div>
-            <span>Beard trim<small>20 min</small></span
-            ><b>$8</b>
-          </div>
-          <div>
-            <span>Haircut and beard<small>45 min</small></span
-            ><b>$18</b>
-          </div>
-          <div>
-            <span>Kids cut<small>25 min</small></span
-            ><b>$9</b>
-          </div>
-        </div>
-      </div>
-      <section id="book" style="padding-top: 20px">
-        <h2>Book your chair</h2>
-        <div class="book">
-          <div class="panel">
-            <button class="quick" id="next" type="button">⚡ Find my next free time</button>
-            <span class="lbl">1. Barber</span>
-            <div class="opts" id="barber"></div>
-            <span class="lbl">2. Service</span>
-            <div class="opts" id="svc"></div>
-            <span class="lbl">3. Day</span>
-            <div class="days" id="days"></div>
-            <span class="lbl">4. Time</span>
-            <div class="slots" id="slots">
-              <span class="empty">Pick a barber and a day to see free times.</span>
-            </div>
-            <span class="lbl">5. Your details</span>
-            <input id="nm" type="text" placeholder="Your name" autocomplete="name" />
-            <input id="ph" type="tel" placeholder="Phone or WhatsApp" autocomplete="tel" />
-          </div>
-          <div class="panel sum">
-            <div id="box">
-              <h3 style="font-size: 26px">Your booking</h3>
-              <div class="row"><span>Barber</span><b id="r-b">Not chosen</b></div>
-              <div class="row"><span>Service</span><b id="r-s">Not chosen</b></div>
-              <div class="row"><span>When</span><b id="r-t">Not chosen</b></div>
-              <div class="total"><span>Price</span><strong id="r-p">$0</strong></div>
-              <small style="color: var(--muted)">Pay at the shop. Free to cancel until 2 hours before.</small>
-              <button class="btn" id="go" type="button">Confirm booking</button>
-              <div class="err" id="err" role="alert"></div>
-            </div>
-            <div class="done" id="done" hidden>
-              <h3>You are booked</h3>
-              <p id="d-line"></p>
-              <ul>
-                <li>Confirmation sent to your phone</li>
-                <li>Reminder 2 hours before</li>
-                <li>Your barber has it on his calendar</li>
-              </ul>
-              <button class="btn" id="cal" type="button">Add to my calendar</button>
-              <button class="btn ghost" id="again" type="button">Book another</button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <footer>
-        <span>© 2026 Fade &amp; Co (a fictional barbershop) · Mon to Sat, 11 AM to 8 PM · Closed Sunday</span
-        ><span>Booking system by <a href="../index.html">buildIt</a></span>
-      </footer>
-    </main>
-    <div class="pole" aria-hidden="true"></div>
-    <script src="demo.js"></script>
-    <script src="barbershop-booking.js"></script>
-    <script src="demo-pro.js"></script>
-  <script src="rebuild.js"></script></body>
-</html>
+<!doctype html><html lang="en" data-demo="barber"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fade &amp; Co Barbershop – book your chair</title>
+<meta name="description" content="Sample project by buildIt: a full barbershop website with services, barbers, gallery and online booking.">
+<meta name="theme-color" content="#17233b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2317233b'/%3E%3Cpath d='M10 30L30 10' stroke='%23c63d2f' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--n:#17233b;--n2:#1f2f4e;--r:#c63d2f;--c:#f3e9dc;--m:#9db0cf;--l:rgba(255,255,255,.13)}
+*{box-sizing:border-box;margin:0}body{font:16px/1.6 Barlow,system-ui,sans-serif;background:var(--n);color:#f4f1ea;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1}h1{font-size:clamp(52px,10vw,130px);font-weight:700}h2{font-size:clamp(34px,5vw,58px)}h3{font-size:26px}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}small{color:var(--m)}.wrap{width:min(1160px,90vw);margin:auto}
+.eb{display:block;font:600 14px 'Barlow Condensed';letter-spacing:.25em;text-transform:uppercase;color:var(--r);margin-bottom:12px}
+#hd{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 5vw;transition:.35s}#hd.solid{background:rgba(23,35,59,.92);backdrop-filter:blur(10px);padding:9px 5vw;border-bottom:1px solid var(--l)}
+.logo{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700}.pole{width:14px;height:34px;border-radius:7px;border:2px solid #fff;background:repeating-linear-gradient(-45deg,var(--r) 0 6px,#fff 6px 12px,#2b5fa8 12px 18px);background-size:100% 36px;animation:pole 1.2s linear infinite}@keyframes pole{to{background-position:0 36px}}
+nav{display:flex;gap:22px;align-items:center}nav a{font:600 17px 'Barlow Condensed';letter-spacing:.08em;text-transform:uppercase;color:#d5deee;position:relative}nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--r);transition:.3s}nav a:hover:after,nav a.on:after{width:100%}nav a.on{color:#fff}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--r);color:#fff;font:700 18px 'Barlow Condensed';letter-spacing:.1em;text-transform:uppercase;padding:14px 30px;border-radius:4px;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px -10px rgba(198,61,47,.8)}.btn.o{background:transparent;border:2px solid #fff}.btn:disabled{opacity:.4;pointer-events:none}
+nav a.btn:after{display:none}
+.pg{animation:pgin .55s cubic-bezier(.2,.8,.2,1)}@keyframes pgin{from{opacity:0;transform:translateY(18px)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}.rv.in{opacity:1;transform:none}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 60% at 75% 40%,#2b4272,transparent),var(--n)}
+.hero:before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(-45deg,transparent 0 40px,rgba(255,255,255,.025) 40px 80px);animation:slide 20s linear infinite}@keyframes slide{to{transform:translate(80px,0)}}
+.hin{position:relative;z-index:2;width:min(1160px,90vw);margin:auto;padding:130px 0 90px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.hin h1 span{display:block;animation:wup .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*120ms + .2s)}.hin h1 span:nth-child(2){color:var(--r)}@keyframes wup{from{opacity:0;transform:translateY(.5em)}}
+.hin p{max-width:480px;color:#d5deee;font-size:18px;margin:22px 0 30px}.cs{display:flex;gap:14px;flex-wrap:wrap}
+.hf{width:min(360px,80%);margin:auto;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}@keyframes fl{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.sc{position:absolute;right:6vw;bottom:8vh;font-size:60px;animation:snip 1.6s ease-in-out infinite}@keyframes snip{50%{transform:rotate(-14deg) scale(1.1)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:56px 0;text-align:center;border-block:1px solid var(--l)}.stats b{display:block;font:700 62px/1 'Barlow Condensed';color:var(--r)}
+section{padding:84px 0}.sh{margin-bottom:34px}.alt{background:var(--n2)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}.tabs button{background:transparent;border:1px solid var(--l);padding:8px 20px;border-radius:99px;cursor:pointer;font:600 16px 'Barlow Condensed';letter-spacing:.08em;text-transform:uppercase;transition:.25s}.tabs button.on,.tabs button:hover{background:var(--r);border-color:var(--r)}
+.it{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:20px 8px;border-bottom:1px dashed var(--l);animation:cin .6s both;animation-delay:calc(var(--i)*60ms);transition:.3s}.it:hover{background:rgba(255,255,255,.04);padding-inline:20px}.it b{font:700 28px 'Barlow Condensed';letter-spacing:.03em;text-transform:uppercase}.it .pp{font:700 30px 'Barlow Condensed';color:var(--r)}@keyframes cin{from{opacity:0;transform:translateX(-24px)}}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.bc{display:block;background:var(--n2);border:1px solid var(--l);border-radius:10px;overflow:hidden;text-align:center;padding-bottom:24px;transition:.35s}.bc:hover{transform:translateY(-8px);border-color:var(--r)}.bc svg{width:100%;display:block;background:linear-gradient(160deg,#2b4272,#17233b)}.bc h3{margin-top:16px}.tg{display:inline-block;margin:8px 4px 0;font-size:13px;border:1px solid var(--l);padding:2px 12px;border-radius:99px;color:var(--m)}
+.mq{overflow:hidden;white-space:nowrap;padding:26px 0;background:var(--r)}.mq div{display:inline-block;animation:mq 30s linear infinite;font:700 34px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.06em}@keyframes mq{to{transform:translateX(-50%)}}
+.cta{text-align:center;padding:70px 20px;border:2px solid var(--l);border-radius:14px;background:linear-gradient(135deg,var(--n2),#2b2340)}
+.top{padding:140px 0 20px}.ba{position:relative;aspect-ratio:1;max-width:460px;margin:auto;border-radius:14px;overflow:hidden;border:1px solid var(--l);--p:50%}.ba>svg{position:absolute;inset:0;width:100%;height:100%}.ba .af{clip-path:inset(0 calc(100% - var(--p)) 0 0)}.ba i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;margin-left:-1px}.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.ba em{position:absolute;top:12px;font:700 15px 'Barlow Condensed';letter-spacing:.1em;background:rgba(0,0,0,.5);padding:2px 10px;border-radius:4px;font-style:normal}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:40px}.gl div{border-radius:12px;overflow:hidden;border:1px solid var(--l);transition:.4s}.gl div:hover{transform:scale(1.05) rotate(-1deg);border-color:var(--r)}.gl svg{display:block;width:100%;background:linear-gradient(160deg,#2b4272,#17233b)}
+.bk{display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:start}.stp{display:flex;gap:8px;margin-bottom:26px}.stp i{flex:1;height:5px;border-radius:5px;background:var(--l);transition:.5s}.stp i.on{background:var(--r)}
+.opt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.o{cursor:pointer;background:var(--n2);border:2px solid var(--l);border-radius:10px;padding:16px;text-align:left;transition:.25s;animation:cin .5s both;animation-delay:calc(var(--i)*50ms)}.o:hover{border-color:#fff}.o.on{border-color:var(--r);background:rgba(198,61,47,.15)}.o b{display:block;font:700 22px 'Barlow Condensed';text-transform:uppercase}.o.x{opacity:.3;pointer-events:none;text-decoration:line-through}
+.sum{position:sticky;top:90px;background:var(--n2);border:1px solid var(--l);border-radius:12px;padding:24px;display:grid;gap:10px}.row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--l);padding-bottom:8px}.row span:first-child{color:var(--m)}
+input:not([type=range]){background:rgba(255,255,255,.07);border:1px solid var(--l);border-radius:8px;padding:12px;width:100%;margin-top:10px;outline:0}input:focus{border-color:var(--r)}
+.tk{text-align:center;background:var(--c);color:#17233b;border-radius:14px;padding:40px 24px;max-width:460px;margin:0 auto;animation:pgin .7s both}.tk h2{color:var(--r)}.tk .row{padding:8px 0;border-color:#b9ab98}.tk .row span:first-child{color:#6b6254}.cf{position:fixed;top:-10px;width:10px;height:14px;z-index:60;animation:cf 2.4s ease-in forwards;pointer-events:none}@keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:40px}.hr{display:flex;justify-content:space-between;border-bottom:1px dashed var(--l);padding:10px 0}
+footer{border-top:1px solid var(--l);padding:44px 5vw;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;color:var(--m);font-size:14px}footer a{color:var(--r);font-weight:600}
+#toast{position:fixed;left:50%;bottom:26px;z-index:50;transform:translate(-50%,30px);background:var(--r);color:#fff;font-weight:600;padding:12px 24px;border-radius:99px;opacity:0;pointer-events:none;transition:.4s}#toast.on{opacity:1;transform:translate(-50%,0)}
+.gb{position:fixed;right:18px;bottom:18px;z-index:40;background:#fff;color:#111;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(max-width:900px){.hin,.bk,.cc{grid-template-columns:1fr}.hf,.sc{display:none}.stats{grid-template-columns:1fr 1fr}.sum{position:static}#hd{flex-wrap:wrap;gap:6px}nav{width:100%;overflow-x:auto;gap:16px;white-space:nowrap}.it{grid-template-columns:1fr auto}.it small{display:none}.top{padding-top:150px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+html.preview *,html.preview *:before{animation:none!important;transition:none!important}html.preview .rv{opacity:1;transform:none}html.preview .gb{display:none}
+html.preview,html.preview body{overflow:hidden}</style></head><body>
+<header id="hd"><a class="logo" href="#/"><i class="pole"></i>Fade &amp; Co</a><nav id="nv"><a data-p="home" href="#/">Home</a><a data-p="services" href="#/services">Services</a><a data-p="barbers" href="#/barbers">Barbers</a><a data-p="gallery" href="#/gallery">Gallery</a><a data-p="contact" href="#/contact">Contact</a><a class="btn" data-p="book" href="#/book" style="padding:8px 18px;font-size:16px">Book now</a></nav></header>
+<main id="app"></main>
+<footer><span>© Fade &amp; Co. Sample project by buildIt. Names, prices and people are made up.</span><a href="../index.html#work">← Back to buildIt</a></footer>
+<a class="gb" href="../index.html#plan">Get a site like this →</a><div id="toast"></div>
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)},pv=self!==top,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,still=pv||RM,app=$('#app'),io,tt;
+if(pv)document.documentElement.classList.add('preview');
+var SV=[['Classic cut',150,'45 min','Cuts'],['Skin fade',180,'50 min','Cuts'],['Kids cut',110,'30 min','Cuts'],['Beard trim',100,'25 min','Beard'],['Hot towel shave',140,'35 min','Beard'],['Cut + beard',250,'70 min','Combos'],['Groom package',600,'2 hr','Combos'],['Hair color',320,'90 min','Color']],
+BB=[{n:'Karim',r:'Master barber',s:['Skin fades','Design cuts'],h:24,y:10,k:1},{n:'Youssef',r:'Beard specialist',s:['Beard sculpting','Hot shaves'],h:200,y:8,k:3},{n:'Omar',r:'Color and style',s:['Color','Texture'],h:290,y:6,k:2}],
+B={b:-1,s:-1,d:-1,t:'',n:'',p:'',st:0},E=function(n){return n+' EGP'},TS=[];for(var m=600;m<=1170;m+=30)TS.push(('0'+Math.floor(m/60)).slice(-2)+':'+(m%60?'30':'00'));
+function face(k,beard,hue){var hair=['M28 54Q28 18 60 18Q92 18 92 54Q82 34 60 34Q38 34 28 54Z','M30 50Q34 22 60 22Q86 22 90 50Q80 38 60 38Q40 38 30 50Z','M26 56Q24 14 62 14Q70 6 84 16Q96 26 94 56Q84 30 60 32Q40 32 26 56Z','M32 44Q60 30 88 44Q60 36 32 44Z','M24 100Q18 20 60 18Q102 20 96 100Q92 40 60 36Q28 40 24 100Z','M30 46Q60 20 90 46Q60 30 30 46Z'][k%6],c='hsl('+hue+' 35% 18%)';
+return '<svg viewBox="0 0 120 120"><circle cx="60" cy="66" r="34" fill="hsl(28 45% '+(58+k*2)+'%)"/><path d="'+hair+'" fill="'+c+'"/>'+(beard?'<path d="M34 64Q60 104 86 64Q82 90 60 94Q38 90 34 64Z" fill="'+c+'"/>':'')+'<circle cx="48" cy="64" r="2.6" fill="#17233b"/><circle cx="72" cy="64" r="2.6" fill="#17233b"/><path d="M52 78Q60 84 68 78" stroke="#17233b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'}
+function inner(s){return s.replace(/<\/?svg[^>]*>/g,'')}
+function w(t){return t.split('|').map(function(x,i){return '<span style="--i:'+i+'">'+x+'</span>'}).join('')}
+function num(n,s){return '<b class="rv" data-n="'+n+'" data-s="'+(s||'')+'">0</b>'}
+function dl(i){var d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})}
+function taken(b,d,t){return ((b+1)*31+d*17+TS.indexOf(t)*7)*9301%233%5<2}
+var P={};
+P.home=function(){var rev='“Best fade in Cairo.” ★ “Booked in 30 seconds.” ★ “Zero waiting, ever.” ★ “Youssef’s beard work is art.” ★ “My son loves coming here.” ★ ';
+return '<section class="hero"><div class="hin"><div><span class="eb">Cairo · Since 2016</span><h1>'+w('Sharp cuts.|Zero waiting.')+'</h1><p>Pick your barber, pick your cut, pick your time. Your chair is ready when you walk in.</p><div class="cs"><a class="btn" href="#/book">Book your chair</a><a class="btn o" href="#/services">See prices</a></div></div><div><div class="hf">'+face(2,1,24)+'</div></div></div><span class="sc">✂</span></section>'
++'<div class="mq"><div>'+rev+rev+'</div></div><div class="wrap stats"><div>'+num(12000,'+')+'<small>Cuts a year</small></div><div>'+num(3,'')+'<small>Master barbers</small></div><div>'+num(4.9,'')+'<small>Average rating</small></div><div>'+num(0,'')+'<small>Minutes waiting</small></div></div>'
++'<section><div class="wrap"><span class="eb rv">What we do</span><h2 class="sh rv">Popular services</h2><div>'+SV.slice(0,4).map(function(s,i){return '<div class="it rv" style="--i:'+i+'"><b>'+s[0]+'</b><small>'+s[2]+'</small><span class="pp">'+E(s[1])+'</span></div>'}).join('')+'</div><p style="margin-top:30px"><a class="btn o" href="#/services">Full price list</a></p></div></section>'
++'<section class="alt"><div class="wrap"><span class="eb rv">The crew</span><h2 class="sh rv">Meet your barber</h2><div class="gr">'+BB.map(function(b,i){return '<a class="bc rv" style="--i:'+i+'" href="#/barbers">'+face(b.k,b.k!=2,b.h)+'<h3>'+b.n+'</h3><small>'+b.r+'</small></a>'}).join('')+'</div></div></section>'
++'<section><div class="wrap"><div class="cta rv"><h2>Your next cut starts here</h2><p style="color:var(--m);margin:14px 0 28px">Booking takes less than a minute. Free to change or cancel.</p><a class="btn" href="#/book">Book now</a></div></div></section>'};
+function head(e,t){return '<section class="top"><div class="wrap"><span class="eb">'+e+'</span><h1 style="font-size:clamp(48px,8vw,100px)">'+t+'</h1></div></section>'}
+P.services=function(){return head('Price list','Services')+'<section style="padding-top:36px"><div class="wrap"><div class="tabs">'+['All','Cuts','Beard','Combos','Color'].map(function(t,i){return '<button data-tab="'+t+'" class="'+(i?'':'on')+'">'+t+'</button>'}).join('')+'</div><div id="pl"></div><p style="margin-top:34px"><a class="btn" href="#/book">Book a service</a></p></div></section>'};
+function plist(t){$('#pl').innerHTML=SV.filter(function(s){return t=='All'||s[3]==t}).map(function(s,i){return '<div class="it" style="--i:'+i+'"><b>'+s[0]+'</b><small>'+s[2]+'</small><span class="pp">'+E(s[1])+'</span></div>'}).join('')}
+P.barbers=function(){return head('The crew','Our barbers')+'<section style="padding-top:36px"><div class="wrap"><div class="gr">'+BB.map(function(b,i){return '<div class="bc rv" style="--i:'+i+'">'+face(b.k,b.k!=2,b.h)+'<h3>'+b.n+'</h3><small>'+b.r+' · '+b.y+' years</small><div>'+b.s.map(function(s){return '<span class="tg">'+s+'</span>'}).join('')+'</div><p style="margin-top:16px"><a class="btn" style="padding:8px 20px;font-size:16px" href="#/book" data-pick="'+i+'">Book '+b.n+'</a></p></div>'}).join('')+'</div></div></section>'};
+P.gallery=function(){return head('Our work','Gallery')+'<section style="padding-top:20px"><div class="wrap"><p style="color:var(--m);margin-bottom:20px">Drag to see the difference.</p><div class="ba" id="ba"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#22345a"/>'+inner(face(4,1,24))+'</svg><svg class="af" viewBox="0 0 120 120"><rect width="120" height="120" fill="#2b4272"/>'+inner(face(1,1,24))+'</svg><em style="left:12px">BEFORE</em><em style="right:12px">AFTER</em><i></i><input type="range" min="0" max="100" value="50" aria-label="Before and after"></div><div class="gl">'+[0,1,2,3,4,5,6,7].map(function(i){return '<div class="rv" style="--i:'+(i%4)+'">'+face(i,i%2,[24,200,290,40][i%4])+'</div>'}).join('')+'</div></div></section>'};
+function bk(){var r=B.st,h='<div class="stp">'+[0,1,2,3].map(function(i){return '<i class="'+(i<=r?'on':'')+'"></i>'}).join('')+'</div>';
+if(r==0)h+='<h2 class="sh">Choose your barber</h2><div class="opt">'+BB.map(function(b,i){return '<button class="o'+(B.b==i?' on':'')+'" style="--i:'+i+'" data-b="'+i+'"><b>'+b.n+'</b><small>'+b.r+'</small></button>'}).join('')+'</div>';
+if(r==1)h+='<h2 class="sh">Choose a service</h2><div class="opt">'+SV.map(function(s,i){return '<button class="o'+(B.s==i?' on':'')+'" style="--i:'+i+'" data-s="'+i+'"><b>'+s[0]+'</b><small>'+s[2]+' · '+E(s[1])+'</small></button>'}).join('')+'</div>';
+if(r==2)h+='<h2 class="sh">Pick a day and time</h2><div class="opt" style="margin-bottom:22px">'+[0,1,2,3,4,5,6].map(function(i){return '<button class="o'+(B.d==i?' on':'')+'" style="--i:'+i+'" data-d="'+i+'"><b>'+dl(i)+'</b></button>'}).join('')+'</div>'+(B.d>=0?'<div class="opt">'+TS.map(function(t,i){return '<button class="o'+(B.t==t?' on':'')+(taken(B.b,B.d,t)?' x':'')+'" style="--i:'+(i%8)+'" data-t="'+t+'"><b>'+t+'</b></button>'}).join('')+'</div>':'<small>Choose a day to see free times.</small>');
+if(r==3)h+='<h2 class="sh">Your details</h2><input id="nm" placeholder="Your name" value="'+B.n+'"><input id="ph" type="tel" placeholder="Phone number" value="'+B.p+'">';
+h+='<p style="margin-top:30px;display:flex;gap:12px">'+(r?'<button class="btn o" data-nav="-1">Back</button>':'')+'<button class="btn" data-nav="1" id="nx">'+(r==3?'Confirm booking':'Next')+'</button></p>';
+$('#bk').innerHTML=h;ok();side()}
+function ok(){var r=B.st,g=r==0?B.b>-1:r==1?B.s>-1:r==2?!!B.t:(B.n&&B.p);$('#nx').disabled=!g}
+function side(){$('#sm').innerHTML='<h3>Your booking</h3>'+[['Barber',B.b>-1?BB[B.b].n:'—'],['Service',B.s>-1?SV[B.s][0]:'—'],['When',B.t?dl(B.d)+', '+B.t:'—'],['Price',B.s>-1?E(SV[B.s][1]):'—']].map(function(x){return '<div class="row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')}
+P.book=function(){return head('Online booking','Book your chair')+'<section style="padding-top:36px"><div class="wrap bk"><div id="bk"></div><aside class="sum" id="sm"></aside></div></section>'};
+function confirm(){var s=SV[B.s];$('#bk').innerHTML='<div class="tk"><h2>You’re booked!</h2><p style="margin:8px 0 20px">See you soon, '+B.n.replace(/</g,'&lt;')+'.</p><div class="row"><span>Barber</span><b>'+BB[B.b].n+'</b></div><div class="row"><span>Service</span><b>'+s[0]+'</b></div><div class="row"><span>When</span><b>'+dl(B.d)+', '+B.t+'</b></div><div class="row"><span>Price</span><b>'+E(s[1])+'</b></div><p style="margin-top:16px;font-size:13px;color:#6b6254">Demo only. Nothing was sent.</p><p style="margin-top:16px"><button class="btn" data-again>Book another</button></p></div>';
+if(!still)for(var i=0;i<60;i++)(function(){var c=document.createElement('i');c.className='cf';c.style.cssText='left:'+Math.random()*100+'vw;background:hsl('+[8,40,215,0][i%4]+' 80% 55%);animation-delay:'+Math.random()*.6+'s';document.body.appendChild(c);setTimeout(function(){c.remove()},3200)})()}
+P.contact=function(){var H=[['Mon – Thu','10:00 – 21:00'],['Fri','14:00 – 22:00'],['Sat – Sun','10:00 – 23:00']];return head('Find us','Contact')+'<section style="padding-top:36px"><div class="wrap cc"><div class="rv"><h3 style="margin-bottom:12px">Opening hours</h3>'+H.map(function(h){return '<div class="hr"><span>'+h[0]+'</span><b>'+h[1]+'</b></div>'}).join('')+'<p style="margin-top:20px;color:var(--m)">12 Road 9, Maadi, Cairo<br>+20 100 000 0000</p></div><form class="rv"><h3>Send a message</h3><input required placeholder="Your name"><input required type="email" placeholder="Email"><input required placeholder="How can we help?"><p style="margin-top:14px"><button class="btn">Send</button></p></form></div></section>'};
+function count(el){var n=+el.dataset.n,s=el.dataset.s||'',d=n%1?1:0,t0=performance.now();(function f(t){var k=Math.min((t-t0)/1300,1);k=1-Math.pow(1-k,3);el.textContent=(n*k).toFixed(d)+s;if(k<1)requestAnimationFrame(f)})(t0)}
+function fx(){var els=document.querySelectorAll('.rv');if(io)io.disconnect();if(still||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');if(e.dataset.n)e.textContent=(+e.dataset.n).toFixed((+e.dataset.n)%1?1:0)+(e.dataset.s||'')});return}
+io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.n)count(e.target);io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
+function route(){var p=(location.hash.replace('#/','').replace('#','').split('/')[0])||'home',fn=P[p]||P.home;app.innerHTML='<div class="pg">'+fn()+'</div>';document.querySelectorAll('#nv a').forEach(function(a){a.classList.toggle('on',a.dataset.p==p)});if(!pv)scrollTo({top:0,behavior:'instant'});if($('#pl'))plist('All');if($('#bk'))bk();fx()}
+addEventListener('hashchange',route);if(!pv)addEventListener('scroll',function(){$('#hd').classList.toggle('solid',scrollY>40)},{passive:true});
+document.addEventListener('click',function(e){var t=e.target,x;
+if(x=t.closest('[data-tab]')){document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b===x)});plist(x.dataset.tab)}
+else if(x=t.closest('[data-pick]')){B.b=+x.dataset.pick;B.st=1}
+else if(x=t.closest('[data-b]')){B.b=+x.dataset.b;bk()}else if(x=t.closest('[data-s]')){B.s=+x.dataset.s;bk()}else if(x=t.closest('[data-d]')){B.d=+x.dataset.d;B.t='';bk()}else if(x=t.closest('[data-t]')){B.t=x.dataset.t;bk()}
+else if(x=t.closest('[data-nav]')){if(+x.dataset.nav>0&&B.st==3)confirm();else{B.st+=+x.dataset.nav;bk()}}
+else if(t.closest('[data-again]')){B={b:-1,s:-1,d:-1,t:'',n:'',p:'',st:0};bk()}});
+document.addEventListener('input',function(e){var i=e.target;if(i.id=='nm'){B.n=i.value;ok()}else if(i.id=='ph'){B.p=i.value;ok()}else if(i.closest('#ba'))$('#ba').style.setProperty('--p',i.value+'%')});
+document.addEventListener('submit',function(e){e.preventDefault();toast('Thanks! This is a demo, nothing was sent.')});
+route()})();
+</script><script src="demobar.js"></script></body></html>

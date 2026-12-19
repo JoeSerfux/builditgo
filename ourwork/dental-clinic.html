@@ -1,319 +1,107 @@
-<!doctype html>
-<html lang="en" data-demo="dental">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Smilo Dental – book your visit online</title>
-    <meta
-      name="description"
-      content="Sample project by buildIt: a dental clinic website with a working online booking system."
-    />
-    <meta name="theme-color" content="#0e9f94" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e9f94'/%3E%3Cpath d='M12 13c0-3 3-4 5-3 2 1 4 1 6 0 2-1 5 0 5 3 0 5-2 6-2 11 0 4-1 7-3 7s-2-4-3-4-1 4-3 4-3-3-3-7c0-5-2-6-2-11z' fill='white'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="demo.css" />
-    <link rel="stylesheet" href="dental-clinic.css" />
-    <link rel="stylesheet" href="demo-pro.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap"><link rel="stylesheet" href="rebuild.css"></head>
-  <body>
-    <div class="demo-bar">
-      <span>This is a sample project built by buildIt. Everything on this page works.</span>
-      <div class="r">
-        <a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a>
-      </div>
-    </div>
-
-    <div class="nav">
-      <div class="wrap">
-        <a class="logo" href="#top"
-          ><svg viewBox="0 0 40 40" aria-hidden="true">
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2dbfae" />
-                <stop offset="1" stop-color="#08756f" />
-              </linearGradient>
-            </defs>
-            <rect width="40" height="40" rx="10" fill="url(#g)" />
-            <path
-              d="M12 13c0-3 3-4 5-3 2 1 4 1 6 0 2-1 5 0 5 3 0 5-2 6-2 11 0 4-1 7-3 7s-2-4-3-4-1 4-3 4-3-3-3-7c0-5-2-6-2-11z"
-              fill="#fff"
-            /></svg
-          ><span>Smilo<b>Dental</b></span></a
-        >
-        <nav>
-          <a href="#treatments">Treatments</a><a href="#why">Why Smilo</a><a href="#book">Book online</a
-          ><a href="#faq">Questions</a><a class="btn" href="#book">Book a visit</a>
-        </nav>
-      </div>
-    </div>
-
-    <main>
-      <div class="wrap" id="top">
-        <div class="hero">
-          <div>
-            <h1 class="enter">Healthy teeth. <span class="hl-word shim">Booked in</span> a minute.</h1>
-            <p class="enter" style="--rd: 0.15s">
-              Pick a treatment, choose a time that suits you, and we send a reminder before your visit. No
-              phone calls, no waiting on hold.
-            </p>
-            <div class="cta enter" style="--rd: 0.3s">
-              <a class="btn" href="#book">Book a visit</a
-              ><a class="btn ghost" href="#treatments">See treatments</a>
-            </div>
-            <div class="proof enter" style="--rd: 0.45s">
-              <span><i>Instant</i> confirmation</span><span><i>Free</i> reminders</span
-              ><span><i>Easy</i> rescheduling</span>
-            </div>
-          </div>
-          <div class="stage enter" style="--rd: 0.3s" aria-hidden="true">
-            <div class="visit">
-              <div class="visit-top">
-                <div class="tooth">
-                  <svg viewBox="0 0 40 40">
-                    <path
-                      d="M9 11c0-4 4-6 7-4 2 1 6 1 8 0 3-2 7 0 7 4 0 7-3 9-3 15 0 5-1 9-4 9s-2-6-4-6-1 6-4 6-4-4-4-9c0-6-3-8-3-15z"
-                      fill="#fff"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3>Your next visit</h3>
-                  <small>Smilo Dental · Chair 2</small>
-                </div>
-              </div>
-              <div class="mini-cal">
-                <span>Mon</span><span>Tue</span><span class="on">Wed</span><span>Thu</span><span>Fri</span
-                ><span>Sat</span><span>Sun</span>
-              </div>
-              <div class="slots-prev">
-                <span>9:00</span><span>10:30</span><span class="pick">11:00</span><span>1:30</span
-                ><span>3:00</span>
-              </div>
-            </div>
-            <div class="chip c1">Reminder sent to your phone</div>
-            <div class="chip c2">Appointment confirmed</div>
-          </div>
-        </div>
-      </div>
-      <div class="mq" aria-hidden="true">
-        <div>
-          <span>Check-ups</span><span>Cleaning</span><span>Whitening</span><span>Braces</span
-          ><span>Fillings</span><span>Implants</span><span>Kids dentistry</span><span>Emergency care</span
-          ><span>Check-ups</span><span>Cleaning</span><span>Whitening</span><span>Braces</span
-          ><span>Fillings</span><span>Implants</span><span>Kids dentistry</span><span>Emergency care</span>
-        </div>
-      </div>
-
-      <section id="treatments">
-        <div class="wrap center">
-          <h2 data-rv>Care for every smile</h2>
-          <p class="lead" data-rv>
-            From a quick check-up to a full smile makeover, with clear prices before you sit down.
-          </p>
-          <div class="grid" style="text-align: left">
-            <div class="card" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="6" />
-                  <path d="m20 20-4.2-4.2" />
-                </svg>
-              </div>
-              <h3>Check-up</h3>
-              <p>A full exam, X-rays if needed, and a clear plan.</p>
-              <div class="pr">from $40</div>
-            </div>
-            <div class="card" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 3l2 5 5 .5-4 3.5 1.2 5L12 14.500 7.800 17 9 12 5 8.500 10 8z" />
-                </svg>
-              </div>
-              <h3>Cleaning</h3>
-              <p>Gentle scaling and polishing for a fresh, healthy feel.</p>
-              <div class="pr">from $55</div>
-            </div>
-            <div class="card" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="4" />
-                  <path
-                    d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"
-                  />
-                </svg>
-              </div>
-              <h3>Whitening</h3>
-              <p>Brighter teeth in one visit, with results you can see.</p>
-              <div class="pr">from $120</div>
-            </div>
-            <div class="card" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M5 8h14M5 16h14" /></svg>
-              </div>
-              <h3>Braces and aligners</h3>
-              <p>Straighter teeth with plans that fit your budget.</p>
-              <div class="pr">from $600</div>
-            </div>
-            <div class="card" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5" /></svg>
-              </div>
-              <h3>Fillings</h3>
-              <p>Natural-colored repairs that look and feel like your own tooth.</p>
-              <div class="pr">from $60</div>
-            </div>
-            <div class="card" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 11c0 5.500-7 10-7 10z" />
-                </svg>
-              </div>
-              <h3>Kids dentistry</h3>
-              <p>A calm, friendly first visit that kids actually enjoy.</p>
-              <div class="pr">from $35</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="why" class="dark">
-        <div class="wrap center">
-          <h2 data-rv>Why people stay with us</h2>
-          <p class="lead" data-rv style="color: #d8f7f1; margin-bottom: 44px">
-            Small details that make a dentist visit easier.
-          </p>
-          <div class="stats">
-            <div data-rv>
-              <strong data-count="12" data-suf="k+">0</strong><span>Happy visits a year</span>
-            </div>
-            <div data-rv>
-              <strong data-count="98" data-suf="%">0</strong><span>Show up, thanks to reminders</span>
-            </div>
-            <div data-rv><strong data-count="15" data-suf=" yrs">0</strong><span>Of experience</span></div>
-            <div data-rv><strong data-count="2" data-suf=" min">0</strong><span>To book online</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="book">
-        <div class="wrap">
-          <div class="center">
-            <h2 data-rv>Book your visit</h2>
-            <p class="lead" data-rv>
-              Choose a treatment, a day, and a time. Taken slots are crossed out, so what you see is what is
-              free.
-            </p>
-          </div>
-          <div class="book">
-            <div class="panel" id="flow" data-rv>
-              <div class="steps" aria-hidden="true">
-                <i id="s1" class="on"></i><i id="s2"></i><i id="s3"></i>
-              </div>
-              <button class="quick" id="next" type="button">⚡ Earliest free visit</button>
-              <span class="lbl">1. Treatment</span>
-              <div class="opts" id="svc"></div>
-              <span class="lbl">2. Day</span>
-              <div class="days" id="days"></div>
-              <span class="lbl">3. Time</span>
-              <div class="slots" id="slots"><span class="empty">Pick a day to see free times.</span></div>
-              <span class="lbl">4. Your details</span>
-              <div class="fld">
-                <input id="nm" type="text" placeholder=" " autocomplete="name" /><label for="nm"
-                  >Your name</label
-                >
-              </div>
-              <div class="fld">
-                <input id="ph" type="tel" placeholder=" " autocomplete="tel" /><label for="ph"
-                  >Phone or WhatsApp</label
-                >
-              </div>
-            </div>
-            <div class="panel summary" data-rv>
-              <div id="sumbox">
-                <h3>Your appointment</h3>
-                <div class="sum-row"><span>Treatment</span><b id="r-svc">Not chosen</b></div>
-                <div class="sum-row"><span>Day</span><b id="r-day">Not chosen</b></div>
-                <div class="sum-row"><span>Time</span><b id="r-time">Not chosen</b></div>
-                <div class="sum-total"><span>Estimated price</span><strong id="r-price">$0</strong></div>
-                <small style="color: var(--muted)"
-                  >Final price is confirmed at your visit. Pay nothing now.</small
-                >
-                <button class="btn" id="confirm" type="button">Confirm appointment</button>
-                <div class="fs" id="err" role="alert"></div>
-              </div>
-              <div class="done" id="done" hidden>
-                <div class="ok">
-                  <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
-                </div>
-                <h3>You are booked!</h3>
-                <p id="d-line"></p>
-                <ul class="notes">
-                  <li>✓ Confirmation sent to your phone</li>
-                  <li>✓ Reminder scheduled 24 hours before</li>
-                  <li>✓ Added to the clinic calendar</li>
-                </ul>
-                <button class="btn" id="cal" type="button">Add to my calendar</button>
-                <button class="btn ghost" id="again" type="button">Book another visit</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" style="padding-top: 0">
-        <div class="wrap">
-          <h2 class="center" data-rv>Good to know</h2>
-          <div class="faq">
-            <details data-rv>
-              <summary>Can I change or cancel my visit?</summary>
-              <p>
-                Yes. Reply to your reminder message and we will move you to a new time, free of charge up to
-                24 hours before.
-              </p>
-            </details>
-            <details data-rv>
-              <summary>Is it painful?</summary>
-              <p>
-                We aim for comfortable visits. Tell us if you feel nervous and we will go slowly and explain
-                every step.
-              </p>
-            </details>
-            <details data-rv>
-              <summary>Do you treat children?</summary>
-              <p>
-                Yes. Kids dentistry has its own calm, friendly visit, with a short check-up and plenty of
-                encouragement.
-              </p>
-            </details>
-            <details data-rv>
-              <summary>What if I have a dental emergency?</summary>
-              <p>Call us and we will fit you in the same day whenever we can.</p>
-            </details>
-          </div>
-          <div class="final" data-rv>
-            <h2>Ready for a healthier smile?</h2>
-            <p>Book in about a minute. We will remind you, so you never have to remember.</p>
-            <a class="btn white" href="#book">Book a visit</a>
-            <div class="hours"><span>Sat – Thu · 9 AM – 8 PM</span><span>Friday · closed</span></div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <div class="wrap">
-      <footer>
-        <span>© 2026 Smilo Dental (a fictional clinic)</span
-        ><span>Website and booking system by <a href="../index.html">buildIt</a></span>
-      </footer>
-    </div>
-
-    <script src="demo.js"></script>
-    <script src="dental-clinic.js"></script>
-    <script src="demo-pro.js"></script>
-  <script src="rebuild.js"></script></body>
-</html>
+<!doctype html><html lang="en" data-demo="dental"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Smilo Dental – book your visit online</title>
+<meta name="description" content="Sample project by buildIt: a full dental clinic website with treatments, doctors, smile results and online booking.">
+<meta name="theme-color" content="#0b8a82">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e9f94'/%3E%3Cpath d='M12 12q8-4 16 0 2 8-3 18-2-8-5-8t-5 8q-5-10-3-18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f5fffd;--w:#fff;--ink:#0c3b3a;--m:#4f7573;--l:#d3ebe7;--t:#0e9f94;--d:#0b8a82;--s:#b8f1e4;--a:#ffb86b}
+*{box-sizing:border-box;margin:0}body{font:16px/1.65 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;line-height:1.1}h1{font-size:clamp(40px,7vw,84px)}h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:22px}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}small{color:var(--m)}.wrap{width:min(1140px,90vw);margin:auto}
+.eb{display:block;font:600 13px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--d);margin-bottom:12px}
+#hd{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 5vw;transition:.3s}#hd.solid{background:rgba(245,255,253,.93);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--l)}
+.logo{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:700;color:var(--d)}.logo svg{width:32px;height:32px}
+nav{display:flex;gap:22px;align-items:center}nav a{font-weight:500;font-size:15px;position:relative;color:var(--m)}nav a:after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--t);transition:.3s}nav a:hover:after,nav a.on:after{width:100%}nav a.on{color:var(--ink)}
+.btn{display:inline-block;background:var(--t);color:#fff;font-weight:600;padding:13px 26px;border-radius:99px;border:0;cursor:pointer;transition:.25s;box-shadow:0 8px 20px -8px rgba(14,159,148,.7)}.btn:hover{transform:translateY(-2px);background:var(--d)}.btn.o{background:transparent;color:var(--d);box-shadow:inset 0 0 0 2px var(--t)}.btn.o:hover{background:var(--s)}.btn:disabled{opacity:.4;pointer-events:none}
+section{padding:clamp(60px,9vw,110px) 0}.alt{background:var(--w)}.top{padding:130px 0 30px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;right:-12%;top:-10%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,var(--s),transparent 70%)}
+.hin{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}.hin p{color:var(--m);font-size:19px;margin:22px 0 30px;max-width:30em}.cs{display:flex;gap:12px;flex-wrap:wrap}
+.hin h1 span{display:inline-block;animation:up .8s both;animation-delay:calc(var(--i)*.15s)}h1 em{font-style:normal;color:var(--t)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}@keyframes fl{50%{transform:translateY(-14px)}}@keyframes tw{50%{opacity:.2;transform:scale(.5)}}
+.tooth{width:min(380px,80%);margin:auto;display:block;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(14,159,148,.3))}
+.sp{position:absolute;width:14px;height:14px;background:var(--a);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+.th{position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative}.stats>div{background:var(--w);border-radius:20px;padding:26px;text-align:center;box-shadow:0 14px 40px -20px rgba(11,138,130,.4)}.stats b{display:block;font:700 clamp(30px,4vw,46px) Fraunces;color:var(--d)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--w);border-radius:22px;padding:28px;border:1px solid var(--l);transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(11,138,130,.5)}.card .ic{width:50px;height:50px;border-radius:14px;background:var(--s);display:grid;place-items:center;font-size:24px;margin-bottom:16px}.card p{color:var(--m);margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}.tabs button{padding:9px 20px;border-radius:99px;border:1.5px solid var(--l);background:var(--w);cursor:pointer;font-weight:500;transition:.2s}.tabs button.on{background:var(--t);color:#fff;border-color:var(--t)}
+.tr{background:var(--w);border:1px solid var(--l);border-radius:18px;margin-bottom:12px;overflow:hidden;animation:up .5s both;animation-delay:calc(var(--i)*.06s)}.tr>button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;cursor:pointer}.tr>button:hover{background:var(--bg)}.tr b{font:600 20px Fraunces}.pp{color:var(--d);font-weight:600}.tr .bd{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 24px;color:var(--m)}.tr.open .bd{max-height:200px;padding:0 24px 22px}.tr.open>button i{transform:rotate(45deg)}.tr i{font-style:normal;font-size:24px;transition:.3s;color:var(--t)}
+.dc{text-align:center}.dc svg{width:130px;height:130px;margin:0 auto 14px;display:block;border-radius:50%;background:var(--s)}.tg{display:inline-block;background:var(--bg);border:1px solid var(--l);border-radius:99px;padding:3px 12px;font-size:13px;margin:4px 3px 0}
+.ba{position:relative;max-width:560px;aspect-ratio:1;margin:auto;border-radius:26px;overflow:hidden;background:#d9f3ee;box-shadow:0 30px 50px -30px rgba(11,138,130,.5)}.ba svg{position:absolute;inset:0;width:100%;height:100%}.ba .af{clip-path:inset(0 0 0 var(--p,50%))}.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3}.ba .ln{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;z-index:2}.ba .ln:after{content:"↔";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--d);box-shadow:0 6px 16px rgba(0,0,0,.2)}.ba em{position:absolute;bottom:14px;z-index:2;background:rgba(12,59,58,.75);color:#fff;font:600 12px Inter;padding:4px 12px;border-radius:99px;font-style:normal}
+.stp{display:flex;gap:8px;margin-bottom:26px}.stp i{flex:1;height:6px;border-radius:9px;background:var(--l);transition:.4s}.stp i.on{background:var(--t)}
+.opt{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.o{background:var(--w);border:1.5px solid var(--l);border-radius:16px;padding:16px;text-align:left;cursor:pointer;transition:.2s;animation:up .4s both;animation-delay:calc(var(--i)*.04s)}.o:hover{border-color:var(--t)}.o.on{background:var(--s);border-color:var(--t)}.o.x{opacity:.35;text-decoration:line-through;pointer-events:none}.o b{display:block}
+.fm{display:grid;gap:14px;max-width:460px}.fm input,.fm select{padding:14px 16px;border-radius:14px;border:1.5px solid var(--l);background:var(--w)}.fm input:focus{outline:0;border-color:var(--t)}
+.nb{display:flex;justify-content:space-between;margin-top:30px;max-width:760px}
+.tk{max-width:440px;margin:auto;background:var(--w);border-radius:26px;padding:34px;text-align:center;box-shadow:0 30px 60px -30px rgba(11,138,130,.6);animation:up .6s both;position:relative}.tk .ck{width:70px;height:70px;border-radius:50%;background:var(--t);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 14px}.tk dl{text-align:left;margin:22px 0;border-top:2px dashed var(--l);padding-top:16px}.tk dt{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--m)}.tk dd{font-weight:600;margin-bottom:10px}
+.cf{position:fixed;top:-10px;width:9px;height:14px;z-index:60;animation:cf 2.4s ease-in forwards;pointer-events:none}@keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+.cta{background:linear-gradient(135deg,var(--d),var(--t));color:#fff;border-radius:30px;padding:clamp(40px,7vw,80px);text-align:center}.cta .btn{background:#fff;color:var(--d)}.cta p{opacity:.9;margin:14px 0 26px}
+.fq{max-width:760px}.mp{position:relative;border-radius:24px;overflow:hidden;background:#d9f3ee;aspect-ratio:16/10}.mp svg{width:100%;height:100%}.pin{animation:pl 2s infinite}@keyframes pl{0%{r:8;opacity:1}100%{r:30;opacity:0}}
+.mq{overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--d);color:#fff;font:600 20px Fraunces}.mq div{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+footer{padding:34px 5vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--m);font-size:14px;border-top:1px solid var(--l)}
+.gb{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;z-index:70;transition:.4s}#toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*.08s)}.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.hin{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}.gb{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+html.preview *,html.preview *:before{animation:none!important;transition:none!important}html.preview .rv{opacity:1;transform:none}html.preview .gb,html.preview nav a:not(.btn){display:none}
+html.preview,html.preview body{overflow:hidden}</style></head><body>
+<header id="hd"><a class="logo" href="#/"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0e9f94"/><path d="M12 12q8-4 16 0 2 8-3 18-2-8-5-8t-5 8q-5-10-3-18z" fill="#fff"/></svg>Smilo</a><nav id="nv"><a data-p="home" href="#/">Home</a><a data-p="treatments" href="#/treatments">Treatments</a><a data-p="team" href="#/team">Doctors</a><a data-p="results" href="#/results">Results</a><a data-p="contact" href="#/contact">Contact</a><a class="btn" data-p="book" href="#/book" style="padding:9px 20px">Book visit</a></nav></header>
+<main id="app"></main>
+<footer><span>© Smilo Dental. Sample project by buildIt. Names, prices and people are made up.</span><a href="../index.html#work">← Back to buildIt</a></footer>
+<a class="gb" href="../index.html#plan">Get a site like this →</a><div id="toast"></div>
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)},pv=self!==top,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,still=pv||RM,app=$('#app'),io;
+if(pv)document.documentElement.classList.add('preview');
+var T=[['Check-up and cleaning',400,'30 min','Care','Full exam, scale and polish, plus a clear plan you can actually read.'],['Teeth whitening',2500,'60 min','Cosmetic','Up to 8 shades brighter in one visit. Gentle on sensitive teeth.'],['Fillings',600,'40 min','Care','Tooth-coloured fillings that blend in and last for years.'],['Root canal',2800,'90 min','Restore','Pain-free treatment under local anaesthetic, usually in one visit.'],['Braces and aligners',18000,'Plan','Cosmetic','Metal, ceramic or clear aligners. Free scan to see your result first.'],['Dental implant',12000,'2 visits','Restore','A permanent replacement that looks and feels like your own tooth.'],['Kids dentistry',350,'25 min','Care','Friendly, no-fear visits with stickers, games and zero rushing.'],['Emergency visit',500,'Same day','Care','Toothache or a broken tooth? We keep slots open every day.']],
+D=[{n:'Dr. Nour Hassan',r:'Orthodontist',s:['Braces','Aligners'],y:12,h:340,k:0},{n:'Dr. Hany Samir',r:'Implants and surgery',s:['Implants','Root canal'],y:15,h:30,k:1},{n:'Dr. Salma Adel',r:'Family and kids',s:['Kids','Whitening'],y:8,h:200,k:2}],
+B={t:-1,d:-1,m:-1,dt:-1,tm:'',n:'',p:'',st:0},E=function(n){return n.toLocaleString('en-US')+' EGP'},TS=[];for(var m=540;m<=1080;m+=30)TS.push(('0'+Math.floor(m/60)).slice(-2)+':'+(m%60?'30':'00'));
+function face(k,h){var hair=['M26 60Q22 14 62 16Q98 18 94 70Q90 36 60 34Q34 34 26 60Z','M30 48Q34 22 60 22Q86 22 90 48Q80 38 60 38Q40 38 30 48Z','M24 100Q16 18 60 16Q104 18 96 100Q92 40 60 36Q28 40 24 100Z'][k%3];
+return '<svg viewBox="0 0 120 120"><path d="M20 120Q24 92 60 92Q96 92 100 120Z" fill="#fff"/><circle cx="60" cy="62" r="30" fill="hsl(28 45% '+(62+k*4)+'%)"/><path d="'+hair+'" fill="hsl('+h+' 30% 20%)"/><circle cx="50" cy="62" r="2.6" fill="#0c3b3a"/><circle cx="70" cy="62" r="2.6" fill="#0c3b3a"/><path d="M50 74Q60 82 70 74" stroke="#0c3b3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M52 92l8 12 8-12" fill="#0e9f94"/></svg>'}
+function tooth(c){return '<svg viewBox="0 0 200 220" class="tooth"><path d="M50 40Q100 10 150 40 175 80 150 130 140 190 120 190 108 190 106 150 100 140 94 150 92 190 80 190 60 190 50 130 25 80 50 40Z" fill="'+c+'" stroke="#0e9f94" stroke-width="5" stroke-linejoin="round"/><path d="M62 54Q80 40 100 46" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/></svg>'}
+function w(t){return t.split('|').map(function(x,i){return '<span style="--i:'+i+'">'+x+'</span> '}).join('')}
+function num(n,s){return '<b class="rv" data-n="'+n+'" data-s="'+(s||'')+'">0</b>'}
+function dl(i){var d=new Date();d.setDate(d.getDate()+i+1);return d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})}
+function taken(d,t){return ((d+1)*29+TS.indexOf(t)*11)*7919%211%4<1}
+var P={};
+P.home=function(){var ins='Allianz ★ AXA ★ MetLife ★ Bupa ★ Misr Insurance ★ GIG ★ ';
+return '<section class="hero"><div class="wrap hin"><div><span class="eb">Cairo · Gentle dentistry</span><h1>'+w('Smile|without|<em>fear.</em>')+'</h1><p>Modern treatment, honest prices and appointments that start on time. Book online in under a minute.</p><div class="cs"><a class="btn" href="#/book">Book a visit</a><a class="btn o" href="#/treatments">See treatments</a></div></div><div class="th">'+tooth('#fff')+'<i class="sp" style="--i:0;top:6%;left:12%"></i><i class="sp" style="--i:1;top:30%;right:6%"></i><i class="sp" style="--i:2;bottom:12%;left:18%"></i></div></div></section>'
++'<div class="wrap stats"><div>'+num(15000,'+')+'<small>Happy patients</small></div><div>'+num(3,'')+'<small>Specialist doctors</small></div><div>'+num(4.9,'')+'<small>Average rating</small></div><div>'+num(0,'')+'<small>Pain. Seriously.</small></div></div>'
++'<section><div class="wrap"><span class="eb rv">What we do</span><h2 class="rv" style="margin-bottom:34px">Care for every smile</h2><div class="gr">'+[['🪥','Check-ups','Prevention first, so small things stay small.'],['✨','Whitening','Brighter in one visit, gentle on teeth.'],['🦷','Implants','Permanent, natural-looking replacements.'],['😁','Braces','Metal, ceramic or clear aligners.']].map(function(c,i){return '<a class="card rv" style="--i:'+i+'" href="#/treatments"><div class="ic">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></a>'}).join('')+'</div></div></section>'
++'<div class="mq"><div>'+ins+ins+ins+ins+'</div></div>'
++'<section class="alt"><div class="wrap"><span class="eb rv">How it works</span><h2 class="rv" style="margin-bottom:34px">Three easy steps</h2><div class="gr">'+[['1','Book online','Pick a treatment, a doctor and a time.'],['2','Get a reminder','A message the day before, so you never forget.'],['3','Walk in and smile','No waiting room queues. Your chair is ready.']].map(function(c,i){return '<div class="card rv" style="--i:'+i+'"><div class="ic" style="font:700 24px Fraunces;color:var(--d)">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div>'}).join('')+'</div></div></section>'
++'<section><div class="wrap"><span class="eb rv">Our doctors</span><h2 class="rv" style="margin-bottom:34px">Meet the team</h2><div class="gr">'+D.map(function(d,i){return '<a class="card dc rv" style="--i:'+i+'" href="#/team">'+face(d.k,d.h)+'<h3>'+d.n+'</h3><small>'+d.r+'</small></a>'}).join('')+'</div></div></section>'
++'<section class="alt"><div class="wrap"><div class="gr">'+['“I used to dread the dentist. Now I book for fun.” — Mona','“On time, clean, and no surprises on the bill.” — Karim','“My son asked when he can go back.” — Dina'].map(function(q,i){return '<div class="card rv" style="--i:'+i+'"><p style="font:600 20px/1.4 Fraunces;color:var(--ink)">'+q+'</p><p>★★★★★</p></div>'}).join('')+'</div></div></section>'
++'<section><div class="wrap"><div class="cta rv"><h2>Your best smile starts here</h2><p>Booking takes less than a minute. Free to change or cancel.</p><a class="btn" href="#/book">Book your visit</a></div></div></section>'};
+function head(e,t){return '<section class="top"><div class="wrap"><span class="eb">'+e+'</span><h1 style="font-size:clamp(40px,6vw,72px)">'+t+'</h1></div></section>'}
+P.treatments=function(){return head('Price list','Treatments')+'<section style="padding-top:30px"><div class="wrap fq"><div class="tabs">'+['All','Care','Cosmetic','Restore'].map(function(t,i){return '<button data-tab="'+t+'" class="'+(i?'':'on')+'">'+t+'</button>'}).join('')+'</div><div id="pl"></div><p style="margin-top:30px"><a class="btn" href="#/book">Book a treatment</a></p></div></section>'};
+function plist(t){$('#pl').innerHTML=T.filter(function(s){return t=='All'||s[3]==t}).map(function(s,i){return '<div class="tr" style="--i:'+i+'"><button><span><b>'+s[0]+'</b><br><small>'+s[2]+'</small></span><span class="pp">from '+E(s[1])+' <i>+</i></span></button><div class="bd">'+s[4]+'</div></div>'}).join('')}
+P.team=function(){return head('The team','Our doctors')+'<section style="padding-top:30px"><div class="wrap"><div class="gr">'+D.map(function(d,i){return '<div class="card dc rv" style="--i:'+i+'">'+face(d.k,d.h)+'<h3>'+d.n+'</h3><small>'+d.r+' · '+d.y+' years</small><div style="margin-top:8px">'+d.s.map(function(s){return '<span class="tg">'+s+'</span>'}).join('')+'</div><p style="margin-top:18px"><a class="btn o" href="#/book" data-d="'+i+'">Book with '+d.n.split(' ')[1]+'</a></p></div>'}).join('')+'</div></div></section>'};
+P.results=function(){return head('Real smiles','Before and after')+'<section style="padding-top:20px"><div class="wrap"><p style="color:var(--m);margin-bottom:22px;text-align:center">Drag to compare a whitening treatment.</p><div class="ba" id="ba"><svg viewBox="0 0 200 220"><rect width="200" height="220" fill="#cfe9e3"/>'+tooth('#e6cf8a').replace(/<\/?svg[^>]*>/g,'')+'</svg><svg class="af" viewBox="0 0 200 220"><rect width="200" height="220" fill="#d9f3ee"/>'+tooth('#fff').replace(/<\/?svg[^>]*>/g,'')+'</svg><div class="ln"></div><em style="left:14px">Before</em><em style="right:14px">After</em><input id="rg" type="range" min="0" max="100" value="50" aria-label="Compare"></div><p style="text-align:center;margin-top:34px"><a class="btn" href="#/book">Get your own result</a></p></div></section>'};
+P.contact=function(){return head('Find us','Contact')+'<section style="padding-top:30px"><div class="wrap gr" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start"><div><div class="mp"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#d9f3ee"/><path d="M0 120H320M0 60H320M90 0V200M220 0V200M0 190L320 20" stroke="#fff" stroke-width="10"/><circle class="pin" cx="160" cy="95" r="8" fill="#0e9f94"/><circle cx="160" cy="95" r="8" fill="#0e9f94"/></svg></div><p style="margin-top:16px"><b>Smilo Dental</b><br>12 Garden Street, Maadi, Cairo<br><small>Sat to Thu · 9am to 9pm</small></p></div><div><h3 style="margin-bottom:14px">Common questions</h3><div id="fq">'+[['Is it painful?','No. We use modern anaesthetic and go at your pace.'],['Do you take insurance?','Yes, most major providers. Bring your card.'],['Can I cancel?','Any time, free, up to 2 hours before.'],['Do you treat kids?','Yes, from age 3, with a friendly kids room.']].map(function(q){return '<div class="tr"><button><b style="font-size:17px">'+q[0]+'</b><i>+</i></button><div class="bd">'+q[1]+'</div></div>'}).join('')+'</div></div></div></section>'};
+function bk(){var r=B.st,h='<div class="stp">'+[0,1,2,3].map(function(i){return '<i class="'+(i<=r?'on':'')+'"></i>'}).join('')+'</div>';
+if(r==0)h+='<h2>Choose a treatment</h2><div class="opt" style="margin-top:22px">'+T.map(function(s,i){return '<button class="o'+(B.t==i?' on':'')+'" style="--i:'+i+'" data-t="'+i+'"><b>'+s[0]+'</b><small>'+s[2]+' · '+E(s[1])+'</small></button>'}).join('')+'</div>';
+if(r==1)h+='<h2>Choose your doctor</h2><div class="opt" style="margin-top:22px">'+D.map(function(d,i){return '<button class="o'+(B.d==i?' on':'')+'" style="--i:'+i+'" data-d="'+i+'"><b>'+d.n+'</b><small>'+d.r+'</small></button>'}).join('')+'</div>';
+if(r==2)h+='<h2>Pick a day and time</h2><div class="opt" style="margin:22px 0">'+[0,1,2,3,4,5,6].map(function(i){return '<button class="o'+(B.dt==i?' on':'')+'" style="--i:'+i+'" data-dt="'+i+'"><b>'+dl(i)+'</b></button>'}).join('')+'</div>'+(B.dt>=0?'<div class="opt">'+TS.map(function(t,i){return '<button class="o'+(B.tm==t?' on':'')+(taken(B.dt,t)?' x':'')+'" style="--i:'+(i%8)+'" data-tm="'+t+'"><b>'+t+'</b></button>'}).join('')+'</div>':'');
+if(r==3)h+='<h2>Your details</h2><div class="fm" style="margin-top:22px"><input id="fn" placeholder="Full name" value="'+B.n+'"><input id="fp" placeholder="Phone number" inputmode="tel" value="'+B.p+'"></div>';
+var ok=[B.t>=0,B.d>=0,B.tm!=='',B.n.trim().length>1&&B.p.trim().length>5][r];
+return h+'<div class="nb"><button class="btn o" data-bk="back"'+(r?'':' style="visibility:hidden"')+'>Back</button><button class="btn" data-bk="next"'+(ok?'':' disabled')+'>'+(r==3?'Confirm booking':'Next')+'</button></div>'}
+P.book=function(){return head('Online booking','Book your visit')+'<section style="padding-top:20px"><div class="wrap" style="max-width:780px"><div id="bk">'+bk()+'</div></div></section>'};
+function done(){var t=T[B.t],d=D[B.d];$('#bk').innerHTML='<div class="tk"><div class="ck">✓</div><h2 style="font-size:30px">You are booked!</h2><small>This is a demo, nothing was sent.</small><dl><dt>Treatment</dt><dd>'+t[0]+'</dd><dt>Doctor</dt><dd>'+d.n+'</dd><dt>When</dt><dd>'+dl(B.dt)+' at '+B.tm+'</dd><dt>Patient</dt><dd>'+B.n+'</dd></dl><a class="btn" href="#/">Back home</a></div>';
+if(!still)for(var i=0;i<60;i++){var c=document.createElement('i');c.className='cf';c.style.cssText='left:'+Math.random()*100+'vw;background:'+['#0e9f94','#ffb86b','#b8f1e4','#0b8a82'][i%4]+';animation-delay:'+Math.random()*.6+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},3400,c)}}
+function count(el){var n=parseFloat(el.dataset.n),s=el.dataset.s,dec=n%1?1:0;if(still||!n){el.textContent=n.toFixed(dec)+s;return}var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1400);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',')+s;if(p<1)requestAnimationFrame(f);else el.textContent=n.toLocaleString('en-US',{minimumFractionDigits:dec})+s})(t0)}
+function reveal(){if(io)io.disconnect();var els=[].slice.call(document.querySelectorAll('.rv'));if(still||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');if(e.dataset.n)count(e)});return}io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');if(x.target.dataset.n)count(x.target);io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+function route(){var p=(location.hash.replace(/^#\/?/,'')||'home').split('/')[0];if(pv||!P[p])p='home';if(p!='book')B.st=0;app.innerHTML=P[p]();[].forEach.call(document.querySelectorAll('#nv a'),function(a){a.classList.toggle('on',a.dataset.p==p)});if(!pv)scrollTo(0,0);if(p=='treatments')plist('All');reveal();
+var rg=$('#rg');if(rg){var ba=$('#ba');rg.oninput=function(){ba.style.setProperty('--p',rg.value+'%')}}}
+document.addEventListener('click',function(e){var x=e.target.closest('[data-tab],[data-t],[data-d],[data-dt],[data-tm],[data-bk],.tr>button');if(!x)return;
+if(x.dataset.tab){[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b==x)});plist(x.dataset.tab);return}
+if(x.matches('.tr>button')){x.parentNode.classList.toggle('open');return}
+if(x.tagName=='A'){if(x.dataset.d)B.d=+x.dataset.d;return}
+var r=false;if(x.dataset.t){B.t=+x.dataset.t;r=1}if(x.dataset.d){B.d=+x.dataset.d;r=1}if(x.dataset.dt){B.dt=+x.dataset.dt;B.tm='';r=1}if(x.dataset.tm){B.tm=x.dataset.tm;r=1}
+if(x.dataset.bk=='back'){B.st--;r=1}if(x.dataset.bk=='next'){if(B.st==3){done();return}B.st++;r=1}
+if(r)$('#bk').innerHTML=bk()});
+document.addEventListener('input',function(e){if(e.target.id=='fn')B.n=e.target.value;if(e.target.id=='fp')B.p=e.target.value;if(e.target.id=='fn'||e.target.id=='fp'){var b=document.querySelector('[data-bk=next]');if(b)b.disabled=!(B.n.trim().length>1&&B.p.trim().length>5)}});
+addEventListener('scroll',function(){$('#hd').classList.toggle('solid',scrollY>20)},{passive:true});
+addEventListener('hashchange',route);route();
+})();
+</script><script src="demobar.js"></script></body></html>

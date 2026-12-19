@@ -20,9 +20,9 @@
     />
     <link rel="stylesheet" href="assets/css/admin-portal.css" />
     <link rel="stylesheet" href="assets/css/mission-pages.css" />
+  <link rel="stylesheet" href="assets/css/pro.css" />
   </head>
-  <body>
-<p style="text-align:center"><a href="admin-store.html">Products, keys, reviews and users →</a></p>
+  <body data-pro="admin">
     <div class="top">
       <div class="wrap">
         <h1>Clients</h1>
@@ -36,20 +36,22 @@
     <div class="gate" id="gate"><h2>Loading…</h2></div>
 
     <main class="wrap" id="app" hidden>
+      <div class="pstats" id="pStats"></div>
       <div class="tabs" role="tablist">
         <button role="tab" data-t="orders" aria-selected="true">Orders <span id="cO"></span></button>
         <button role="tab" data-t="projects" aria-selected="false">Projects</button>
         <button role="tab" data-t="clients" aria-selected="false">Clients</button>
+        <input class="pq" id="pq" type="search" placeholder="Search orders, projects, clients  ( / )" aria-label="Search" />
       </div>
-      <section id="v-orders"><div class="list" id="lOrders"></div></section>
+      <section id="v-orders"><div class="list" id="lOrders"><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div></section>
       <section id="v-projects" hidden>
         <div class="bar">
           <span class="muted">Clients see these on their account page.</span
           ><button class="btn" id="newProj" type="button">New project</button>
         </div>
-        <div class="list" id="lProjects"></div>
+        <div class="list" id="lProjects"><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div>
       </section>
-      <section id="v-clients" hidden><div class="list" id="lClients"></div></section>
+      <section id="v-clients" hidden><div class="list" id="lClients"><div class="sk"></div><div class="sk"></div><div class="sk s"></div></div></section>
     </main>
 
     <dialog id="dlg">
@@ -138,5 +140,6 @@
     ></script>
     <script src="assets/js/admin-portal.js"></script>
       <script src="assets/js/mission-pages.js"></script>
+  <script src="assets/js/pro.js"></script>
   </body>
 </html>

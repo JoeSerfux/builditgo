@@ -1,129 +1,33 @@
-<!doctype html>
-<html lang="en" data-demo="game">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Nullpoint – game cheats store with instant delivery</title>
-    <meta name="description" content="Sample project by buildIt: a game cheats store with live status, plans, a cart and instant key delivery." />
-    <meta name="theme-color" content="#e5334b" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23e5334b'/%3E%3Ccircle cx='20' cy='20' r='7' stroke='white' stroke-width='3.500' fill='none'/%3E%3Ccircle cx='20' cy='20' r='1.800' fill='white'/%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="demo.css" />
-    <link rel="stylesheet" href="game-store.css" />
-    <link rel="stylesheet" href="demo-pro.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Exo+2:wght@400;600;700&display=swap"><link rel="stylesheet" href="rebuild.css"></head>
-  <body>
-    <div class="demo-bar">
-      <span>This is a sample project built by buildIt. Try the menu, add to cart and check out.</span>
-      <div class="r"><a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a></div>
-    </div>
-    <div class="nav"><div class="wrap">
-      <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e5334b"/><circle cx="20" cy="20" r="7" stroke="#fff" stroke-width="3.500" fill="none"/><circle cx="20" cy="20" r="1.800" fill="#fff"/></svg>Nullpoint</a>
-      <nav><a href="#shop">Store</a><a href="#status">Status</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#sellers">For sellers</a>
-        <button class="cartbtn" id="open-cart" type="button">Cart <b id="count">0</b></button></nav>
-    </div></div>
-    <main>
-      <div class="wrap" id="top"><div class="hero">
-        <div>
-          <h1>Game cheats. Delivered the second you pay.</h1>
-          <p class="lead">Fortnite, Valorant, Black Ops 7 and a spoofer. Pick a plan, pay, and your key is in your inbox before you alt-tab back.</p>
-          <div class="cta"><a class="btn" href="#shop">Browse cheats</a><a class="btn ghost" href="#status">Live status</a></div>
-        </div>
-        <div class="demo card" aria-label="Try the menu">
-          <svg viewBox="0 0 400 250" id="scene" role="img" aria-label="Game scene preview">
-            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1320"/><stop offset="1" stop-color="#0d0d14"/></linearGradient></defs>
-            <rect width="400" height="250" fill="url(#sky)"/><path d="M0 180l60-40 50 30 70-50 60 45 70-35 90 50v70H0z" fill="#17171f"/><rect y="200" width="400" height="50" fill="#101015"/>
-            <g fill="#3a3a48"><circle cx="110" cy="150" r="9"/><rect x="100" y="159" width="20" height="38" rx="5"/><circle cx="270" cy="162" r="7"/><rect x="262" y="169" width="16" height="30" rx="4"/></g>
-            <g class="fx" id="fx-esp"><rect x="92" y="138" width="36" height="62" fill="none" stroke="#e5334b" stroke-width="2"/><rect x="255" y="153" width="30" height="48" fill="none" stroke="#e5334b" stroke-width="2"/></g>
-            <g class="fx" id="fx-dist" fill="#fff" font-size="11"><text x="96" y="132">38 m</text><text x="257" y="147">91 m</text></g>
-            <g class="fx" id="fx-radar"><circle cx="352" cy="48" r="34" fill="#000" fill-opacity=".5" stroke="#e5334b"/><circle cx="352" cy="48" r="17" fill="none" stroke="#e5334b" stroke-opacity=".4"/><circle cx="340" cy="40" r="3" fill="#e5334b"/><circle cx="362" cy="58" r="3" fill="#e5334b"/><circle cx="352" cy="48" r="2" fill="#fff"/></g>
-            <path d="M200 118v10M200 142v10M174 135h10M216 135h10" stroke="#fff" stroke-width="1.500"/>
-          </svg>
-          <div class="menu"><b>Try the menu</b>
-            <label><input type="checkbox" data-fx="esp" checked/><i></i>Enemy outlines</label>
-            <label><input type="checkbox" data-fx="radar" checked/><i></i>Radar</label>
-            <label><input type="checkbox" data-fx="dist"/><i></i>Distance</label>
-          </div>
-        </div>
-      </div></div>
-      <div class="wrap"><div class="stats" data-rv>
-        <div><b data-count="2000" data-suf="+">0</b><span>Orders delivered</span></div>
-        <div><b>Instant</b><span>Automated key delivery</span></div>
-        <div><b data-count="99.8" data-dec="1" data-suf="%">0</b><span>Uptime this month</span></div>
-        <div><b>24/7</b><span>Support on Discord</span></div>
-      </div></div>
-
-      <section id="shop"><div class="wrap">
-        <h2>Cheats</h2>
-        <div class="tools"><input class="field" id="find" type="search" placeholder="Search cheats" aria-label="Search" />
-          <select class="field" id="sort" aria-label="Sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-        <div class="cats" id="cats"></div><div class="grid" id="grid"></div>
-      </div></section>
-
-      <section id="status" class="alt"><div class="wrap">
-        <h2>Live status</h2><p class="lead">Updated by our team after every game patch. Buyers see it before they pay.</p>
-        <div class="table card" id="board"></div>
-      </div></section>
-
-      <section id="reviews"><div class="wrap">
-        <h2>Sample reviews</h2>
-        <div class="rev">
-          <div class="card"><p>Key arrived in under a minute and worked first try. Support answered on Discord at 3 AM.</p><small>Karim, Fortnite</small></div>
-          <div class="card"><p>Status page is honest. When a game patched, they paused sales and told me when it was back.</p><small>Jonas, Valorant</small></div>
-          <div class="card"><p>Switching plans was one click. Lifetime paid for itself in a month.</p><small>Omar, Spoofer</small></div>
-        </div>
-      </div></section>
-
-      <section id="faq" class="alt"><div class="wrap">
-        <h2>Questions</h2>
-        <div class="faq">
-          <details><summary>How fast do I get my key?</summary><p>Right after payment. It shows on screen and is emailed to you.</p></details>
-          <details><summary>What if a game updates?</summary><p>The product moves to Updating on the status page. Your time is extended if it was down.</p></details>
-          <details><summary>Can I change my plan?</summary><p>Yes. Buy a longer plan any time and ask support to add the days.</p></details>
-          <details><summary>What about refunds and bans?</summary><p>A key that fails to activate is replaced or refunded. Using any cheat can get an account banned, and that risk is yours.</p></details>
-          <details><summary>How do I get help?</summary><p>Open a ticket in our Discord. Staff reply 24/7.</p></details>
-        </div>
-      </div></section>
-
-      <section id="sellers"><div class="wrap">
-        <h2>Selling cheats? Get a store like this.</h2>
-        <p class="lead">We build the store, the key system and your admin panel. Add unlimited products yourself, any time.</p>
-        <div class="perks">
-          <div class="card"><h3>Instant key delivery</h3><p>Payment clears, the key goes out. No waiting for you.</p></div>
-          <div class="card"><h3>Live status page</h3><p>Flip a product to Updating in one tap.</p></div>
-          <div class="card"><h3>Your admin panel</h3><p>Add unlimited products, set prices and plans, and manage keys and resellers.</p></div>
-          <div class="card"><h3>Discord sync</h3><p>Buyers get their role the moment their key is active.</p></div>
-        </div>
-        <p class="mid"><a class="btn" href="../index.html#contact">Tell us what you need</a></p>
-      </div></section>
-    </main>
-    <div class="wrap"><footer><span>© 2026 Nullpoint (a fictional store). Game names are examples only.</span><span>Online store by <a href="../index.html">buildIt</a></span></footer></div>
-
-    <div class="shade" id="shade"></div>
-    <aside class="drawer" id="drawer" aria-label="Your cart">
-      <div class="dh"><h3>Your cart</h3><button type="button" id="close-cart" aria-label="Close cart">×</button></div>
-      <div id="items" class="items"></div>
-      <div class="df"><div class="tot"><span>Total</span><b id="tot">$0</b></div><button class="btn" id="checkout" type="button">Checkout</button></div>
-    </aside>
-
-    <dialog class="sheet" id="pv" aria-labelledby="pv-n"><div class="stack"><div id="pv-art"></div><h3 id="pv-n"></h3><p id="pv-d" class="sum"></p><ul id="pv-f"></ul>
-      <div class="acts"><button class="btn ghost" id="pv-x" type="button">Close</button><button class="btn" id="pv-add" type="button">Add to cart</button></div></div></dialog>
-
-    <dialog class="sheet" id="co" aria-labelledby="co-t">
-      <div id="co-box"><h3 id="co-t">Checkout</h3><p id="co-sum" class="sum"></p>
-        <form id="co-form" novalidate>
-          <input id="co-mail" type="email" placeholder="Email for your keys" aria-label="Email" autocomplete="email" />
-          <select id="co-pay" aria-label="Payment method"><option>Card (demo)</option><option>PayPal (demo)</option><option>Crypto (demo)</option></select>
-          <div class="form-err" id="co-err" role="alert"></div>
-          <div class="acts"><button class="btn ghost" id="co-x" type="button">Cancel</button><button class="btn" type="submit">Pay now</button></div>
-        </form></div>
-      <div id="co-done" hidden><h3>Your keys are ready</h3><p class="sum" id="co-line"></p><div id="co-keys"></div>
-        <div class="acts"><button class="btn ghost" id="co-copy" type="button">Copy keys</button><button class="btn" id="co-ok" type="button">Done</button></div></div>
-    </dialog>
-
-    <script src="demo.js"></script>
-    <script src="game-store.js"></script>
-    <script src="demo-pro.js"></script>
-  <script src="rebuild.js"></script></body>
-</html>
+<!doctype html><html lang="en" data-demo="game"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Voltix – game tools store</title>
+<meta name="description" content="Sample project by buildIt: a game store with plans, live status, instant key delivery and support.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2300e676'/%3E%3Cpath d='M22 6L10 23h8l-2 11 12-17h-8z' fill='%2307090d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>:root{--bg:#07090d;--w:#0f141c;--ink:#e9fff4;--m:#7f9a8c;--l:#1b2631;--t:#00e676;--d:#00b35a;--s:rgba(0,230,118,.1);--on:#04140a;--hf:Rajdhani,system-ui,sans-serif;--r:12px}
+h1,h2,h3{text-transform:uppercase;letter-spacing:.02em}.hero:before{background:radial-gradient(circle,rgba(0,230,118,.2),transparent 70%)}
+.gi{aspect-ratio:16/10;border-radius:10px;margin-bottom:14px;position:relative;overflow:hidden;display:grid;place-items:center;font:700 clamp(30px,4vw,44px) var(--hf);text-transform:uppercase;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5);background:linear-gradient(135deg,var(--c1),var(--c2))}.gi:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.pl .o{text-align:center;padding:16px 8px}.pl b{font:700 26px var(--hf);color:var(--t)}.key{font:600 22px monospace;letter-spacing:.08em;background:#000;border:1px solid var(--t);color:var(--t);padding:14px;border-radius:10px;margin:14px 0;word-break:break-all}.stt{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--l)}.stt:last-child{border:0}.stt>span:first-child{display:flex;align-items:center;gap:12px}@media(max-width:600px){.pl{grid-template-columns:1fr}}</style></head><body>
+<script src="kit.js"></script>
+<script>
+(function(){'use strict';var K=Kit,$=K.$;
+var P=[['Fortnite Pro','#7b2ff7','#1ec8ff','Fortnite','Smooth overlay, clean menu and instant updates.'],['Valorant Pro','#ff4655','#1a1020','Valorant','Lightweight, fast, built for competitive play.'],['Black Ops 7 Pro','#f59e0b','#222','Call of Duty','Full feature set with a simple in-game menu.'],['HWID Spoofer','#00e676','#06221a','Utility','One-click clean, works with all our products.']],
+PL=[['1 Day',6],['1 Week',18],['1 Month',45]],ST=[['Fortnite Pro','Working','g'],['Valorant Pro','Working','g'],['Black Ops 7 Pro','Updating','y'],['HWID Spoofer','Working','g']],
+sel={p:0,pl:1},cat='All';
+function gi(i){var p=P[i];return'<div class="gi" style="--c1:'+p[1]+';--c2:'+p[2]+'"><span style="position:relative;z-index:1">'+p[0].split(' ')[0]+'</span></div>'}
+function pc(i,d){var p=P[i];return'<a class="card hv rv" style="--i:'+d+'" href="#/product/'+i+'">'+gi(i)+'<small>'+p[3]+'</small><h3>'+p[0]+'</h3><p style="margin:6px 0 10px">'+p[4]+'</p><b style="color:var(--t);font:700 20px var(--hf)">from $'+PL[0][1]+'</b> <span class="pill g" style="float:right">Working</span></a>'}
+var pages={home:function(){return'<section class="hero"><div class="wrap hin"><div><span class="eb">Instant delivery · 24/7 support</span><h1>'+K.w('Level up.|<em>Instantly.</em>')+'</h1><p>Pick your game, choose a plan and get your key in seconds. Live status, free updates and real support.</p><div class="cs"><a class="btn" href="#/store">Browse the store</a><a class="btn o" href="#/status">Live status</a></div></div><div class="fl">'+gi(0)+'</div></div></section><div class="wrap stats">'+[[25000,'+','Keys delivered'],[4,'','Products'],[99.9,'%','Uptime'],[24,'/7','Support']].map(function(s){return'<div>'+K.num(s[0],s[1])+'<small>'+s[2]+'</small></div>'}).join('')+'</div><section><div class="wrap"><span class="eb rv">Featured</span><h2 class="rv" style="margin-bottom:28px">Popular right now</h2><div class="gr">'+[0,1,2,3].map(pc).join('')+'</div></div></section><section class="alt"><div class="wrap"><div class="gr">'+[['⚡','Instant keys','Your key appears right after payment.'],['🔄','Free updates','We update fast whenever a game patches.'],['💬','Real support','Open a ticket and a human replies.']].map(function(c,i){return'<div class="card rv" style="--i:'+i+'"><div class="ic">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div>'}).join('')+'</div></div></section><section><div class="wrap"><div class="cta rv"><h2>Ready to play?</h2><p>Choose a plan and get started in under a minute.</p><a class="btn" href="#/store">Shop now</a></div></div></section>'},
+store:function(){return K.head('Catalog','Store')+'<section style="padding-top:10px"><div class="wrap"><div class="tabs">'+['All','Fortnite','Valorant','Call of Duty','Utility'].map(function(t,i){return'<button data-tab="'+t+'" class="'+(i?'':'on')+'">'+t+'</button>'}).join('')+'</div><div class="gr" id="pg"></div></div></section>'},
+product:function(i){i=+i||0;sel.p=i;sel.pl=1;var p=P[i];return'<section class="top"><div class="wrap g2" style="grid-template-columns:1fr 1fr;align-items:start"><div>'+gi(i)+'<div class="gr" style="grid-template-columns:1fr 1fr">'+['Auto updates','Clean menu','Safe payment','Instant key'].map(function(f){return'<div class="card" style="padding:14px">✓ '+f+'</div>'}).join('')+'</div></div><div><small><a href="#/store">← Store</a></small><h1 style="font-size:clamp(34px,5vw,54px);margin:8px 0">'+p[0]+'</h1><p style="color:var(--m)">'+p[4]+'</p><div class="pl" id="pl"></div><button class="btn" data-a="buy">Buy now · <span id="tp"></span></button></div></div></section>'},
+status:function(){return K.head('Real time','Product status')+'<section style="padding-top:10px"><div class="wrap" style="max-width:760px"><div class="card" style="padding:0">'+ST.map(function(s){return'<div class="stt"><span><i class="lv" style="--c:'+(s[2]=='g'?'#00e676':'#fbbf24')+'"></i><b>'+s[0]+'</b></span><span class="pill '+s[2]+'">'+s[1]+'</span></div>'}).join('')+'</div><p style="color:var(--m);margin-top:16px;font-size:14px">Last checked a few seconds ago.</p></div></section>'},
+support:function(){return K.head('Help','Support')+'<section style="padding-top:10px"><div class="wrap g2" style="grid-template-columns:1fr 1fr;align-items:start"><div>'+[['How fast is delivery?','Your key is shown immediately and emailed to you.'],['What if a game updates?','We push an update fast. Check the live status page.'],['Which payments work?','Card, crypto and mobile wallets.'],['Can I get a refund?','Yes, within 24 hours if the product does not start.']].map(function(q){return'<div class="tr"><button><b>'+q[0]+'</b><i>+</i></button><div class="bd">'+q[1]+'</div></div>'}).join('')+'</div><div class="card"><h3 style="margin-bottom:14px">Open a ticket</h3><div class="fm" id="sf"><input placeholder="Email"><select><option>Order problem</option><option>Technical help</option><option>Other</option></select><textarea rows="4" placeholder="How can we help?"></textarea><button class="btn" data-a="tk">Send ticket</button></div></div></div></section>'}};
+function grid(){$('#pg').innerHTML=P.map(function(p,i){return i}).filter(function(i){return cat=='All'||P[i][3]==cat}).map(pc).join('');K.reveal()}
+function plans(){$('#pl').innerHTML=PL.map(function(p,i){return'<button class="o'+(sel.pl==i?' on':'')+'" data-a="pl" data-i="'+i+'"><small>'+p[0]+'</small><br><b>$'+p[1]+'</b></button>'}).join('');$('#tp').textContent='$'+PL[sel.pl][1]}
+function key(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=function(n){var s='';while(n--)s+=c[Math.floor(Math.random()*c.length)];return s};return'VLTX-'+r(4)+'-'+r(4)+'-'+r(4)}
+K.run({name:'Voltix',logo:'<i>V</i>Voltix',home:'home',nav:[['home','Home'],['store','Store'],['status','Status'],['support','Support']],cta:['store','Buy now'],alias:{product:'store'},pages:pages,
+after:function(p){cat='All';if(p=='store')grid();if(p=='product')plans()},tab:function(t){cat=t;grid()},
+click:function(a,x){if(a=='pl'){sel.pl=+x.dataset.i;plans()}
+if(a=='buy'){$('.g2>div:last-child').innerHTML='<div class="tk" style="margin:0"><div class="ck">✓</div><h2 style="font-size:28px">Payment complete</h2><small>Demo only. This key is random.</small><div class="key">'+key()+'</div><dl><dt>Product</dt><dd>'+P[sel.p][0]+'</dd><dt>Plan</dt><dd>'+PL[sel.pl][0]+'</dd></dl><a class="btn" href="#/store">Back to store</a></div>';K.confetti(['#00e676','#1ec8ff','#fff'])}
+if(a=='tk'){$('#sf').innerHTML='<p style="color:var(--t)">✓ Ticket sent. This is a demo, nothing was submitted.</p>'}}});
+})();
+</script><script src="demobar.js"></script></body></html>

@@ -8,3 +8,4 @@
 | Colors and layout | assets/css/(page name).css |
 | What a page does | assets/js/(page name).js |
 | Sample projects | ourwork/ |
+| Admin / account look, shortcuts, animations | assets/css/pro.css and assets/js/pro.js |

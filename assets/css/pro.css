@@ -1,0 +1,118 @@
+/* Shared "pro" layer for the admin pages and the account / login pages.
+   Loaded last, so it adds polish on top of each page's own CSS. */
+:root {
+  --pro-glow: 0 12px 38px -14px rgba(169, 139, 255, 0.55);
+  --pro-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- first-load entrance (plays once, never on re-draws) ---------- */
+@keyframes pro-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pro-shimmer { to { background-position: -200% 0; } }
+@keyframes pro-pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+body.pro-first .item, body.pro-first .stat, body.pro-first .pstat, body.pro-first .row:not(.item .row),
+body.pro-first .auth, body.pro-first .hello, body.pro-first .tabbar {
+  animation: pro-in 0.45s var(--pro-ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* ---------- admin navigation bar ---------- */
+.pro-nav { background: color-mix(in srgb, #04050d 80%, transparent); border-bottom: 1px solid #262b4a; backdrop-filter: blur(14px); }
+.pro-nav .in { max-width: 1000px; margin: 0 auto; padding: 0 14px; height: 52px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.pro-nav .in::-webkit-scrollbar { display: none; }
+.pro-nav a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 10px; color: #9aa8c7; font: 500 14.5px/1 inherit; text-decoration: none; white-space: nowrap; transition: color 0.2s, background 0.2s; }
+.pro-nav a svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pro-nav a:hover { color: #e9efff; background: rgba(169, 139, 255, 0.1); }
+.pro-nav a[aria-current='page'] { color: #fff; background: rgba(169, 139, 255, 0.18); }
+.pro-nav a[aria-current='page']::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #a98bff, #4dffb0); animation: pro-pop 0.35s var(--pro-ease); }
+.pro-nav .sp { flex: 1; }
+.pro-nav .help { margin-left: auto; width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid #262b4a; background: transparent; color: #9aa8c7; font: 600 14px system-ui; cursor: pointer; flex: none; }
+.pro-nav .help:hover { color: #fff; border-color: #a98bff; }
+body:has(#login-page:not([hidden])) .pro-nav,
+body:has(#gate:not([hidden])) .pro-nav { display: none; }
+[data-pro='admin'] .top nav a { display: none; } /* the bar above replaces these links */
+
+/* ---------- buttons, focus, motion that answers a click ---------- */
+.btn, .tabs button, .tabbar button, .chip { transition: transform 0.15s var(--pro-ease), box-shadow 0.25s, background 0.2s, border-color 0.2s, color 0.2s; }
+.btn:not(.ghost):not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--pro-glow); }
+.btn:active, .chip:active { transform: scale(0.97); }
+.btn:disabled { cursor: progress; }
+:focus-visible { outline: 2px solid #c4b8ff; outline-offset: 2px; border-radius: 6px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #a98bff !important; box-shadow: 0 0 0 3px rgba(169, 139, 255, 0.22); }
+.item { transition: border-color 0.2s, box-shadow 0.25s, transform 0.2s var(--pro-ease); }
+.item:hover { border-color: rgba(169, 139, 255, 0.45); }
+
+/* ---------- stats ---------- */
+[data-pro='admin'] .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; }
+.pstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0 4px; }
+.pstat { background: linear-gradient(180deg, rgba(20, 26, 56, 0.9), #0b1024); border: 1.5px solid #262b4a; border-radius: 14px; padding: 14px 16px; }
+.pstat strong { display: block; font: 700 28px/1.1 var(--fh, 'Barlow Condensed', system-ui); letter-spacing: -0.01em; }
+.pstat span { color: #9aa8c7; font-size: 13px; }
+.pstat.hot { border-color: rgba(169, 139, 255, 0.7); box-shadow: var(--pro-glow); }
+.pstat.hot strong { color: #c4b8ff; }
+
+/* ---------- quick actions on request cards ---------- */
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 13px; color: #9aa8c7; }
+.chip { border: 1.5px solid #262b4a; background: transparent; color: #e9efff; border-radius: 99px; padding: 5px 14px; font: 500 13px inherit; font-family: inherit; cursor: pointer; }
+.chip:hover { transform: translateY(-1px); border-color: currentColor; }
+.chip.new { color: #7fc8ff; } .chip.contacted { color: #c4b8ff; } .chip.won { color: #6fe3a4; } .chip.lost { color: #ff8f8f; }
+.pro-select { background: #0b1024; color: #e9efff; border: 1.5px solid #262b4a; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.pq { width: 100%; max-width: 360px; background: #0b1024; color: #e9efff; border: 1.5px solid #262b4a; border-radius: 10px; padding: 9px 14px; font: inherit; font-size: 14.5px; margin-left: auto; }
+.pill.s-pending, .pill.s-planning { color: #ffd479; } .pill.s-accepted, .pill.s-in_progress, .pill.s-building { color: #c4b8ff; }
+.pill.s-completed, .pill.s-delivered { color: #6fe3a4; } .pill.s-cancelled { color: #ff9a9a; } .pill.s-review { color: #7fc8ff; }
+
+/* ---------- loading skeletons (HTML ships with them, the page replaces them) ---------- */
+.sk { height: 74px; margin: 12px 0; border-radius: 14px; background: linear-gradient(90deg, #0b1024 30%, #171e40 45%, #0b1024 60%); background-size: 200% 100%; animation: pro-shimmer 1.4s linear infinite; }
+.sk.s { height: 52px; }
+
+/* ---------- toast with Undo ---------- */
+.toast.show { pointer-events: auto; }
+.toast .undo { margin-left: 14px; background: none; border: 0; color: #c4b8ff; font: 600 14px inherit; font-family: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+#pro-toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 99; background: #161c3a; color: #e9efff; border: 1px solid #3b4375; padding: 11px 20px; border-radius: 12px; font-size: 14.5px; transition: 0.3s var(--pro-ease); }
+#pro-toast.show { opacity: 1; transform: translate(-50%, 0); }
+#pro-toast.bad { border-color: #ff8f8f; color: #ffc9c9; }
+
+/* ---------- password fields ---------- */
+.pw-in { padding-right: 46px !important; }
+.pw-eye { position: absolute; right: 7px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #9aa8c7; cursor: pointer; display: grid; place-items: center; }
+.pw-eye:hover, .pw-eye.on { color: #c4b8ff; background: rgba(169, 139, 255, 0.12); }
+.pw-eye svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pw-caps { color: #ffd479; font-size: 13px; margin: 6px 0 0; }
+.pw-meter { display: flex; align-items: center; gap: 5px; margin: 8px 0 0; font-size: 13px; color: #9aa8c7; }
+.pw-meter i { flex: 0 0 34px; height: 4px; border-radius: 4px; background: #262b4a; transition: background 0.25s; }
+.pw-meter[data-s='1'] i:nth-child(-n + 1) { background: #ff8f8f; }
+.pw-meter[data-s='2'] i:nth-child(-n + 2) { background: #ffd479; }
+.pw-meter[data-s='3'] i:nth-child(-n + 3) { background: #9be7a0; }
+.pw-meter[data-s='4'] i:nth-child(-n + 4) { background: #4dffb0; }
+.pw-meter span { margin-left: 6px; }
+
+/* ---------- login / sign-up card ---------- */
+[data-pro='account'] .auth, [data-pro='admin'] .login {
+  background: linear-gradient(180deg, rgba(20, 26, 56, 0.88), rgba(11, 16, 36, 0.92));
+  border: 1px solid rgba(169, 139, 255, 0.3); border-radius: 22px; box-shadow: var(--pro-glow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+[data-pro='account'] .auth { padding: 32px 28px; }
+[data-pro='account'] .auth h1 { font-size: 34px; }
+[data-pro='account'] .auth .tabs button[aria-selected='true'] { box-shadow: 0 6px 20px -8px rgba(169, 139, 255, 0.8); }
+[data-pro='account'] #authMsg:not(:empty), [data-pro='account'] #resetMsg:not(:empty) { animation: pro-pop 0.3s var(--pro-ease); }
+.login-page { background: radial-gradient(50% 50% at 50% 0%, rgba(124, 92, 255, 0.22), transparent 70%); }
+
+/* ---------- shortcut help ---------- */
+.pro-help { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; background: rgba(2, 3, 10, 0.7); backdrop-filter: blur(4px); animation: pro-pop 0.2s var(--pro-ease); }
+.pro-help[hidden] { display: none; }
+.pro-help .card { width: min(92vw, 400px); background: #0b1024; border: 1px solid #3b4375; border-radius: 18px; padding: 22px 24px; box-shadow: var(--pro-glow); }
+.pro-help h2 { margin: 0 0 12px; font-size: 24px; }
+.pro-help dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; margin: 0; font-size: 14.5px; }
+.pro-help dt { white-space: nowrap; } .pro-help dd { margin: 0; color: #9aa8c7; }
+.pro-help kbd { background: #161c3a; border: 1px solid #3b4375; border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; font: 500 13px ui-monospace, Menlo, monospace; }
+
+/* ---------- admin store page ---------- */
+.swrap { max-width: 1000px; margin: 0 auto; padding: 26px 20px 80px; }
+.swrap h1 { font-size: 34px; } .swrap .sub { color: #9aa8c7; margin: 4px 0 18px; }
+
+@media (max-width: 640px) { .pro-nav a span { display: none; } .pro-nav a { padding: 9px 12px; } .pro-nav a[aria-current='page'] span { display: inline; } .pq { max-width: none; margin: 8px 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; transition-duration: 0.001ms !important; }
+}
+.bar .pro-select { width: auto; flex: 0 0 auto; }
+.bar { flex-wrap: wrap; row-gap: 10px; }

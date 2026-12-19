@@ -16,7 +16,8 @@
     return;
   }
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
-  let requests = [],
+  let lastShown = [],
+    requests = [],
     filter = 'all',
     openId = null;
 
@@ -56,13 +57,34 @@
     return new Date(s).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   }
   let tt;
-  function toast(msg, bad) {
+  function toast(msg, bad, action) {
     const t = $('toast');
-    t.textContent = msg;
+    t.replaceChildren(document.createTextNode(msg));
+    if (action) {
+      const b = el('button', { className: 'undo', type: 'button', textContent: action.label });
+      b.onclick = () => {
+        clearTimeout(tt);
+        t.classList.remove('show');
+        action.fn();
+      };
+      t.append(b);
+    }
     t.classList.toggle('bad', !!bad);
     t.classList.add('show');
     clearTimeout(tt);
-    tt = setTimeout(() => t.classList.remove('show'), 2800);
+    tt = setTimeout(() => t.classList.remove('show'), action ? 6000 : 2800);
+  }
+  const copy = (text) =>
+    navigator.clipboard.writeText(text).then(
+      () => toast('Copied'),
+      () => toast('Could not copy', true),
+    );
+  async function setStatus(r, s) {
+    const { data, error } = await sb.from(TABLE).update({ status: s }).eq('id', r.id).select().single();
+    if (error) return toast(error.message, true);
+    Object.assign(r, data);
+    draw();
+    toast('Marked as ' + s);
   }
 
   function showLogin() {
@@ -85,9 +107,15 @@
       $('login-error').textContent = error.message;
       return;
     }
+    try {
+      localStorage.setItem('bi_admin_em', $('em').value.trim());
+    } catch (_) {}
     $('pw').value = '';
     load();
   };
+  try {
+    $('em').value = localStorage.getItem('bi_admin_em') || '';
+  } catch (_) {}
   $('pw').onkeydown = (e) => {
     if (e.key === 'Enter') $('login-go').click();
   };
@@ -100,6 +128,7 @@
     showLogin();
   };
   $('search').oninput = draw;
+  $('sort').oninput = draw;
   $('export').onclick = exportCsv;
 
   async function load() {
@@ -127,7 +156,11 @@
 
     const stats = $('stats');
     stats.replaceChildren();
-    [['Total', requests.length, ''], ...STATUSES.map((s) => [cap(s), count(s), 's-' + s])].forEach(
+    [
+      ['Total', requests.length, ''],
+      ...STATUSES.map((s) => [cap(s), count(s), 's-' + s]),
+      ['This week', requests.filter((r) => Date.now() - new Date(r.created_at) < 6048e5).length, 's-week'],
+    ].forEach(
       ([label, n, cls]) =>
         stats.append(
           el(
@@ -163,6 +196,15 @@
         (!q || [r.name, r.email, r.phone, r.message, r.plan].join(' ').toLowerCase().includes(q)),
     );
 
+    const by = $('sort').value;
+    shown.sort(
+      by === 'old'
+        ? (a, b) => new Date(a.created_at) - new Date(b.created_at)
+        : by === 'name'
+          ? (a, b) => String(a.name).localeCompare(String(b.name))
+          : (a, b) => new Date(b.created_at) - new Date(a.created_at),
+    );
+    lastShown = shown;
     const list = $('list');
     list.replaceChildren();
     if (!shown.length) {
@@ -242,13 +284,29 @@
       toast('Saved');
     };
     const del = el('button', { className: 'btn danger', textContent: 'Delete' });
-    del.onclick = async () => {
-      if (!confirm('Delete this request for good?')) return;
-      const { error } = await sb.from(TABLE).delete().eq('id', r.id);
-      if (error) return toast(error.message, true);
+    del.onclick = () => {
+      const keep = requests;
       requests = requests.filter((x) => x.id !== r.id);
+      openId = null;
       draw();
-      toast('Deleted');
+      let undone = false;
+      toast('Request deleted', false, {
+        label: 'Undo',
+        fn: () => {
+          undone = true;
+          requests = keep;
+          draw();
+        },
+      });
+      setTimeout(async () => {
+        if (undone) return;
+        const { error } = await sb.from(TABLE).delete().eq('id', r.id);
+        if (error) {
+          requests = keep;
+          draw();
+          toast(error.message, true);
+        }
+      }, 6200);
     };
 
     const reply = el('a', {
@@ -274,7 +332,24 @@
         }),
         el('a', { className: 'btn ghost', textContent: 'Call', href: 'tel:+' + digits }),
       );
+    actions.append(
+      el('button', { className: 'btn ghost', type: 'button', textContent: 'Copy email', onclick: () => copy(r.email) }),
+    );
+    if (r.phone)
+      actions.append(
+        el('button', { className: 'btn ghost', type: 'button', textContent: 'Copy phone', onclick: () => copy(r.phone) }),
+      );
     actions.append(del);
+    const quick = el(
+      'div',
+      { className: 'quick' },
+      el('span', { textContent: 'Mark as' }),
+      STATUSES.filter((x) => x !== r.status).map((x) => {
+        const b = el('button', { className: 'chip ' + x, type: 'button', textContent: cap(x) });
+        b.onclick = () => setStatus(r, x);
+        return b;
+      }),
+    );
 
     const metaRows = [
       { label: 'Received', value: formatDate(r.created_at) },
@@ -310,6 +385,7 @@
             el('div', { className: 'note' }, el('h3', { textContent: 'Note' }), note),
           ),
         ),
+        quick,
         actions,
       ),
     );
@@ -324,14 +400,14 @@
       return '"' + v.replace(/"/g, '""') + '"';
     };
     const csv =
-      '\ufeff' + [cols.join(','), ...requests.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\r\n');
+      '\ufeff' + [cols.join(','), ...lastShown.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\r\n');
     const a = el('a', {
       href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })),
       download: 'buildit-requests.csv',
     });
     a.click();
     URL.revokeObjectURL(a.href);
-    toast('CSV downloaded');
+    toast('CSV downloaded (' + lastShown.length + ')');
   }
 
   // live updates + load on open (skipped while you are typing a note, so nothing is lost)

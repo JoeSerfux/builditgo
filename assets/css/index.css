@@ -731,3 +731,38 @@ body { overflow-x: clip; }
   .logo { font-size: 22px; } .logo svg { width: 28px; height: 28px; }
   .navr { gap: 8px; }
 }
+
+/* ===== phones and touch screens: lighter rendering so the Work slider doesn't lag or crash the tab ===== */
+@media (max-width: 900px), (pointer: coarse) {
+  /* no live blur behind a live iframe, no soft edge mask, no 3D tilt while swiping */
+  .work-link { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .track { -webkit-mask-image: none; mask-image: none; }
+  .track .work-link, .track .work-link.on { transform: none; }
+  .shot iframe { will-change: auto; }
+  /* full-screen film grain with blend mode and big blur reveals are very heavy on mobile GPUs */
+  body::after { display: none; }
+  .rv { filter: none; }
+}
+
+/* Work slider: let the active card glow breathe instead of being clipped into a box */
+.track { padding-top: 56px; padding-bottom: 120px; margin-bottom: -84px; }
+.track .work-link.on { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 0 1px rgba(150,135,255,.3), 0 18px 48px -26px rgba(110,90,255,.7); }
+.shot iframe { overflow: hidden; }
+
+/* Work slider: arrows and dots sit above the overlapping card strip so they stay clickable */
+.slider .ctrl { position: relative; z-index: 6; }
+.slider .sbtn, .slider .dots button { position: relative; z-index: 6; touch-action: manipulation; }
+
+/* ===== menu: the original dropdown, polished ===== */
+#menu { border-radius: 16px; padding: 10px; gap: 2px; background: rgba(10,8,28,.92); border-color: rgba(169,139,255,.28); box-shadow: 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(169,139,255,.08), 0 0 60px -20px rgba(139,92,255,.5); transform-origin: top right; }
+.menu-open #menu { animation: menuIn .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+#menu a:not(.btn) { border-bottom: 0; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; transition: background .2s, color .2s, padding .2s; }
+#menu a:not(.btn)::after { content: "→"; opacity: 0; transform: translateX(-6px); transition: .2s; color: #a98bff; }
+#menu a:not(.btn):hover, #menu a.active { background: rgba(169,139,255,.14); color: #fff; padding-inline-start: 18px; }
+#menu a:not(.btn):hover::after, #menu a.active::after { opacity: 1; transform: none; }
+#menu a.active { color: #c4a8ff; }
+#menu .msep { display: block; height: 1px; margin: 8px 6px; background: rgba(255,255,255,.1); }
+.menu-open #menu a { animation: menuIn .35s both; }
+.menu-open #menu a:nth-child(2) { animation-delay: .03s; } .menu-open #menu a:nth-child(3) { animation-delay: .06s; } .menu-open #menu a:nth-child(4) { animation-delay: .09s; } .menu-open #menu a:nth-child(5) { animation-delay: .12s; } .menu-open #menu a:nth-child(6) { animation-delay: .15s; } .menu-open #menu a:nth-child(7) { animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { .menu-open #menu, .menu-open #menu a { animation: none; } }

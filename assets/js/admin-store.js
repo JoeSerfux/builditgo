@@ -7,7 +7,7 @@
   if (!ok) return ($('msg').textContent = 'Log in as admin on admin-portal first.');
   let tab = 'Products', D = {};
   const tables = { Products: 'buildit_products', Keys: 'buildit_keys', Reviews: 'buildit_reviews', Users: 'profiles' };
-  async function run(query) { const { error } = await query; if (error) alert(error.message); await load(); }
+  async function run(query) { const { error } = await query; if (error) window.proToast ? proToast(error.message, true) : alert(error.message); await load(); }
   async function load() {
     for (const [name, t] of Object.entries(tables)) {
       const { data, error } = await sb.from(t).select('*').limit(1000);

@@ -25,4 +25,17 @@
       b.focus();
     }
   });
+
+  /* highlight the link of the section you are in (desktop bar) */
+  var links = Array.prototype.slice.call(m.querySelectorAll('a[href^="#"]')).filter(function (a) { return a.getAttribute('href').length > 1 && a.getAttribute('href') !== '#contact'; });
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var tk = false;
+  function spy() {
+    tk = false;
+    var y = window.scrollY + 140, cur = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+  }
+  addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
 })();

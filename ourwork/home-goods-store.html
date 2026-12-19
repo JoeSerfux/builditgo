@@ -1,251 +1,38 @@
-<!doctype html>
-<html lang="en" data-demo="home">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Nest &amp; Co – home goods</title>
-    <meta
-      name="description"
-      content="Sample project by buildIt: an online store with a working cart, live stock, and checkout."
-    />
-    <meta name="theme-color" content="#c4502c" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c4502c'/%3E%3Cpath d='M8 21l12-10 12 10M12 19v11h16V19' stroke='white' stroke-width='3.500' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=DM+Sans:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="demo.css" />
-    <link rel="stylesheet" href="home-goods-store.css" />
-    <link rel="stylesheet" href="demo-pro.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400;500;700&display=swap"><link rel="stylesheet" href="rebuild.css"></head>
-  <body>
-    <div class="demo-bar">
-      <span>This is a sample project built by buildIt. Add things to the cart and try checkout.</span>
-      <div class="r">
-        <a href="../index.html#work">← Back to buildIt</a><a href="../index.html#contact">Start yours</a>
-      </div>
-    </div>
-
-    <div class="nav">
-      <div class="wrap">
-        <a class="logo" href="#top"
-          ><svg viewBox="0 0 40 40" aria-hidden="true">
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#d9673c" />
-                <stop offset="1" stop-color="#a63a1a" />
-              </linearGradient>
-            </defs>
-            <rect width="40" height="40" rx="10" fill="url(#g)" />
-            <path
-              d="M8 21l12-10 12 10M12 19v11h16V19"
-              stroke="#fff"
-              stroke-width="3.500"
-              fill="none"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-          ><span>Nest<b>&amp;Co</b></span></a
-        >
-        <nav>
-          <a href="#shop">Shop</a><a href="#why">Why Nest</a><a href="#news">Newsletter</a>
-          <button class="cartbtn" id="open-cart" type="button" aria-label="Open cart">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 8h14l-1 12H6z" />
-              <path d="M9 8a3 3 0 0 1 6 0" /></svg
-            >Cart <span class="n" id="count">0</span>
-          </button>
-        </nav>
-      </div>
-    </div>
-
-    <main>
-      <div class="wrap" id="top">
-        <div class="hero">
-          <div>
-            <h1 class="enter">Make home <span class="hl-word shim">feel like yours.</span></h1>
-            <p class="enter" style="--rd: 0.15s">
-              Small pieces that change a whole room. Fast delivery, easy returns, and free shipping over $60.
-            </p>
-            <div class="cta enter" style="--rd: 0.3s">
-              <a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#why">Why Nest</a>
-            </div>
-            <div class="proof enter" style="--rd: 0.45s">
-              <span><i>Free</i> shipping $60+</span><span><i>30-day</i> returns</span
-              ><span><i>Secure</i> checkout</span>
-            </div>
-          </div>
-          <div class="stage enter" style="--rd: 0.3s" aria-hidden="true">
-            <div class="blob"></div>
-            <div class="it i1"><svg viewBox="0 0 100 100" data-art="vase"></svg></div>
-            <div class="it i2"><svg viewBox="0 0 100 100" data-art="lamp"></svg></div>
-            <div class="it i3"><svg viewBox="0 0 100 100" data-art="plant"></svg></div>
-            <div class="chip">Stock updates live</div>
-          </div>
-        </div>
-      </div>
-      <div class="mq" aria-hidden="true">
-        <div>
-          <span>Vases</span><span>Lighting</span><span>Candles</span><span>Cushions</span><span>Kitchen</span
-          ><span>Plants</span><span>Decor</span><span>Gifts</span><span>Vases</span><span>Lighting</span
-          ><span>Candles</span><span>Cushions</span><span>Kitchen</span><span>Plants</span><span>Decor</span
-          ><span>Gifts</span>
-        </div>
-      </div>
-
-      <section id="shop">
-        <div class="wrap">
-          <div class="shophead">
-            <h2 data-rv>New in the shop</h2>
-            <p class="lead" data-rv>
-              Everything is in stock and ready to ship. Add to cart and watch the total update.
-            </p>
-          </div>
-          <div class="finder">
-            <input class="field" id="find" type="search" placeholder="Search the shop" aria-label="Search products" />
-            <select class="field" id="sort" aria-label="Sort products">
-              <option value="">Featured</option>
-              <option value="low">Price: low to high</option>
-              <option value="high">Price: high to low</option>
-            </select>
-          </div>
-          <div class="cats" id="cats"></div>
-          <div class="grid" id="grid"></div>
-        </div>
-      </section>
-
-      <section id="why" class="dark">
-        <div class="wrap">
-          <h2 data-rv style="text-align: center">Shopping, made simple</h2>
-          <div class="perks">
-            <div class="perk" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
-                  <circle cx="7" cy="18" r="1.800" />
-                  <circle cx="17" cy="18" r="1.800" />
-                </svg>
-              </div>
-              <h3>Fast delivery</h3>
-              <p>Orders leave our shelf the same day and arrive in 2 to 4 days.</p>
-            </div>
-            <div class="perk" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5" />
-                </svg>
-              </div>
-              <h3>Easy returns</h3>
-              <p>Changed your mind? Send it back within 30 days, no questions.</p>
-            </div>
-            <div class="perk" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <rect x="4" y="10" width="16" height="10" rx="2" />
-                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                </svg>
-              </div>
-              <h3>Secure payment</h3>
-              <p>Pay by card or cash on delivery. Your details stay private.</p>
-            </div>
-            <div class="perk" data-rv>
-              <div class="ico">
-                <svg viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6z" /></svg>
-              </div>
-              <h3>Always in sync</h3>
-              <p>Stock and orders update by themselves, so you never sell what you do not have.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="news" style="padding-bottom: 0">
-        <div class="wrap">
-          <div class="final" data-rv>
-            <h2>Get 10% off your first order</h2>
-            <p>Join the list for new arrivals and quiet little offers. No spam, ever.</p>
-            <form class="sub" id="newsf">
-              <input
-                id="em"
-                type="email"
-                placeholder="you@example.com"
-                aria-label="Email address"
-                required
-              /><button class="btn white" type="submit">Join</button>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-    <div class="wrap">
-      <footer>
-        <span>© 2026 Nest &amp; Co (a fictional store)</span
-        ><span>Online store by <a href="../index.html">buildIt</a></span>
-      </footer>
-    </div>
-
-    <div class="shade" id="shade"></div>
-    <aside class="drawer" id="drawer" aria-label="Your cart">
-      <div class="dh">
-        <h3>Your cart</h3>
-        <button type="button" id="close-cart" aria-label="Close cart">×</button>
-      </div>
-      <div id="cartbody" style="display: flex; flex-direction: column; flex: 1; min-height: 0">
-        <div class="ship" id="ship"></div>
-        <div class="items" id="items"></div>
-        <div class="df">
-          <div class="r"><span>Subtotal</span><span id="sub">$0</span></div>
-          <div class="r"><span>Shipping</span><span id="shp">$0</span></div>
-          <div class="r t"><span>Total</span><span id="tot">$0</span></div>
-          <button class="btn" id="checkout" type="button">Checkout</button>
-        </div>
-      </div>
-      <div class="ok" id="ok" hidden>
-        <div class="tick">
-          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>
-        </div>
-        <h3>Order placed!</h3>
-        <p id="okline"></p>
-        <button class="btn" type="button" id="keep">Keep shopping</button>
-      </div>
-    </aside>
-
-    <dialog class="sheet" id="pv" aria-labelledby="pv-name">
-      <div class="stack">
-        <div class="pv-art" id="pv-art"></div>
-        <h3 id="pv-name"></h3>
-        <p id="pv-desc"></p>
-        <div class="acts">
-          <button class="btn ghost" id="pv-x" type="button">Close</button>
-          <button class="btn" id="pv-add" type="button">Add to cart</button>
-        </div>
-      </div>
-    </dialog>
-    <dialog class="sheet" id="co" aria-label="Checkout">
-      <h3>Checkout · <span id="co-total"></span></h3>
-      <form id="co-form" novalidate>
-        <input id="co-name" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name" />
-        <input id="co-phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel" />
-        <input id="co-addr" type="text" placeholder="Delivery address" aria-label="Delivery address" autocomplete="street-address" />
-        <select id="co-pay" aria-label="Payment method">
-          <option>Cash on delivery</option>
-          <option>Card (demo)</option>
-          <option>Mobile wallet (demo)</option>
-        </select>
-        <div class="form-err" id="co-err" role="alert"></div>
-        <div class="acts">
-          <button class="btn ghost" id="co-x" type="button">Cancel</button>
-          <button class="btn" type="submit">Place order</button>
-        </div>
-      </form>
-    </dialog>
-
-    <script src="demo.js"></script>
-    <script src="home-goods-store.js"></script>
-    <script src="demo-pro.js"></script>
-  <script src="rebuild.js"></script></body>
-</html>
+<!doctype html><html lang="en" data-demo="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nest &amp; Co – home goods</title>
+<meta name="description" content="Sample project by buildIt: a full online home goods store with shop, product pages, a working cart and checkout.">
+<meta name="theme-color" content="#c4502c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c4502c'/%3E%3Ctext x='20' y='28' font-size='24' text-anchor='middle' fill='%23fff' font-family='Georgia'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>:root{--bg:#fbf5ee;--ink:#3b2a22;--m:#8a7468;--l:#eaddd0;--t:#c4502c;--d:#9c3a1c;--s:#f6e0d4;--a:#e9b872;--hf:Fraunces,Georgia,serif}
+.pi{aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:14px}.pi svg{width:100%;height:100%;transition:transform .5s}a.card:hover .pi svg{transform:scale(1.08)}.pc{padding:14px}.pr{font-weight:600;color:var(--d)}
+.qt{display:inline-flex;align-items:center;border:1.5px solid var(--l);border-radius:99px;background:var(--w)}.qt button{width:34px;height:34px;border:0;background:none;cursor:pointer;font-size:18px}.sw{display:flex;gap:8px;margin:14px 0}.sw i{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--l);cursor:pointer}.sw i.on{box-shadow:0 0 0 2px var(--t)}
+.cr{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--l)}.cr .pi{margin:0}.ts{display:flex;justify-content:space-between;padding:6px 0}.ts.t{font:700 22px var(--hf);border-top:2px solid var(--l);margin-top:8px;padding-top:14px}</style></head><body>
+<script src="kit.js"></script>
+<script>
+(function(){'use strict';var K=Kit,$=K.$,E=function(n){return K.fmt(Math.round(n))+' EGP'};
+var P=[['Arc floor lamp',2400,'Lighting','#e9b872',0,'A sweeping brass arc with a warm linen shade. Reaches over any sofa.'],['Clay table lamp',1100,'Lighting','#c4502c',0,'Hand-turned clay base, soft glow, dimmer cord included.'],['Ribbed vase',650,'Decor','#7f9c8a',1,'Matte ceramic with deep ribs. Stunning with one stem.'],['Stoneware mug set',480,'Kitchen','#d8c3a5',2,'Set of four. Dishwasher safe, comfortable handles.'],['Linen cushion',390,'Textiles','#b86b4b',3,'Stonewashed linen, hidden zip, feather insert included.'],['Woven rug',3200,'Textiles','#c9b79c',3,'Wool and cotton flatweave. 160 x 230 cm.'],['Olive wood board',520,'Kitchen','#8c6a45',2,'A serving board with a deep grain. Oiled by hand.'],['Glass pendant',1800,'Lighting','#a9c7c2',0,'Smoked glass, brass cap, 120 cm adjustable drop.']],
+C={},promo=0,cat='All',sort=0;
+function art(p,i){var c=P[p][3],k=P[p][4],s=[ '<path d="M70 90L130 90L150 40L50 40Z" fill="#fff" opacity=".9"/><rect x="97" y="90" width="6" height="70" fill="#3b2a22"/><ellipse cx="100" cy="164" rx="34" ry="8" fill="#3b2a22"/>','<path d="M80 40h40v20q36 20 28 70-6 34-48 34t-48-34q-8-50 28-70z" fill="#fff" opacity=".9"/><path d="M70 100q30 14 60 0M68 126q32 14 64 0" stroke="'+c+'" stroke-width="3" fill="none"/>','<rect x="60" y="60" width="70" height="86" rx="12" fill="#fff" opacity=".9"/><path d="M130 76q34 0 34 28t-34 28" stroke="#fff" stroke-width="10" fill="none"/>','<rect x="42" y="46" width="116" height="108" rx="22" fill="#fff" opacity=".9"/><path d="M60 80h80M60 100h80M60 120h80" stroke="'+c+'" stroke-width="5" opacity=".6"/>'][k];
+return'<div class="pi"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="'+c+'"/><circle cx="150" cy="50" r="46" fill="#fff" opacity=".18"/>'+s+'</svg></div>'}
+function cn(){return Object.keys(C).reduce(function(a,k){return a+C[k]},0)}function upd(){var a=$('#nv a.btn');if(a)a.textContent='Cart ('+cn()+')'}
+function pc(i,d){var p=P[i];return'<a class="card hv rv" style="--i:'+d+';padding:12px" href="#/product/'+i+'">'+art(i)+'<div class="pc" style="padding:4px 8px 8px"><small>'+p[2]+'</small><h3 style="font-size:19px">'+p[0]+'</h3><span class="pr">'+E(p[1])+'</span></div></a>'}
+var pages={home:function(){var m='Free delivery over 1,500 EGP ★ 30-day returns ★ Handmade in Egypt ★ ';return'<section class="hero"><div class="wrap hin"><div><span class="eb">New season · Autumn edit</span><h1>'+K.w('Make|home|<em>feel</em>|like you.')+'</h1><p>Considered lighting, ceramics and textiles for rooms you actually live in.</p><div class="cs"><a class="btn" href="#/shop">Shop the collection</a><a class="btn o" href="#/about">Our story</a></div></div><div class="fl" style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div>'+art(0)+'</div><div style="margin-top:36px">'+art(1)+'</div></div></div></section><div class="mq"><div>'+m+m+m+m+'</div></div><section><div class="wrap"><span class="eb rv">Bestsellers</span><h2 class="rv" style="margin-bottom:30px">Loved by our customers</h2><div class="gr" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">'+[0,2,3,4].map(pc).join('')+'</div></div></section><section class="alt"><div class="wrap"><div class="gr">'+[['🌿','Made to last','Natural materials, finished by hand.'],['🚚','Fast delivery','Cairo in 2 days, everywhere else in 4.'],['↩️','Easy returns','Changed your mind? 30 days, no questions.']].map(function(c,i){return'<div class="card rv" style="--i:'+i+'"><div class="ic">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div>'}).join('')+'</div></div></section><section><div class="wrap"><div class="cta rv"><h2>Join the nest</h2><p>10% off your first order with code NEST10.</p><a class="btn" href="#/shop">Start shopping</a></div></div></section>'},
+shop:function(){return K.head('The collection','Shop')+'<section style="padding-top:20px"><div class="wrap"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><div class="tabs">'+['All','Lighting','Decor','Kitchen','Textiles'].map(function(t,i){return'<button data-tab="'+t+'" class="'+(i?'':'on')+'">'+t+'</button>'}).join('')+'</div><div class="fm"><select id="so"><option value="0">Featured</option><option value="1">Price: low to high</option><option value="2">Price: high to low</option></select></div></div><div class="gr" id="pg" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div></div></section>'},
+product:function(i){i=+i||0;var p=P[i];return'<section class="top"><div class="wrap g2" style="grid-template-columns:1fr 1fr;align-items:start"><div>'+art(i)+'</div><div style="padding-top:30px"><small><a href="#/shop">← Shop</a> / '+p[2]+'</small><h1 style="font-size:clamp(34px,5vw,56px);margin:10px 0">'+p[0]+'</h1><p class="pr" style="font-size:26px">'+E(p[1])+'</p><p style="color:var(--m);margin:14px 0">'+p[5]+'</p><div class="sw">'+['#e9b872','#c4502c','#7f9c8a'].map(function(c,j){return'<i data-a="sw" style="background:'+c+'" class="'+(j?'':'on')+'"></i>'}).join('')+'</div><div class="cs"><span class="qt"><button data-a="q-">−</button><b id="qv" style="min-width:28px;text-align:center">1</b><button data-a="q+">+</button></span><button class="btn" data-a="add" data-i="'+i+'">Add to cart</button></div><p style="margin-top:18px;color:var(--m);font-size:14px">✓ In stock · ✓ Delivery in 2 to 4 days · ✓ 30-day returns</p></div></div></section><section class="alt"><div class="wrap"><h2 style="margin-bottom:26px">You may also like</h2><div class="gr" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">'+[1,2,3,4].filter(function(x){return x!=i}).slice(0,3).map(pc).join('')+'</div></div></section>'},
+cart:function(){var ks=Object.keys(C);if(!ks.length)return K.head('Your cart','Cart')+'<section style="padding-top:10px"><div class="wrap"><p style="color:var(--m);margin-bottom:20px">Your cart is empty.</p><a class="btn" href="#/shop">Start shopping</a></div></section>';var sub=ks.reduce(function(a,k){return a+P[k][1]*C[k]},0),dc=sub*promo,sh=sub>=1500?0:120;return K.head('Your cart','Cart')+'<section style="padding-top:10px"><div class="wrap g2" style="align-items:start"><div>'+ks.map(function(k){return'<div class="cr">'+art(k)+'<div><b>'+P[k][0]+'</b><br><small>'+E(P[k][1])+'</small><br><span class="qt" style="margin-top:6px"><button data-a="cm" data-i="'+k+'">−</button><b>'+C[k]+'</b><button data-a="cp" data-i="'+k+'">+</button></span></div><div style="text-align:right"><b>'+E(P[k][1]*C[k])+'</b><br><button class="btn o sm" style="margin-top:8px" data-a="rm" data-i="'+k+'">Remove</button></div></div>'}).join('')+'</div><div class="card"><h3>Order summary</h3><div class="fm" style="margin:14px 0;grid-template-columns:1fr auto;display:grid"><input id="pm" placeholder="Promo code (try NEST10)"><button class="btn o sm" data-a="pm">Apply</button></div><div class="ts"><span>Subtotal</span><span>'+E(sub)+'</span></div>'+(dc?'<div class="ts" style="color:var(--t)"><span>Discount 10%</span><span>−'+E(dc)+'</span></div>':'')+'<div class="ts"><span>Delivery</span><span>'+(sh?E(sh):'Free')+'</span></div><div class="ts t"><span>Total</span><span>'+E(sub-dc+sh)+'</span></div><a class="btn" style="display:block;text-align:center;margin-top:16px" href="#/checkout">Checkout</a></div></div></section>'},
+checkout:function(){return K.head('Almost there','Checkout')+'<section style="padding-top:10px"><div class="wrap" id="ck"><div class="fm"><input id="cn" placeholder="Full name"><input placeholder="Phone number"><input placeholder="Delivery address"><select><option>Cash on delivery</option><option>Card</option><option>InstaPay</option></select><button class="btn" data-a="done">Place order</button></div></div></section>'},
+about:function(){return K.head('Our story','About Nest &amp; Co')+'<section style="padding-top:10px"><div class="wrap gr"><div><p style="font-size:19px;color:var(--m)">Nest &amp; Co started in a small Cairo studio with one idea: a home should feel calm, warm and a little bit yours. We work with local makers and finish every piece by hand.</p><p style="margin:18px 0;color:var(--m)">Every product is tested at home before it reaches the shop. If we would not put it in our own living room, we do not sell it.</p><a class="btn" href="#/shop">Shop now</a></div><div class="gr" style="grid-template-columns:1fr 1fr"><div class="kpi">'+K.num(40,'+')+'<small>Local makers</small></div><div class="kpi">'+K.num(12000,'+')+'<small>Orders shipped</small></div></div></div></section>'}};
+function grid(){var l=P.map(function(p,i){return i}).filter(function(i){return cat=='All'||P[i][2]==cat});if(sort==1)l.sort(function(a,b){return P[a][1]-P[b][1]});if(sort==2)l.sort(function(a,b){return P[b][1]-P[a][1]});$('#pg').innerHTML=l.map(pc).join('');K.reveal()}
+var q=1;
+K.run({name:'Nest & Co',logo:'<i>N</i>Nest &amp; Co',home:'home',nav:[['home','Home'],['shop','Shop'],['about','About']],cta:['cart','Cart (0)'],alias:{product:'shop',checkout:'cart'},pages:pages,
+after:function(p){upd();q=1;if(p=='shop'){cat='All';sort=0;grid();$('#so').onchange=function(e){sort=+e.target.value;grid()}}},
+tab:function(t){cat=t;grid()},
+click:function(a,x){var i=x.dataset.i;if(a=='q+'||a=='q-'){q=Math.max(1,q+(a=='q+'?1:-1));$('#qv').textContent=q}
+if(a=='sw'){K.$$('.sw i').forEach(function(s){s.classList.toggle('on',s==x)})}
+if(a=='add'){C[i]=(C[i]||0)+q;upd();K.toast('Added to cart')}
+if(a=='cp'||a=='cm'||a=='rm'){if(a=='cp')C[i]++;if(a=='cm')C[i]--;if(a=='rm'||C[i]<1)delete C[i];upd();K.route()}
+if(a=='pm'){promo=$('#pm').value.trim().toUpperCase()=='NEST10'?.1:0;K.toast(promo?'10% discount applied':'Code not valid');K.route()}
+if(a=='done'){var n=($('#cn').value||'friend').split(' ')[0];C={};upd();$('#ck').innerHTML='<div class="tk"><div class="ck">✓</div><h2 style="font-size:30px">Thank you, '+n+'!</h2><small>This is a demo, no order was placed.</small><dl><dt>Order</dt><dd>#NC-'+(1000+Math.floor(Math.random()*8999))+'</dd><dt>Delivery</dt><dd>'+K.dl(2)+'</dd></dl><a class="btn" href="#/">Back home</a></div>';K.confetti(['#c4502c','#e9b872','#f6e0d4','#7f9c8a'])}}});
+})();
+</script><script src="demobar.js"></script></body></html>
